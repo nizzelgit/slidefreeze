@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "gen:corpus": "node scripts/gen-corpus.mjs"
+    "gen:corpus": "node scripts/gen-corpus.mjs",
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name slidefreeze --branch main"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.1",
