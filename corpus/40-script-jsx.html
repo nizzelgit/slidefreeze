@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JSX deck (Babel stub)</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 24px; }
+  .slide { border: 1px solid #ccd; border-radius: 8px; padding: 16px; margin: 0 0 12px; }
+  .risk { color: #a33; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" data-presets="react">
+  const revenueByQuarter = [
+    { q: 'Q2 26', value: 12.9 },
+    { q: 'Q3 26', value: 14.2 },
+  ];
+  const roadmap = [
+    { title: 'EU Sovereign Region', when: 'Q4' },
+    { title: 'Copilot (beta)', when: 'Q1' },
+  ];
+  // an apostrophe in a comment: don't stop here
+  const isShort = (s) => /^['"]/.test(s) || s.length < 3;
+
+  function Title() {
+    return (
+      <section className="slide" data-kind="title">
+        <h1>Quarterly Review</h1>
+        <p className="lead">Don't panic: margins are up</p>
+        <p title="Shown on hover">
+          Presented by Maya Lindqvist, CFO
+        </p>
+      </section>
+    );
+  }
+
+  function Roadmap() {
+    return (
+      <section className="slide">
+        <h2>{'What ships next'}</h2>
+        <ul>{roadmap.map((r) => <li key={r.title}>{r.title}</li>)}</ul>
+        <p className="risk">Revenue: ${revenueByQuarter[1].value}M</p>
+      </section>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(<><Title /><Roadmap /></>);
+</script>
+
+<script>
+  // Stand-in for Babel + React, so that the page works offline: it draws the texts of the JSX source above.
+  (function () {
+    var src = document.querySelector('script[type="text/babel"]').textContent;
+    var root = document.getElementById('root');
+    function add(parent, tag, text, cls) {
+      var el = document.createElement(tag);
+      if (cls) el.className = cls;
+      el.textContent = text;
+      parent.appendChild(el);
+      return el;
+    }
+    var first = add(root, 'section', '', 'slide');
+    var re = /<(h1|p)[^>]*>\s*([^<>{}]+?)\s*<\/\1>/g, m;
+    while ((m = re.exec(src))) if (m[2].indexOf('Revenue') < 0) add(first, m[1], m[2]);
+    var second = add(root, 'section', '', 'slide');
+    add(second, 'h2', /\{'([^']+)'\}/.exec(src)[1]);
+    var ul = add(second, 'ul', '');
+    var t = /title: '([^']+)'/g;
+    while ((m = t.exec(src))) add(ul, 'li', m[1]);
+    var values = src.match(/value: ([\d.]+)/g).map(function (v) { return v.slice(7); });
+    add(second, 'p', 'Revenue: $' + values[values.length - 1] + 'M', 'risk');
+  })();
+</script>
+</body>
+</html>

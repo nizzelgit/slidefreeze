@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vue pattern: template v-for around a transition (offline stub)</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 30px; }
+  .slide { padding: 24px; margin-top: 16px; border: 1px solid #99a; }
+</style>
+</head>
+<body>
+<!-- Offline stand-in for a Vue deck that draws all its sections from one pattern:
+     <template v-for> holds a <transition>, the transition holds the one <section> of the file. -->
+<div id="app">
+  <h1 id="head">Workshop</h1>
+  <template v-for="s in sections">
+    <transition name="fade">
+      <section class="slide"><h2 class="title">Title</h2><p class="body">Text</p></section>
+    </transition>
+  </template>
+  <p id="foot">Footer</p>
+</div>
+
+<script>
+  // what Vue does with the in-DOM template: one copy of the transition's child per entry; the wrapper's attributes
+  // (also the ones the editor adds to the canvas copy) fall through onto the element it renders
+  var tpl = document.querySelector('template[v-for]');
+  var tr = tpl.content.querySelector('transition');
+  ['Agenda', 'Demo', 'Questions'].forEach(function (name) {
+    var c = tr.firstElementChild.cloneNode(true);
+    for (var i = 0; i < tr.attributes.length; i++) {
+      var a = tr.attributes[i];
+      if (a.name !== 'name') c.setAttribute(a.name, a.value);
+    }
+    c.querySelector('.title').textContent = name;
+    tpl.parentNode.insertBefore(c, tpl);
+  });
+</script>
+</body>
+</html>

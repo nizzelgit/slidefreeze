@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nordlicht Logistik – Quartalsbericht Q3 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1020;
+    --bg-soft: #131a33;
+    --surface: rgba(255, 255, 255, 0.06);
+    --border: rgba(255, 255, 255, 0.12);
+    --text: #eef1fb;
+    --text-muted: #9aa3c7;
+    --primary: #5b8cff;
+    --accent: #2ee6c5;
+    --warn: #ffb547;
+    --danger: #ff6b81;
+    --radius: 18px;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Background ---------- */
+  .bg-glow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(600px 400px at 15% 20%, rgba(91, 140, 255, 0.28), transparent 70%),
+      radial-gradient(500px 420px at 85% 80%, rgba(46, 230, 197, 0.18), transparent 70%);
+  }
+  .bg-orb {
+    position: fixed;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .bg-orb.one { background: var(--primary); top: -120px; right: 10%; }
+  .bg-orb.two { background: var(--accent); bottom: -160px; left: 5%; }
+
+  /* ---------- Deck ---------- */
+  .deck {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw 10vh;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .slide.active { opacity: 1; visibility: visible; }
+
+  .eyebrow {
+    font-size: 0.85rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  h1 { font-size: clamp(2.8rem, 6.4vw, 6rem); max-width: 16ch; }
+  h2 { font-size: clamp(2rem, 3.8vw, 3.4rem); margin-bottom: 2rem; max-width: 24ch; }
+
+  .word { display: inline-block; overflow: hidden; vertical-align: top; }
+  .word > span { display: inline-block; will-change: transform; }
+
+  .lead {
+    font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+    color: var(--text-muted);
+    max-width: 58ch;
+    line-height: 1.6;
+    margin-top: 1.6rem;
+  }
+
+  /* after splitting, the gradient has to sit on the inner word spans (background-clip does not reach transformed children) */
+  .gradient-text,
+  .gradient-text .word > span {
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ---------- Title slide ---------- */
+  .title-meta {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+  .title-meta strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 0.2rem; }
+
+  .title-line {
+    width: 120px;
+    height: 4px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    margin-bottom: 2rem;
+    transform-origin: left center;
+  }
+
+  /* ---------- Agenda ---------- */
+  .agenda { list-style: none; display: grid; gap: 0.9rem; max-width: 720px; }
+  .agenda li {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    padding: 1.1rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+  .agenda .num {
+    font-family: var(--font-display);
+    color: var(--primary);
+    font-size: 1.1rem;
+    min-width: 2.2rem;
+  }
+  .agenda .dur { margin-left: auto; color: var(--text-muted); font-size: 0.9rem; font-weight: 400; }
+
+  /* ---------- KPI cards ---------- */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.8rem 1.6rem;
+    backdrop-filter: blur(12px);
+  }
+  .kpi-label { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .kpi-value {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+    font-weight: 700;
+    margin: 0.6rem 0 0.4rem;
+  }
+  .kpi-delta { font-size: 0.95rem; font-weight: 600; }
+  .kpi-delta.up { color: var(--accent); }
+  .kpi-delta.down { color: var(--danger); }
+
+  /* ---------- Chart slide ---------- */
+  .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: center; }
+  .chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+  }
+  .chart-card svg { width: 100%; height: auto; display: block; }
+  .chart-card text { font-family: var(--font-body); fill: var(--text-muted); font-size: 12px; }
+  .chart-caption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.8rem; }
+
+  .bullets { list-style: none; display: grid; gap: 1.1rem; }
+  .bullets li {
+    position: relative;
+    padding-left: 1.8rem;
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .bullets li b { color: var(--accent); font-weight: 600; }
+
+  /* ---------- Regions ---------- */
+  .regions { display: grid; gap: 1.2rem; max-width: 880px; }
+  .region { display: grid; grid-template-columns: 170px 1fr 90px; align-items: center; gap: 1.2rem; font-size: 1.05rem; }
+  .bar-track { height: 14px; border-radius: 10px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transform-origin: left center;
+  }
+  .region .val { text-align: right; font-family: var(--font-display); font-weight: 700; }
+
+  /* ---------- Photo slide ---------- */
+  .photo {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+  }
+  .photo img { display: block; width: 100%; height: 420px; object-fit: cover; }
+
+  .quote {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.2vw, 2rem);
+    line-height: 1.35;
+    margin-bottom: 1.4rem;
+  }
+  .quote-author { color: var(--text-muted); font-size: 0.95rem; }
+
+  /* ---------- Roadmap ---------- */
+  .roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; position: relative; margin-top: 1rem; }
+  .roadmap-line {
+    position: absolute;
+    top: 13px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transform-origin: left center;
+  }
+  .milestone { position: relative; padding-top: 2.6rem; }
+  .milestone::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid var(--accent);
+  }
+  .milestone h3 { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.5rem; }
+  .milestone .when { color: var(--primary); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .milestone p { color: var(--text-muted); font-size: 0.98rem; line-height: 1.5; margin-top: 0.4rem; }
+
+  /* ---------- Closing ---------- */
+  .slide.center { align-items: center; text-align: center; }
+  .slide.center h1 { max-width: 20ch; }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 2.4rem;
+    padding: 1rem 2rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    color: #06101f;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1.05rem;
+  }
+
+  /* ---------- Chrome ---------- */
+  .progress {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transform: scaleX(0);
+    transform-origin: left center;
+    z-index: 10;
+  }
+  .footer {
+    position: fixed;
+    left: 8vw;
+    right: 8vw;
+    bottom: 3.2vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    z-index: 10;
+  }
+  .nav-btns { display: flex; gap: 0.5rem; align-items: center; }
+  .nav-btns button {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .nav-btns button:hover { background: rgba(255,255,255,0.14); border-color: var(--primary); }
+  #counter { font-variant-numeric: tabular-nums; margin-right: 0.8rem; }
+
+  @media (max-width: 900px) {
+    .kpi-grid, .roadmap { grid-template-columns: repeat(2, 1fr); }
+    .split { grid-template-columns: 1fr; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+<div class="bg-orb one"></div>
+<div class="bg-orb two"></div>
+
+<main class="deck" id="deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide active" data-slide="title">
+    <div class="title-line"></div>
+    <p class="eyebrow">Quartalsbericht · Q3 2026</p>
+    <h1 data-split>Wachstum auf <span class="gradient-text">ganzer Linie</span></h1>
+    <p class="lead">Nordlicht Logistik GmbH – Ergebnisse, Kennzahlen und Ausblick für das dritte Quartal. Vorgestellt vom Vorstand am 14. Oktober 2026 in Hamburg.</p>
+    <div class="title-meta">
+      <div><strong>Dr. Katrin Albers</strong>Vorstandsvorsitzende</div>
+      <div><strong>Jonas Reuter</strong>Finanzvorstand</div>
+      <div><strong>Vertraulich</strong>Nur für den internen Gebrauch</div>
+    </div>
+  </section>
+
+  <!-- Slide 2: Agenda -->
+  <section class="slide" data-slide="agenda">
+    <p class="eyebrow">Agenda</p>
+    <h2 data-split>Was wir heute besprechen</h2>
+    <ul class="agenda">
+      <li><span class="num">01</span>Kennzahlen im Überblick<span class="dur">10 Min.</span></li>
+      <li><span class="num">02</span>Umsatzentwicklung 2026<span class="dur">10 Min.</span></li>
+      <li><span class="num">03</span>Regionen und Standorte<span class="dur">8 Min.</span></li>
+      <li><span class="num">04</span>Kundenstimmen und Team<span class="dur">5 Min.</span></li>
+      <li><span class="num">05</span>Roadmap bis Q2 2027<span class="dur">12 Min.</span></li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: KPIs -->
+  <section class="slide" data-slide="kpis">
+    <p class="eyebrow">Kennzahlen</p>
+    <h2 data-split>Das Quartal in vier Zahlen</h2>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Umsatz</div>
+        <div class="kpi-value"><span class="count" data-target="48.6" data-decimals="1">0</span> Mio. €</div>
+        <div class="kpi-delta up">▲ 12,4 % ggü. Vorjahr</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">EBIT-Marge</div>
+        <div class="kpi-value"><span class="count" data-target="9.8" data-decimals="1">0</span> %</div>
+        <div class="kpi-delta up">▲ 1,3 Prozentpunkte</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Sendungen</div>
+        <div class="kpi-value"><span class="count" data-target="2.31" data-decimals="2">0</span> Mio.</div>
+        <div class="kpi-delta up">▲ 8,7 % ggü. Vorquartal</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Lieferverzug</div>
+        <div class="kpi-value"><span class="count" data-target="3.2" data-decimals="1">0</span> %</div>
+        <div class="kpi-delta down">▼ Ziel: unter 2,5 %</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: Revenue chart -->
+  <section class="slide" data-slide="chart">
+    <p class="eyebrow">Umsatzentwicklung</p>
+    <div class="split">
+      <div>
+        <h2 data-split>Drei Quartale in Folge über Plan</h2>
+        <ul class="bullets">
+          <li>Kontraktlogistik wächst um <b>18 %</b> und ist erstmals größter Geschäftsbereich.</li>
+          <li>Neukunden aus dem E-Commerce bringen <b>6,1 Mio. €</b> zusätzlichen Umsatz.</li>
+          <li>Preisanpassungen vom April wirken vollständig seit Juli.</li>
+        </ul>
+      </div>
+      <div class="chart-card">
+        <svg viewBox="0 0 520 300" role="img" aria-label="Umsatz pro Quartal in Mio. Euro">
+          <line x1="40" y1="250" x2="500" y2="250" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+          <line x1="40" y1="170" x2="500" y2="170" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="4 6"/>
+          <line x1="40" y1="90" x2="500" y2="90" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="4 6"/>
+          <text x="8" y="254">0</text>
+          <text x="8" y="174">25</text>
+          <text x="8" y="94">50</text>
+          <defs>
+            <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2ee6c5"/>
+              <stop offset="100%" stop-color="#5b8cff"/>
+            </linearGradient>
+          </defs>
+          <rect class="bar" x="70"  y="122" width="56" height="128" rx="6" fill="url(#barGrad)" opacity="0.55"/>
+          <rect class="bar" x="160" y="113" width="56" height="137" rx="6" fill="url(#barGrad)" opacity="0.65"/>
+          <rect class="bar" x="250" y="106" width="56" height="144" rx="6" fill="url(#barGrad)" opacity="0.75"/>
+          <rect class="bar" x="340" y="101" width="56" height="149" rx="6" fill="url(#barGrad)" opacity="0.85"/>
+          <rect class="bar" x="430" y="94"  width="56" height="156" rx="6" fill="url(#barGrad)"/>
+          <text x="98"  y="272" text-anchor="middle">Q3 25</text>
+          <text x="188" y="272" text-anchor="middle">Q4 25</text>
+          <text x="278" y="272" text-anchor="middle">Q1 26</text>
+          <text x="368" y="272" text-anchor="middle">Q2 26</text>
+          <text x="458" y="272" text-anchor="middle">Q3 26</text>
+          <text class="bar-label" x="98"  y="112" text-anchor="middle">40,1</text>
+          <text class="bar-label" x="188" y="103" text-anchor="middle">42,9</text>
+          <text class="bar-label" x="278" y="96"  text-anchor="middle">45,0</text>
+          <text class="bar-label" x="368" y="91"  text-anchor="middle">46,7</text>
+          <text class="bar-label" x="458" y="84"  text-anchor="middle" style="fill:#eef1fb;font-weight:600">48,6</text>
+        </svg>
+        <p class="chart-caption">Umsatz in Mio. €, ungeprüfte Zahlen. Quelle: Controlling, Stand 30.09.2026</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: Regions -->
+  <section class="slide" data-slide="regions">
+    <p class="eyebrow">Regionen</p>
+    <h2 data-split>Der Norden trägt, der Süden holt auf</h2>
+    <div class="regions">
+      <div class="region"><span>Hamburg / Nord</span><div class="bar-track"><div class="bar-fill" data-width="92"></div></div><span class="val">17,9 Mio.</span></div>
+      <div class="region"><span>Rhein-Ruhr</span><div class="bar-track"><div class="bar-fill" data-width="71"></div></div><span class="val">13,8 Mio.</span></div>
+      <div class="region"><span>Bayern / Süd</span><div class="bar-track"><div class="bar-fill" data-width="48"></div></div><span class="val">9,4 Mio.</span></div>
+      <div class="region"><span>Benelux</span><div class="bar-track"><div class="bar-fill" data-width="27"></div></div><span class="val">5,2 Mio.</span></div>
+      <div class="region"><span>Skandinavien</span><div class="bar-track"><div class="bar-fill" data-width="12"></div></div><span class="val">2,3 Mio.</span></div>
+    </div>
+    <p class="lead">Der neue Standort Nürnberg hat im August den Betrieb aufgenommen und liegt bereits bei 64 % Auslastung.</p>
+  </section>
+
+  <!-- Slide 6: Photo + quote -->
+  <section class="slide" data-slide="quote">
+    <div class="split">
+      <div class="photo">
+        <img src="https://picsum.photos/id/1067/900/700" alt="Blick über den Containerhafen">
+      </div>
+      <div>
+        <p class="eyebrow">Kundenstimme</p>
+        <p class="quote" data-split>„Seit dem Wechsel zu Nordlicht kommen 98 von 100 Lieferungen pünktlich bei unseren Filialen an.“</p>
+        <p class="quote-author">Miriam Castell, Leiterin Supply Chain, Hansekontor AG</p>
+        <ul class="bullets" style="margin-top:2rem">
+          <li>Net Promoter Score: <b>61</b> (Vorquartal: 54)</li>
+          <li>Vertragsverlängerungen: <b>23 von 25</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Roadmap -->
+  <section class="slide" data-slide="roadmap">
+    <p class="eyebrow">Ausblick</p>
+    <h2 data-split>Roadmap bis zum zweiten Quartal 2027</h2>
+    <div class="roadmap">
+      <div class="roadmap-line"></div>
+      <div class="milestone">
+        <span class="when">Q4 2026</span>
+        <h3>Routenplanung 2.0</h3>
+        <p>Rollout der neuen Tourenoptimierung an allen sieben Standorten.</p>
+      </div>
+      <div class="milestone">
+        <span class="when">Q1 2027</span>
+        <h3>E-Flotte Nord</h3>
+        <p>40 elektrische Zustellfahrzeuge für Hamburg und Bremen.</p>
+      </div>
+      <div class="milestone">
+        <span class="when">Q1 2027</span>
+        <h3>Kundenportal</h3>
+        <p>Sendungsverfolgung in Echtzeit, Self-Service für Reklamationen.</p>
+      </div>
+      <div class="milestone">
+        <span class="when">Q2 2027</span>
+        <h3>Standort Malmö</h3>
+        <p>Erstes eigenes Umschlaglager in Skandinavien.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Closing -->
+  <section class="slide center" data-slide="closing">
+    <p class="eyebrow">Vielen Dank</p>
+    <h1 data-split>Fragen und <span class="gradient-text">Diskussion</span></h1>
+    <p class="lead">Die vollständigen Zahlen finden Sie im Anhang des Quartalsberichts. Nächster Termin: 20. Januar 2027.</p>
+    <a class="cta" href="mailto:investor@nordlicht-logistik.example">investor@nordlicht-logistik.example →</a>
+  </section>
+
+</main>
+
+<div class="footer">
+  <span>Nordlicht Logistik GmbH · Q3 2026</span>
+  <div class="nav-btns">
+    <span id="counter">1 / 8</span>
+    <button id="prev" aria-label="Vorherige Folie">‹</button>
+    <button id="next" aria-label="Nächste Folie">›</button>
+  </div>
+</div>
+<div class="progress" id="progress"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+  // ============================================================
+  // Manual SplitText replacement (SplitText is a paid plugin)
+  // ============================================================
+  function splitWords(el) {
+    const walk = (node) => {
+      const frag = document.createDocumentFragment();
+      node.childNodes.forEach((child) => {
+        if (child.nodeType === Node.TEXT_NODE) {
+          child.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(' '));
+            } else {
+              const outer = document.createElement('span');
+              outer.className = 'word';
+              const inner = document.createElement('span');
+              inner.textContent = part;
+              outer.appendChild(inner);
+              frag.appendChild(outer);
+            }
+          });
+        } else if (child.nodeType === Node.ELEMENT_NODE) {
+          const clone = child.cloneNode(false);
+          clone.appendChild(walk(child));
+          frag.appendChild(clone);
+        }
+      });
+      return frag;
+    };
+    const result = walk(el);
+    el.innerHTML = '';
+    el.appendChild(result);
+  }
+
+  document.querySelectorAll('[data-split]').forEach(splitWords);
+
+  // ============================================================
+  // State
+  // ============================================================
+  const slides = gsap.utils.toArray('.slide');
+  const total = slides.length;
+  let current = 0;
+  let isAnimating = false;
+  let activeTl = null;
+
+  const counterEl = document.getElementById('counter');
+  const progressEl = document.getElementById('progress');
+
+  const fmt = (value, decimals) =>
+    value.toLocaleString('de-DE', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+
+  // ============================================================
+  // Per-slide timelines
+  // ============================================================
+  function baseIntro(slide, tl) {
+    const eyebrow = slide.querySelector('.eyebrow');
+    const words = slide.querySelectorAll('[data-split] .word > span');
+    if (eyebrow) tl.from(eyebrow, { y: 20, autoAlpha: 0, duration: 0.5 }, 0);
+    if (words.length) {
+      tl.from(words, { yPercent: 110, duration: 0.8, stagger: 0.06, ease: 'power4.out' }, 0.1);
+    }
+  }
+
+  const builders = {
+    title(slide, tl) {
+      tl.from(slide.querySelector('.title-line'), { scaleX: 0, duration: 0.7, ease: 'power3.inOut' }, 0);
+      baseIntro(slide, tl);
+      tl.from(slide.querySelector('.lead'), { y: 30, autoAlpha: 0, duration: 0.7 }, '-=0.4')
+        .from(slide.querySelectorAll('.title-meta > div'), { y: 20, autoAlpha: 0, stagger: 0.12, duration: 0.5 }, '-=0.3');
+    },
+    agenda(slide, tl) {
+      baseIntro(slide, tl);
+      tl.from(slide.querySelectorAll('.agenda li'), {
+        x: -60, autoAlpha: 0, stagger: 0.1, duration: 0.6, ease: 'power3.out'
+      }, '-=0.4');
+    },
+    kpis(slide, tl) {
+      baseIntro(slide, tl);
+      tl.from(slide.querySelectorAll('.kpi'), {
+        y: 60, autoAlpha: 0, scale: 0.92, stagger: 0.12, duration: 0.7, ease: 'back.out(1.6)'
+      }, '-=0.4');
+      slide.querySelectorAll('.count').forEach((el, i) => {
+        const target = parseFloat(el.dataset.target);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const obj = { v: 0 };
+        tl.to(obj, {
+          v: target,
+          duration: 1.4,
+          ease: 'power2.out',
+          onUpdate: () => { el.textContent = fmt(obj.v, decimals); }
+        }, 0.6 + i * 0.12);
+      });
+      tl.from(slide.querySelectorAll('.kpi-delta'), { autoAlpha: 0, x: -10, stagger: 0.1, duration: 0.4 }, '-=0.8');
+    },
+    chart(slide, tl) {
+      baseIntro(slide, tl);
+      tl.from(slide.querySelector('.chart-card'), { x: 80, autoAlpha: 0, duration: 0.8, ease: 'power3.out' }, 0.2)
+        .from(slide.querySelectorAll('.bar'), {
+          scaleY: 0, transformOrigin: '50% 100%', stagger: 0.1, duration: 0.8, ease: 'power3.out'
+        }, 0.6)
+        .from(slide.querySelectorAll('.bar-label'), { autoAlpha: 0, y: 10, stagger: 0.1, duration: 0.4 }, 1.0)
+        .from(slide.querySelectorAll('.bullets li'), { x: -30, autoAlpha: 0, stagger: 0.15, duration: 0.6 }, 0.8);
+    },
+    regions(slide, tl) {
+      baseIntro(slide, tl);
+      tl.from(slide.querySelectorAll('.region'), { autoAlpha: 0, y: 20, stagger: 0.08, duration: 0.5 }, 0.5);
+      slide.querySelectorAll('.bar-fill').forEach((bar, i) => {
+        tl.fromTo(bar,
+          { width: '0%' },
+          { width: bar.dataset.width + '%', duration: 1.1, ease: 'power3.out' },
+          0.7 + i * 0.08);
+      });
+      tl.from(slide.querySelector('.lead'), { autoAlpha: 0, y: 20, duration: 0.6 }, '-=0.5');
+    },
+    quote(slide, tl) {
+      tl.from(slide.querySelector('.photo'), { clipPath: 'inset(0 100% 0 0)', duration: 1.1, ease: 'power4.inOut' }, 0)
+        .from(slide.querySelector('.photo img'), { scale: 1.3, duration: 1.6, ease: 'power2.out' }, 0);
+      baseIntro(slide, tl);
+      tl.from(slide.querySelector('.quote-author'), { autoAlpha: 0, y: 10, duration: 0.5 }, '-=0.2')
+        .from(slide.querySelectorAll('.bullets li'), { x: 30, autoAlpha: 0, stagger: 0.12, duration: 0.5 }, '-=0.2');
+    },
+    roadmap(slide, tl) {
+      baseIntro(slide, tl);
+      tl.from(slide.querySelector('.roadmap-line'), { scaleX: 0, duration: 1.2, ease: 'power2.inOut' }, 0.5)
+        .from(slide.querySelectorAll('.milestone'), { y: 40, autoAlpha: 0, stagger: 0.2, duration: 0.6, ease: 'power3.out' }, 0.7);
+    },
+    closing(slide, tl) {
+      baseIntro(slide, tl);
+      tl.from(slide.querySelector('.lead'), { autoAlpha: 0, y: 20, duration: 0.6 }, '-=0.3')
+        .from(slide.querySelector('.cta'), { scale: 0.6, autoAlpha: 0, duration: 0.7, ease: 'elastic.out(1, 0.6)' }, '-=0.2');
+    }
+  };
+
+  function playSlide(index) {
+    const slide = slides[index];
+    if (activeTl) activeTl.kill();
+    // reset inline styles left over from the previous run
+    gsap.set(slide.querySelectorAll('*'), { clearProps: 'transform,opacity,visibility,clipPath' });
+    slide.querySelectorAll('.bar-fill').forEach((b) => { b.style.width = '0%'; });
+    activeTl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+    const build = builders[slide.dataset.slide];
+    if (build) build(slide, activeTl);
+  }
+
+  // ============================================================
+  // Navigation
+  // ============================================================
+  function updateChrome() {
+    counterEl.textContent = (current + 1) + ' / ' + total;
+    gsap.to(progressEl, { scaleX: (current + 1) / total, duration: 0.6, ease: 'power2.out' });
+    history.replaceState(null, '', '#' + (current + 1));
+  }
+
+  function goTo(index) {
+    if (isAnimating || index === current || index < 0 || index >= total) return;
+    isAnimating = true;
+    const dir = index > current ? 1 : -1;
+    const from = slides[current];
+    const to = slides[index];
+
+    gsap.to(from, {
+      autoAlpha: 0,
+      xPercent: -8 * dir,
+      duration: 0.45,
+      ease: 'power2.in',
+      onComplete: () => {
+        from.classList.remove('active');
+        gsap.set(from, { clearProps: 'all' });
+      }
+    });
+
+    to.classList.add('active');
+    gsap.fromTo(to,
+      { autoAlpha: 0, xPercent: 8 * dir },
+      {
+        autoAlpha: 1, xPercent: 0, duration: 0.6, delay: 0.3, ease: 'power3.out',
+        onStart: () => playSlide(index),
+        onComplete: () => { isAnimating = false; }
+      });
+
+    current = index;
+    updateChrome();
+  }
+
+  const next = () => goTo(current + 1);
+  const prev = () => goTo(current - 1);
+
+  document.addEventListener('keydown', (e) => {
+    switch (e.key) {
+      case 'ArrowRight':
+      case 'PageDown':
+      case ' ':
+        e.preventDefault(); next(); break;
+      case 'ArrowLeft':
+      case 'PageUp':
+        e.preventDefault(); prev(); break;
+      case 'Home': goTo(0); break;
+      case 'End': goTo(total - 1); break;
+    }
+  });
+  document.getElementById('next').addEventListener('click', next);
+  document.getElementById('prev').addEventListener('click', prev);
+
+  // touch swipe
+  let touchX = null;
+  document.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
+    touchX = null;
+  });
+
+  // ============================================================
+  // Ambient background motion
+  // ============================================================
+  gsap.to('.bg-orb.one', { x: -80, y: 60, duration: 9, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+  gsap.to('.bg-orb.two', { x: 100, y: -40, duration: 11, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+
+  // ============================================================
+  // Init
+  // ============================================================
+  const startIndex = Math.min(total - 1, Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+  if (startIndex !== 0) {
+    slides[0].classList.remove('active');
+    slides[startIndex].classList.add('active');
+    current = startIndex;
+  }
+  updateChrome();
+  playSlide(current);
+</script>
+</body>
+</html>

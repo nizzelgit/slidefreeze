@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scroll-linked animation (GSAP ScrollTrigger pattern, offline stub)</title>
+<style>
+  body { font: 18px/1.4 system-ui, sans-serif; margin: 0; }
+  section { height: 800px; padding: 40px; box-sizing: border-box; }
+  #pin { position: sticky; top: 0; height: 300px; overflow: hidden; background: #eef; }
+  #track { display: flex; width: 2400px; }
+  #track > div { width: 800px; height: 300px; flex: none; }
+  #intro { opacity: 0; }
+</style>
+</head>
+<body>
+<section><h1 id="intro">Intro (timed tween)</h1></section>
+<div style="height: 2400px">
+  <div id="pin"><div id="track"><div id="p1">Panel 1</div><div id="p2">Panel 2</div><div id="p3">Panel 3</div></div></div>
+</div>
+<section><h2>End</h2></section>
+<script>
+  // Minimal stand-ins with the surface the editor looks at: gsap.globalTimeline.getChildren(), tween.progress(),
+  // tween.scrollTrigger, gsap.ticker.sleep()/wake(), ScrollTrigger.getAll(). The scrubbed tween follows the scroll
+  // position through the ticker (frames), as scrub does.
+  var tweens = [];
+  function tween(apply, scrollTrigger) {
+    var t = { p: 0, parent: null, scrollTrigger: scrollTrigger || null, totalDuration: function () { return 1; },
+      progress: function (v) { if (v === undefined) return t.p; t.p = v; apply(v); return t; }, pause: function () { return t; } };
+    tweens.push(t);
+    return t;
+  }
+  var ticker = { asleep: false, cbs: [], sleep: function () { ticker.asleep = true; }, wake: function () { if (ticker.asleep) { ticker.asleep = false; requestAnimationFrame(tick); } } };
+  function tick() { if (ticker.asleep) return; ticker.cbs.forEach(function (f) { f(); }); requestAnimationFrame(tick); }
+  window.gsap = { globalTimeline: { getChildren: function () { return tweens.slice(); } }, ticker: ticker };
+  var triggers = [];
+  window.ScrollTrigger = { getAll: function () { return triggers.slice(); } };
+
+  // timed: has an end state
+  tween(function (v) { document.getElementById('intro').style.opacity = String(v); });
+  // scroll-linked: the track moves with the scroll position
+  var st = { start: 800, end: 800 + 2100 };
+  triggers.push(st);
+  var track = tween(function (v) { document.getElementById('track').style.transform = 'translateX(' + Math.round(-1600 * v) + 'px)'; }, st);
+  var target = 0;
+  window.addEventListener('scroll', function () { target = Math.max(0, Math.min(1, (window.scrollY - st.start) / (st.end - st.start))); });
+  ticker.cbs.push(function () { if (track.p !== target) track.progress(target); });
+  requestAnimationFrame(tick);
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scroll story</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: sans-serif; }
+  main { height: 100%; overflow-y: scroll; scroll-snap-type: y mandatory; }
+  section { height: 100vh; scroll-snap-align: start; padding: 60px; box-sizing: border-box; }
+  section:nth-child(odd) { background: #eef; }
+</style>
+</head>
+<body>
+<main id="story">
+  <section><h2 id="q1">Chapter one</h2></section>
+  <section><h2 id="q2">Chapter two</h2></section>
+  <section><h2 id="q3">Chapter three</h2></section>
+  <section><h2 id="q4">Chapter four</h2></section>
+</main>
+</body>
+</html>

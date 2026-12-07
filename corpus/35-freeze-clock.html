@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Freeze clock</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 24px; }
+  @keyframes slide { from { transform: translateX(0px); } to { transform: translateX(300px); } }
+  .box { width: 40px; height: 20px; margin: 4px 0; background: #2f7bff; }
+  #css { animation: slide 4s linear infinite; }
+  .go { animation: slide 4s linear infinite; }
+</style>
+</head>
+<body>
+  <h1 id="title">Freeze clock</h1>
+  <p>Counter: <span id="count">0</span></p>
+  <p>Ticks: <span id="ticks">0</span></p>
+  <p id="typed"></p>
+  <p>Frames: <span id="frames">0</span></p>
+  <p>perf <span id="perf">0</span> date <span id="date">0</span> now <span id="now">0</span></p>
+  <p id="str">-</p>
+  <p id="order">-</p>
+  <p id="iso">-</p>
+  <p id="pending">-</p>
+  <div class="box" id="css"></div>
+  <div class="box" id="waapi"></div>
+  <div class="box" id="late"></div>
+  <div class="box" id="late2"></div>
+  <svg id="smil" width="320" height="40"><circle cx="20" cy="20" r="10" fill="#e5484d"><animate attributeName="cx" from="20" to="300" dur="4s" repeatCount="indefinite"/></circle></svg>
+  <audio id="aud1" loop></audio>
+  <audio id="aud2"></audio>
+  <p><button id="later">Later</button> <span id="laterOut">-</span></p>
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      // an interval that counts to 20 and clears itself from inside its own callback
+      var n = 0, iv = setInterval(function () { n++; $('count').textContent = n; if (n === 20) clearInterval(iv); }, 100);
+      // an endless interval
+      var ticks = 0;
+      setInterval(function () { $('ticks').textContent = ++ticks; }, 250);
+      // a typing effect on a setTimeout chain
+      var msg = 'Typed to the very end.', i = 0;
+      (function type() { $('typed').textContent = msg.slice(0, ++i); if (i < msg.length) setTimeout(type, 80); })();
+      // an endless rAF loop that shows three clocks
+      var p0 = performance.now(), d0 = new Date(), n0 = Date.now(), frames = 0;
+      (function loop() {
+        frames++;
+        $('frames').textContent = frames;
+        $('perf').textContent = Math.round(performance.now() - p0);
+        $('date').textContent = new Date() - d0;
+        $('now').textContent = Date.now() - n0;
+        requestAnimationFrame(loop);
+      })();
+      // a string argument is evaluated
+      setTimeout("document.getElementById('str').textContent = 'string ran'", 200);
+      // a timer created inside a timer runs after the current one
+      var order = [];
+      setTimeout(function () {
+        order.push('a');
+        setTimeout(function () { order.push('c'); $('order').textContent = order.join(''); }, 0);
+        order.push('b');
+      }, 300);
+      // an error in one callback does not stop the next one
+      setTimeout(function () { throw new Error('fixture: deliberate error'); }, 400);
+      setTimeout(function () { $('iso').textContent = 'still running'; }, 400);
+      // Web Animations API, endless
+      $('waapi').animate([{ transform: 'translateX(0px)' }, { transform: 'translateX(300px)' }], { duration: 4000, iterations: Infinity });
+      // a reaction that takes time
+      $('later').addEventListener('click', function () { setTimeout(function () { $('laterOut').textContent = 'done'; }, 1000); });
+      // media: a generated silent WAV, the first element plays (muted), the second never does
+      var rate = 8000, len = rate * 30, buf = new ArrayBuffer(44 + len * 2), v = new DataView(buf);
+      var tag = function (o, t) { for (var k = 0; k < t.length; k++) v.setUint8(o + k, t.charCodeAt(k)); };
+      tag(0, 'RIFF'); v.setUint32(4, 36 + len * 2, true); tag(8, 'WAVE'); tag(12, 'fmt ');
+      v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true);
+      v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); tag(36, 'data'); v.setUint32(40, len * 2, true);
+      var url = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+      $('aud1').muted = true; $('aud2').muted = true;
+      $('aud1').src = url; $('aud2').src = url;
+      var pr = $('aud1').play();
+      if (pr && pr.catch) pr.catch(function () { /* autoplay refused */ });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="de" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshop: KI im Arbeitsalltag | Team Vertrieb & Service</title>
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef9ff',
+              100: '#d9f1ff',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              900: '#0c4a6e',
+            },
+            ink: '#0b1120',
+            coral: '#fb7185',
+            mint: '#34d399',
+            sand: '#fef3c7',
+          },
+          fontFamily: {
+            sans: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['"Sora"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            glow: '0 0 60px -15px rgba(56, 189, 248, 0.6)',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            blob: {
+              '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
+              '50%': { transform: 'translate(30px, -40px) scale(1.1)' },
+            },
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.7s ease-out both',
+            blob: 'blob 14s ease-in-out infinite',
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --brand: #38bdf8;
+      --brand-strong: #0ea5e9;
+      --coral: #fb7185;
+      --surface: rgba(255, 255, 255, 0.06);
+    }
+    .slide { display: none; }
+    .slide.is-active { display: flex; }
+    .slide.is-active [data-animate] {
+      animation: fadeUp 0.7s ease-out both;
+      animation-delay: calc(var(--d, 0) * 110ms);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .text-gradient {
+      background: linear-gradient(90deg, var(--brand), #a78bfa 55%, var(--coral));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  </style>
+</head>
+<body class="h-full bg-ink font-sans text-slate-100 antialiased overflow-hidden selection:bg-brand-400 selection:text-ink">
+
+  <!-- Background decoration -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-40 -left-40 h-[32rem] w-[32rem] rounded-full bg-brand-500/30 blur-3xl animate-blob"></div>
+    <div class="absolute -bottom-48 right-0 h-[36rem] w-[36rem] rounded-full bg-violet-600/25 blur-3xl animate-blob [animation-delay:-6s]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:28px_28px]"></div>
+  </div>
+
+  <!-- Top bar -->
+  <header class="fixed inset-x-0 top-0 z-20 flex items-center justify-between px-8 py-5">
+    <div class="flex items-center gap-3">
+      <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-400 to-violet-500 shadow-glow">
+        <i data-lucide="sparkles" class="h-5 w-5 text-white"></i>
+      </div>
+      <span class="font-display text-sm font-semibold tracking-wide text-white/90">Bergmann &amp; Voss · Akademie</span>
+    </div>
+    <div class="flex items-center gap-4 text-xs font-medium text-slate-400">
+      <span class="hidden sm:inline">Workshop · 3. März 2027</span>
+      <span id="counter" class="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-semibold text-white">1 / 8</span>
+    </div>
+  </header>
+
+  <main id="slides" class="relative h-full">
+
+    <!-- Slide 1 -->
+    <section class="slide is-active h-full flex-col items-center justify-center px-8 text-center">
+      <span data-animate style="--d:0" class="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-brand-400/10 px-4 py-1.5 text-sm font-semibold text-brand-300">
+        <i data-lucide="graduation-cap" class="h-4 w-4"></i> Halbtages-Workshop für Vertrieb &amp; Service
+      </span>
+      <h1 data-animate style="--d:1" class="font-display text-5xl font-extrabold leading-tight tracking-tight md:text-7xl">
+        KI im <span class="text-gradient">Arbeitsalltag</span>
+      </h1>
+      <p data-animate style="--d:2" class="mt-6 max-w-2xl text-lg text-slate-300 md:text-xl">
+        Von der ersten Prompt-Idee bis zum fertigen Angebot: So sparen wir pro Woche vier Stunden Routinearbeit.
+      </p>
+      <div data-animate style="--d:3" class="mt-10 flex flex-wrap items-center justify-center gap-6 text-sm text-slate-400">
+        <span class="flex items-center gap-2"><i data-lucide="user" class="h-4 w-4 text-brand-400"></i> Moderation: Selin Kaya</span>
+        <span class="flex items-center gap-2"><i data-lucide="clock" class="h-4 w-4 text-brand-400"></i> 09:00 – 13:00 Uhr</span>
+        <span class="flex items-center gap-2"><i data-lucide="map-pin" class="h-4 w-4 text-brand-400"></i> Raum Elbe, 4. OG</span>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide h-full flex-col justify-center px-8 md:px-24">
+      <p data-animate style="--d:0" class="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-brand-400">Ablauf</p>
+      <h2 data-animate style="--d:1" class="font-display text-4xl font-bold md:text-5xl">Unser Vormittag in vier Blöcken</h2>
+      <div class="mt-12 grid gap-5 md:grid-cols-4">
+        <div data-animate style="--d:2" class="glass rounded-3xl border border-white/10 p-6">
+          <p class="font-display text-3xl font-bold text-brand-400">09:00</p>
+          <h3 class="mt-3 text-lg font-bold">Grundlagen</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Was Sprachmodelle können – und wo sie zuverlässig danebenliegen.</p>
+        </div>
+        <div data-animate style="--d:3" class="glass rounded-3xl border border-white/10 p-6">
+          <p class="font-display text-3xl font-bold text-brand-400">09:45</p>
+          <h3 class="mt-3 text-lg font-bold">Gute Prompts</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Die Vier-Bausteine-Formel mit Beispielen aus unserem Postfach.</p>
+        </div>
+        <div data-animate style="--d:4" class="glass rounded-3xl border border-white/10 p-6">
+          <p class="font-display text-3xl font-bold text-brand-400">10:45</p>
+          <h3 class="mt-3 text-lg font-bold">Praxis-Session</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">In Dreiergruppen: Angebot, Reklamation, Gesprächsnotiz.</p>
+        </div>
+        <div data-animate style="--d:5" class="glass rounded-3xl border border-coral/40 p-6">
+          <p class="font-display text-3xl font-bold text-coral">12:15</p>
+          <h3 class="mt-3 text-lg font-bold">Regeln &amp; Datenschutz</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Was darf rein, was nicht? Unsere Leitplanken im Überblick.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide h-full flex-col justify-center px-8 md:px-24">
+      <div class="grid items-center gap-12 md:grid-cols-2">
+        <div>
+          <p data-animate style="--d:0" class="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-brand-400">Warum jetzt?</p>
+          <h2 data-animate style="--d:1" class="font-display text-4xl font-bold leading-tight md:text-5xl">Wir verbringen <span class="text-coral">38 %</span> der Woche mit Schreiben</h2>
+          <p data-animate style="--d:2" class="mt-5 text-lg text-slate-300">Das ergab unsere interne Zeiterfassung im Herbst. Der größte Teil davon sind wiederkehrende Texte.</p>
+          <ul class="mt-8 space-y-4">
+            <li data-animate style="--d:3" class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint/20 text-mint"><i data-lucide="check" class="h-4 w-4"></i></span>
+              <span><strong class="text-white">Angebote &amp; Nachfassmails</strong> – im Schnitt 23 pro Person und Woche</span>
+            </li>
+            <li data-animate style="--d:4" class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint/20 text-mint"><i data-lucide="check" class="h-4 w-4"></i></span>
+              <span><strong class="text-white">Gesprächsnotizen im CRM</strong> – oft erst Tage später nachgetragen</span>
+            </li>
+            <li data-animate style="--d:5" class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint/20 text-mint"><i data-lucide="check" class="h-4 w-4"></i></span>
+              <span><strong class="text-white">Antworten auf Standardanfragen</strong> – 61 % aller Service-Tickets</span>
+            </li>
+          </ul>
+        </div>
+        <div data-animate style="--d:3" class="relative">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80" alt="Team arbeitet gemeinsam am Laptop" class="aspect-[4/3] w-full rounded-3xl object-cover shadow-2xl ring-1 ring-white/10">
+          <div class="glass absolute -bottom-6 -left-6 rounded-2xl border border-white/15 px-5 py-4 shadow-xl">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Zeitersparnis im Pilot</p>
+            <p class="font-display text-3xl font-bold text-mint">4,1 Std.</p>
+            <p class="text-xs text-slate-400">pro Person und Woche</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide h-full flex-col justify-center px-8 md:px-24">
+      <p data-animate style="--d:0" class="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-brand-400">Die Formel</p>
+      <h2 data-animate style="--d:1" class="font-display text-4xl font-bold md:text-5xl">Ein guter Prompt hat vier Bausteine</h2>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <article data-animate style="--d:2" class="group rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 to-white/0 p-6 transition hover:-translate-y-1 hover:border-brand-400/60">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500/20 text-brand-300"><i data-lucide="drama" class="h-6 w-6"></i></div>
+          <h3 class="text-xl font-bold">1. Rolle</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">„Du bist Vertriebsmitarbeiterin bei einem Großhändler für Elektrotechnik.“</p>
+        </article>
+        <article data-animate style="--d:3" class="group rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 to-white/0 p-6 transition hover:-translate-y-1 hover:border-brand-400/60">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-500/20 text-violet-300"><i data-lucide="target" class="h-6 w-6"></i></div>
+          <h3 class="text-xl font-bold">2. Aufgabe</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">„Schreibe eine Nachfassmail zu unserem Angebot vom 12. Februar.“</p>
+        </article>
+        <article data-animate style="--d:4" class="group rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 to-white/0 p-6 transition hover:-translate-y-1 hover:border-brand-400/60">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-coral/20 text-coral"><i data-lucide="file-text" class="h-6 w-6"></i></div>
+          <h3 class="text-xl font-bold">3. Kontext</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">„Der Kunde hat nach Lieferzeiten gefragt und noch nicht geantwortet.“</p>
+        </article>
+        <article data-animate style="--d:5" class="group rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 to-white/0 p-6 transition hover:-translate-y-1 hover:border-brand-400/60">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-mint/20 text-mint"><i data-lucide="layout-list" class="h-6 w-6"></i></div>
+          <h3 class="text-xl font-bold">4. Format</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">„Maximal 90 Wörter, freundlich, per Sie, mit konkretem Terminvorschlag.“</p>
+        </article>
+      </div>
+      <p data-animate style="--d:6" class="mt-8 flex items-center gap-2 text-sm text-slate-400"><i data-lucide="lightbulb" class="h-4 w-4 text-amber-300"></i> Merksatz: <em class="text-slate-200">Wer, was, warum, wie.</em></p>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide h-full flex-col justify-center px-8 md:px-24">
+      <p data-animate style="--d:0" class="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-brand-400">Vorher / Nachher</p>
+      <h2 data-animate style="--d:1" class="font-display text-4xl font-bold md:text-5xl">Derselbe Wunsch, zwei Ergebnisse</h2>
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <div data-animate style="--d:2" class="rounded-3xl border border-coral/30 bg-coral/5 p-7">
+          <div class="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-coral"><i data-lucide="x-circle" class="h-5 w-5"></i> Schwach</div>
+          <pre class="whitespace-pre-wrap rounded-2xl bg-black/40 p-5 font-mono text-sm leading-relaxed text-slate-300">Schreib eine Mail an den Kunden wegen dem Angebot.</pre>
+          <p class="mt-4 text-sm text-slate-400">Ergebnis: generischer Text, falscher Ton, drei Rückfragen nötig.</p>
+        </div>
+        <div data-animate style="--d:3" class="rounded-3xl border border-mint/30 bg-mint/5 p-7 shadow-glow">
+          <div class="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-mint"><i data-lucide="check-circle-2" class="h-5 w-5"></i> Stark</div>
+          <pre class="whitespace-pre-wrap rounded-2xl bg-black/40 p-5 font-mono text-sm leading-relaxed text-slate-200">Du bist Vertriebsmitarbeiterin bei Bergmann &amp; Voss.
+Schreibe eine Nachfassmail an Herrn Albrecht (Einkauf, Stadtwerke Lünen)
+zu Angebot A-20417 über 240 LED-Leuchten.
+Er wartet auf die Lieferzeit: 3 Wochen ab Bestellung.
+Max. 90 Wörter, per Sie, mit Terminvorschlag für Donnerstag.</pre>
+          <p class="mt-4 text-sm text-slate-400">Ergebnis: versandfertig nach einer kleinen Korrektur.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide h-full flex-col justify-center px-8 md:px-24">
+      <p data-animate style="--d:0" class="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-brand-400">Praxis-Session</p>
+      <h2 data-animate style="--d:1" class="font-display text-4xl font-bold md:text-5xl">Jetzt seid ihr dran <span class="text-gradient">– 45 Minuten</span></h2>
+      <div class="mt-10 grid gap-6 lg:grid-cols-3">
+        <div data-animate style="--d:2" class="glass relative overflow-hidden rounded-3xl border border-white/10 p-7">
+          <span class="absolute -right-3 -top-6 font-display text-[7rem] font-extrabold leading-none text-white/5">A</span>
+          <span class="inline-block rounded-full bg-brand-500/20 px-3 py-1 text-xs font-bold text-brand-300">Gruppe A</span>
+          <h3 class="mt-4 text-xl font-bold">Angebot erstellen</h3>
+          <p class="mt-2 text-sm text-slate-400">Aus einer Telefonnotiz wird ein vollständiges Angebotsschreiben mit drei Positionen.</p>
+          <p class="mt-5 flex items-center gap-2 text-xs font-semibold text-slate-300"><i data-lucide="timer" class="h-4 w-4"></i> 15 Min. + 5 Min. Review</p>
+        </div>
+        <div data-animate style="--d:3" class="glass relative overflow-hidden rounded-3xl border border-white/10 p-7">
+          <span class="absolute -right-3 -top-6 font-display text-[7rem] font-extrabold leading-none text-white/5">B</span>
+          <span class="inline-block rounded-full bg-violet-500/20 px-3 py-1 text-xs font-bold text-violet-300">Gruppe B</span>
+          <h3 class="mt-4 text-xl font-bold">Reklamation beantworten</h3>
+          <p class="mt-2 text-sm text-slate-400">Verärgerter Kunde, verspätete Lieferung: empathisch antworten und Lösung anbieten.</p>
+          <p class="mt-5 flex items-center gap-2 text-xs font-semibold text-slate-300"><i data-lucide="timer" class="h-4 w-4"></i> 15 Min. + 5 Min. Review</p>
+        </div>
+        <div data-animate style="--d:4" class="glass relative overflow-hidden rounded-3xl border border-white/10 p-7">
+          <span class="absolute -right-3 -top-6 font-display text-[7rem] font-extrabold leading-none text-white/5">C</span>
+          <span class="inline-block rounded-full bg-mint/20 px-3 py-1 text-xs font-bold text-mint">Gruppe C</span>
+          <h3 class="mt-4 text-xl font-bold">Gesprächsnotiz fürs CRM</h3>
+          <p class="mt-2 text-sm text-slate-400">Aus einem Transkript die fünf wichtigsten Punkte und nächste Schritte ableiten.</p>
+          <p class="mt-5 flex items-center gap-2 text-xs font-semibold text-slate-300"><i data-lucide="timer" class="h-4 w-4"></i> 15 Min. + 5 Min. Review</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide h-full flex-col justify-center px-8 md:px-24">
+      <p data-animate style="--d:0" class="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-brand-400">Leitplanken</p>
+      <h2 data-animate style="--d:1" class="font-display text-4xl font-bold md:text-5xl">Was darf rein – und was nicht?</h2>
+      <div data-animate style="--d:2" class="mt-10 overflow-hidden rounded-3xl border border-white/10">
+        <table class="w-full text-left text-sm md:text-base">
+          <thead class="bg-white/10 text-xs uppercase tracking-wider text-slate-300">
+            <tr>
+              <th class="px-6 py-4 font-semibold">Datenart</th>
+              <th class="px-6 py-4 font-semibold">Beispiel</th>
+              <th class="px-6 py-4 font-semibold">Freigabe</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            <tr class="hover:bg-white/5">
+              <td class="px-6 py-4 font-semibold">Öffentliche Infos</td>
+              <td class="px-6 py-4 text-slate-400">Produktdatenblätter, Preislisten 2027</td>
+              <td class="px-6 py-4"><span class="rounded-full bg-mint/15 px-3 py-1 text-xs font-bold text-mint">Erlaubt</span></td>
+            </tr>
+            <tr class="hover:bg-white/5">
+              <td class="px-6 py-4 font-semibold">Kundenkorrespondenz</td>
+              <td class="px-6 py-4 text-slate-400">E-Mails, Angebote, Auftragsnummern</td>
+              <td class="px-6 py-4"><span class="rounded-full bg-amber-400/15 px-3 py-1 text-xs font-bold text-amber-300">Nur im Firmen-Account</span></td>
+            </tr>
+            <tr class="hover:bg-white/5">
+              <td class="px-6 py-4 font-semibold">Personenbezogene Daten</td>
+              <td class="px-6 py-4 text-slate-400">Private Adressen, Geburtsdaten, Bankverbindungen</td>
+              <td class="px-6 py-4"><span class="rounded-full bg-coral/15 px-3 py-1 text-xs font-bold text-coral">Nicht erlaubt</span></td>
+            </tr>
+            <tr class="hover:bg-white/5">
+              <td class="px-6 py-4 font-semibold">Vertrauliche Konditionen</td>
+              <td class="px-6 py-4 text-slate-400">Rahmenverträge, Einkaufspreise, Margen</td>
+              <td class="px-6 py-4"><span class="rounded-full bg-coral/15 px-3 py-1 text-xs font-bold text-coral">Nicht erlaubt</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-animate style="--d:3" class="mt-6 text-sm text-slate-400">Im Zweifel gilt: erst fragen – <a href="mailto:datenschutz@bergmann-voss.example" class="font-semibold text-brand-300 underline decoration-brand-300/40 underline-offset-4 hover:text-brand-100">datenschutz@bergmann-voss.example</a></p>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide h-full flex-col items-center justify-center px-8 text-center">
+      <div data-animate style="--d:0" class="mb-8 flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-brand-400 to-violet-500 shadow-glow">
+        <i data-lucide="rocket" class="h-10 w-10 text-white"></i>
+      </div>
+      <h2 data-animate style="--d:1" class="font-display text-5xl font-extrabold md:text-6xl">Eure <span class="text-gradient">nächsten Schritte</span></h2>
+      <ol data-animate style="--d:2" class="mt-10 grid max-w-4xl gap-4 text-left md:grid-cols-3">
+        <li class="glass rounded-2xl border border-white/10 p-5"><span class="font-display text-2xl font-bold text-brand-400">1</span><p class="mt-2 text-sm text-slate-300">Bis Freitag: drei eigene Prompts in der Team-Bibliothek ablegen.</p></li>
+        <li class="glass rounded-2xl border border-white/10 p-5"><span class="font-display text-2xl font-bold text-brand-400">2</span><p class="mt-2 text-sm text-slate-300">Ab KW 11: wöchentliche „Prompt-Sprechstunde“, dienstags um 11 Uhr.</p></li>
+        <li class="glass rounded-2xl border border-white/10 p-5"><span class="font-display text-2xl font-bold text-brand-400">3</span><p class="mt-2 text-sm text-slate-300">In sechs Wochen: Retro und Messung der Zeitersparnis.</p></li>
+      </ol>
+      <a data-animate style="--d:3" href="https://example.com/feedback-ki-workshop" class="mt-10 inline-flex items-center gap-2 rounded-full bg-brand-500 px-8 py-4 text-base font-bold text-white shadow-lg shadow-brand-500/40 transition hover:bg-brand-400 hover:shadow-glow">
+        Feedback geben <i data-lucide="arrow-right" class="h-5 w-5"></i>
+      </a>
+      <p data-animate style="--d:4" class="mt-6 text-sm text-slate-500">Danke fürs Mitmachen!</p>
+    </section>
+  </main>
+
+  <!-- Bottom controls -->
+  <footer class="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between px-8 py-5">
+    <div id="dots" class="flex items-center gap-2"></div>
+    <div class="flex items-center gap-3">
+      <button id="prev" class="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white backdrop-blur transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30" aria-label="Zurück">
+        <i data-lucide="chevron-left" class="h-5 w-5"></i>
+      </button>
+      <button id="next" class="flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-ink transition hover:bg-brand-100 disabled:cursor-not-allowed disabled:opacity-30" aria-label="Weiter">
+        Weiter <i data-lucide="chevron-right" class="h-5 w-5"></i>
+      </button>
+    </div>
+  </footer>
+  <div class="fixed inset-x-0 bottom-0 z-30 h-1 bg-white/5">
+    <div id="progress" class="h-full w-0 bg-gradient-to-r from-brand-400 via-violet-400 to-coral transition-all duration-500"></div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('counter');
+    const progress = document.getElementById('progress');
+    const dotsEl = document.getElementById('dots');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    let index = 0;
+
+    // Create dots
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'h-2 w-2 rounded-full bg-white/20 transition-all duration-300 hover:bg-white/50';
+      dot.setAttribute('aria-label', `Folie ${i + 1}`);
+      dot.addEventListener('click', () => goTo(i));
+      dotsEl.appendChild(dot);
+    });
+
+    function goTo(i) {
+      index = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach((s, n) => s.classList.toggle('is-active', n === index));
+      counter.textContent = `${index + 1} / ${slides.length}`;
+      progress.style.width = `${((index + 1) / slides.length) * 100}%`;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === slides.length - 1;
+      Array.from(dotsEl.children).forEach((d, n) => {
+        d.classList.toggle('w-8', n === index);
+        d.classList.toggle('bg-brand-400', n === index);
+        d.classList.toggle('w-2', n !== index);
+        d.classList.toggle('bg-white/20', n !== index);
+      });
+    }
+
+    prevBtn.addEventListener('click', () => goTo(index - 1));
+    nextBtn.addEventListener('click', () => goTo(index + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); goTo(index + 1); }
+      if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); goTo(index - 1); }
+      if (e.key === 'Home') goTo(0);
+      if (e.key === 'End') goTo(slides.length - 1);
+    });
+
+    // Swipe support
+    let startX = null;
+    document.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 60) goTo(index + (dx < 0 ? 1 : -1));
+      startX = null;
+    }, { passive: true });
+
+    goTo(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scroll-driven page</title>
+<style>
+  body { font: 18px/1.4 system-ui, sans-serif; margin: 0; }
+  section { height: 900px; padding: 40px; box-sizing: border-box; border-bottom: 1px solid #ccd; }
+  .reveal { opacity: 0; }
+  .reveal.shown { opacity: 1; }
+  #fixed { position: fixed; right: 8px; top: 8px; background: #fff; padding: 4px 8px; font-size: 12px; }
+</style>
+</head>
+<body>
+<!-- The patterns of AOS / reveal-on-scroll pages: a throttled scroll handler (clock + trailing timer) adds a class
+     to what came into view, an IntersectionObserver starts a frame-driven count-up. A ticker that runs all the time
+     stands for a carousel or a clock. -->
+<div id="fixed">ticks <span id="ticks">0</span></div>
+<section id="a"><h2 class="reveal" id="r1">First</h2></section>
+<section id="b"><h2 class="reveal" id="r2">Second</h2></section>
+<section id="c"><h2 class="reveal" id="r3">Third</h2><p>Count: <span id="count">0</span></p></section>
+<section id="d"><h2 class="reveal" id="r4">Fourth</h2></section>
+<script>
+  // lodash-style throttle: leading call, then one trailing call after `wait`
+  function throttle(fn, wait) {
+    var last = 0, timer = 0;
+    return function () {
+      var now = Date.now();
+      if (now - last >= wait) { last = now; fn(); }
+      else if (!timer) timer = setTimeout(function () { timer = 0; last = Date.now(); fn(); }, wait - (now - last));
+    };
+  }
+  function revealVisible() {
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight - 50) el.classList.add('shown');
+    });
+  }
+  window.addEventListener('scroll', throttle(revealVisible, 99));
+  revealVisible();
+
+  var started = false;
+  new IntersectionObserver(function (entries) {
+    if (started || !entries.some(function (e) { return e.isIntersecting; })) return;
+    started = true;
+    var t0 = performance.now();
+    (function frame(t) {
+      var p = Math.min(1, (t - t0) / 1000);
+      document.getElementById('count').textContent = String(Math.round(p * 250));
+      if (p < 1) requestAnimationFrame(frame);
+    })(t0);
+  }).observe(document.getElementById('count'));
+
+  var ticks = 0;
+  setInterval(function () { document.getElementById('ticks').textContent = String(++ticks); }, 1000);
+</script>
+</body>
+</html>

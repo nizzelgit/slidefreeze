@@ -1,0 +1,88 @@
+{
+  "file": "charts-d3-deck.html",
+  "framework": "Vanilla JS deck with Chart.js and D3",
+  "libraries": [
+    "chart.js@4.4.4 (UMD)",
+    "d3@7.9.0",
+    "Google Fonts: DM Sans, DM Serif Display"
+  ],
+  "slides": 7,
+  "navigation": "Keyboard (ArrowRight/Space/PageDown, ArrowLeft/PageUp, Home, End), ‹ › buttons, touch swipe. showSlide(index) toggles .active (opacity/visibility/scale); all slides stay in the DOM. document.title is rewritten per slide from data-title.",
+  "staticText": [
+    "Mehr Sonne,",
+    "Die wichtigsten Kennzahlen",
+    "48,6 Mio. €",
+    "▲ 12,4 % ggü. Vorjahr",
+    "Stärkstes drittes Quartal der Firmengeschichte",
+    "Jahresprognose bestätigt:"
+  ],
+  "scriptText": [
+    {
+      "text": "bar chart axis labels Q1–Q4, legend 2025/2026, bar heights",
+      "source": "const quarters, revenue2025, revenue2026 → renderRevenueChart() (canvas#chart-revenue, pixels not DOM text)"
+    },
+    {
+      "text": "line chart months Jan–Sep, legend Privatkunden/Gewerbekunden",
+      "source": "const months, newPrivateCustomers, newBusinessCustomers → renderCustomersChart() (canvas)"
+    },
+    {
+      "text": "doughnut legend \"Speicher & Wallbox\" etc.",
+      "source": "const revenueMix[].label/share/color → renderMixChart() (canvas)"
+    },
+    {
+      "text": "Bayern, Baden-Württemberg … (SVG axis labels)",
+      "source": "const regions[].name → D3 axisLeft in renderRegionsChart() (svg#d3-chart <text>)"
+    },
+    {
+      "text": "11,8",
+      "source": "regions[0].mwp formatted with toLocaleString(\"de-DE\") into svg text.value-label"
+    },
+    {
+      "text": "1 / 7",
+      "source": "showSlide() sets #counter textContent; the HTML contains the same string as static initial value"
+    }
+  ],
+  "animations": "CSS slide transition (opacity + scale), KPI tiles keyframe \"rise\" with nth-child delays when slide becomes .active, rotating SVG sun rays (keyframes spin), Chart.js charts destroyed and re-created 250 ms after each slide change for entrance animation (per-bar delay), D3 transition growing bar widths with staggered delay and fading value labels.",
+  "editTargets": [
+    {
+      "what": "change KPI \"48,6 Mio. €\" to \"49,1 Mio. €\"",
+      "where": "slide 2",
+      "selectorHint": ".kpi:nth-child(1) .kpi-value (static HTML)"
+    },
+    {
+      "what": "change KPI trend text \"▼ 3,1 % ggü. Q2\"",
+      "where": "slide 2",
+      "selectorHint": ".kpi:nth-child(4) .kpi-trend.down"
+    },
+    {
+      "what": "change bar value Q3 2026 from 48.6 to 49.1",
+      "where": "slide 3",
+      "selectorHint": "const revenue2026[2] in <script>"
+    },
+    {
+      "what": "edit note \"+5,4 Mio. €\" and its description",
+      "where": "slide 3",
+      "selectorHint": "section[data-chart=\"revenue\"] .note:first-child"
+    },
+    {
+      "what": "change doughnut share of \"Speicher & Wallbox\" from 19 to 21 and rename the segment",
+      "where": "slide 5",
+      "selectorHint": "const revenueMix[2]"
+    },
+    {
+      "what": "change Bayern value from 11.8 to 12.4 MWp",
+      "where": "slide 6",
+      "selectorHint": "const regions[0].mwp (D3 data)"
+    },
+    {
+      "what": "edit outlook card heading \"Gewerbe-Offensive\"",
+      "where": "slide 7",
+      "selectorHint": ".outlook-card:nth-child(2) h3"
+    },
+    {
+      "what": "change accent green/lime of theme (charts use hard-coded hex copies)",
+      "where": "global",
+      "selectorHint": ":root --green / --lime plus hex values in chart configs"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Inline SVG</title></head>
+<body>
+<h1>Diagrams</h1>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" width="300" height="160" style="background:#fafafa">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
+    <clipPath id="c1"><rect x="0" y="0" width="150" height="80"/></clipPath>
+  </defs>
+  <rect x="10" y="10" width="120" height="60" rx="8" fill="url(#g1)"/>
+  <circle cx="200" cy="50" r="30" fill="#10b981" />
+  <text x="20" y="110" font-family="Arial" font-size="18">Hello &amp; welcome</text>
+  <g transform="translate(150,100)"><path d="M0 0 L40 0 L20 30 Z" fill="orange"/></g>
+  <foreignObject x="10" y="120" width="200" height="30"><div xmlns="http://www.w3.org/1999/xhtml">HTML in SVG</div></foreignObject>
+</svg>
+<p>Text after the svg with <svg width="12" height="12"><circle cx="6" cy="6" r="5"/></svg> inline icon.</p>
+<math><mi>x</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math>
+</body>
+</html>

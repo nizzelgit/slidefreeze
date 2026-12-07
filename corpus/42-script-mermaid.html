@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Diagram and code (Mermaid / highlight.js stubs)</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 24px; }
+  pre.mermaid svg { border: 1px solid #ccd; }
+  pre.code-block { background: #f4f5f8; padding: 12px; }
+  .hljs-number { color: #a33; }
+</style>
+</head>
+<body>
+<h1>Training loop</h1>
+
+<pre class="mermaid">
+flowchart LR
+    A[Load data] --> B{Converged?}
+    B -- no --> C[Train epoch]
+    C --> I[Save checkpoint]
+    I --> B
+    G-->>C: 200 OK (38 ms)
+</pre>
+
+<pre class="code-block"><div class="code-title">train.py</div><code class="language-python">model = Net(hidden=128)
+optimizer = SGD(model.parameters(), lr=0.01)
+if loss &lt; best: save(model)</code></pre>
+
+<script>
+  // Stand-in for Mermaid: draws every label of the diagram source as SVG text and replaces the source.
+  (function () {
+    var NS = 'http://www.w3.org/2000/svg';
+    document.querySelectorAll('pre.mermaid').forEach(function (pre) {
+      var src = pre.textContent, labels = [], m;
+      var re = /[\[{]([^\]}]+)[\]}]|: (.+)$/gm;
+      while ((m = re.exec(src))) labels.push((m[1] || m[2]).trim());
+      var svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('width', 420);
+      svg.setAttribute('height', 24 * labels.length + 12);
+      labels.forEach(function (l, i) {
+        var t = document.createElementNS(NS, 'text');
+        t.setAttribute('x', 12);
+        t.setAttribute('y', 24 * (i + 1));
+        t.setAttribute('class', 'nodeLabel');
+        t.textContent = l;
+        svg.appendChild(t);
+      });
+      pre.textContent = '';
+      pre.appendChild(svg);
+    });
+    // Stand-in for highlight.js: wraps the numbers of the code in spans.
+    document.querySelectorAll('pre code').forEach(function (code) {
+      var text = code.textContent;
+      code.textContent = '';
+      text.split(/(\d+(?:\.\d+)?)/).forEach(function (part, i) {
+        if (i % 2) { var s = document.createElement('span'); s.className = 'hljs-number'; s.textContent = part; code.appendChild(s); }
+        else code.appendChild(document.createTextNode(part));
+      });
+    });
+  })();
+</script>
+</body>
+</html>

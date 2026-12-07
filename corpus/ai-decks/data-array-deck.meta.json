@@ -1,0 +1,63 @@
+{
+  "file": "data-array-deck.html",
+  "framework": "none (vanilla JS; slides defined as a `const slides = [...]` array of objects and rendered one at a time into #slideContainer with template literals + innerHTML)",
+  "libraries": [
+    "Google Fonts (Poppins) via fonts.googleapis.com/css2 (unversioned)"
+  ],
+  "slides": 8,
+  "navigation": "ArrowRight / Space, button #nextBtn (\"Next →\"), or click a .dot; only the current slide exists in the DOM",
+  "staticText": [
+    "HALCYON",
+    "Onboarding",
+    "← Previous",
+    "Next →"
+  ],
+  "scriptText": [
+    "ALL slide content is produced at runtime by renderSlide(slides[i]) and written with container.innerHTML: e.g. \"Welcome to Halcyon\", \"Our mission\", \"Founded in 2016 in Rotterdam by two former nurses\", \"286\", \"Marit de Vries\", \"Open my checklist\". The source of truth is the JS array literal in the inline <script> (some strings contain HTML such as <span> / <strong>)",
+    "Section name in #sectionName (\"Onboarding\" statically, then slides[i].section, e.g. \"About us\"), page number \"2 / 8\" in #pageNumber (empty in the HTML), and the .dot elements are set by JS",
+    "Slide images are data:image/svg+xml URIs built by makeIllustration(colorA, colorB, label); the label text (e.g. \"Halcyon Clinic Suite\") is inside the SVG data URI"
+  ],
+  "animations": "On navigation the old .slide gets .leaving (CSS transition opacity/transform, 350 ms timeout), then innerHTML is replaced and the new .slide gets .show after a forced reflow. Bullets (@keyframes bulletIn) and stat/person cards (@keyframes popIn) animate in with inline animation-delay generated in the template literals.",
+  "editTargets": [
+    {
+      "what": "change title 'Welcome to Halcyon' (string with <span> in slides[0].title)",
+      "where": "slide 1 (JS array)",
+      "selectorHint": "script: slides[0].title; DOM: #slideContainer .slide h1"
+    },
+    {
+      "what": "change stat 'Employees' from '286' to '302'",
+      "where": "slide 3 (JS array)",
+      "selectorHint": "script: slides[2].stats[0].value; DOM: .stat-card:nth-child(1) .stat-value"
+    },
+    {
+      "what": "edit bullet 'Trusted by 3,400 clinics in 9 European countries'",
+      "where": "slide 2 (JS array)",
+      "selectorHint": "script: slides[1].bullets[1]; DOM: .bullets li:nth-child(2) span:last-child"
+    },
+    {
+      "what": "rename person 'Lucía Santos' / role 'Your onboarding buddy'",
+      "where": "slide 5 (JS array)",
+      "selectorHint": "script: slides[4].people[2]; DOM: .person-card:nth-child(3) h4"
+    },
+    {
+      "what": "change CTA label 'Open my checklist' and its href",
+      "where": "slide 8 (JS array)",
+      "selectorHint": "script: slides[7].cta; DOM: a.cta-button"
+    },
+    {
+      "what": "change static logo text 'HALCYON'",
+      "where": "shell (all slides)",
+      "selectorHint": ".topbar .logo"
+    },
+    {
+      "what": "change static button label '← Previous' (written as &larr; entity)",
+      "where": "shell (all slides)",
+      "selectorHint": "#prevBtn"
+    },
+    {
+      "what": "change theme colour --primary from #7c3aed",
+      "where": "<style> :root",
+      "selectorHint": ":root { --primary }"
+    }
+  ]
+}

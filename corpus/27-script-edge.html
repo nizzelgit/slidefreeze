@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Script edge cases</title>
+<script>
+  // comment with </div> and <p>fake</p>
+  var s = "<scr" + "ipt>alert(1)</scr" + "ipt>";
+  var html = '<div class="x">&amp; not decoded</div>';
+  if (1 < 2 && 3 > 2) { console.log(`template ${s}`); }
+  <!-- html-style comment inside script
+  var a = 1; // -->
+</script>
+<script type="module">import { a } from 'data:text/javascript,export const a = 1'; window.modLoaded = !!a;</script>
+<script src="https://example.com/x.js" async defer></script>
+<script>
+  /* unterminated-looking */ document.write('<!-- <script>x</script> -->');
+</script>
+<style>
+  p::after { content: "<b>"; }
+  /* </style> in comment still ends the style element in HTML */
+</style>
+<noscript><p>Please enable JavaScript.</p></noscript>
+</head>
+<body>
+<p id="after">After scripts</p>
+<script>var tail = 1</script>
+</body>
+</html>

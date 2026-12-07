@@ -1,0 +1,67 @@
+{
+  "file": "marp-export.html",
+  "framework": "Marp (marp-cli HTML export, bespoke template, imitation)",
+  "libraries": [
+    "none external; inline bespoke-like navigation script (hand-written compact re-implementation, not the original ~50 kB Marp bundle)",
+    "Google Fonts via @import in <style>: Manrope, IBM Plex Mono",
+    "image: picsum.photos/id/180 as CSS background-image"
+  ],
+  "slides": 7,
+  "navigation": "ArrowRight / ArrowDown / PageDown / Space = next (reveals list fragments first on slides 2 and 7); ArrowLeft/Up = previous; Home/End; mouse wheel; on-screen controller at the bottom (hidden after 2 s without mouse movement); URL hash #<page> (+ ?f=<fragment>).",
+  "staticText": [
+    "Data Platform Onboarding Workshop",
+    "What we will cover",
+    "ingested per day",
+    "Three rules we work by",
+    "Your first two weeks"
+  ],
+  "scriptText": [
+    "\"Page 1 of 7\" in the on-screen controller (span[data-bespoke-marp-osc=\"page\"]) is written by the inline script",
+    "Pagination \"2 / 7\" bottom right is CSS generated content: section::after { content: attr(data-marpit-pagination) \" / \" attr(data-marpit-pagination-total) }",
+    "Underline bar below every h2 is a CSS ::after pseudo element",
+    "Button glyphs in the controller are CSS ::before content; the button text (\"Previous slide\") has font-size 0"
+  ],
+  "animations": "No slide transition; the script toggles class bespoke-marp-active on the <svg> (opacity/content-visibility switch). List fragments get data-bespoke-marp-fragment=\"inactive|active\" (visibility:hidden until revealed). Progress bar width transition (0.2 s) and controller fade (opacity 0.2 s) on slide change/mouse idle.",
+  "editTargets": [
+    {
+      "what": "change KPI '2.4 TB' to '2.9 TB' and its note '+18% vs. Q2'",
+      "where": "slide 3",
+      "selectorHint": "section[id=\"3\"] .kpi:nth-child(1) b"
+    },
+    {
+      "what": "edit the title 'Data Platform Onboarding Workshop' (text sits in an h1 inside svg > foreignObject > section)",
+      "where": "slide 1",
+      "selectorHint": "section[id=\"1\"] h1"
+    },
+    {
+      "what": "change the footer 'Helix Robotics · Data Platform Team' (repeated as <footer> in every section and in data-footer / style --footer)",
+      "where": "all slides",
+      "selectorHint": "section > footer"
+    },
+    {
+      "what": "replace the split background photo",
+      "where": "slide 4 (three <section id=\"4\"> elements with duplicate id)",
+      "selectorHint": "section[data-marpit-advanced-background=\"background\"] figure[style*=\"background-image\"]"
+    },
+    {
+      "what": "change agenda time '13:30' to '13:15' in a fragment list item",
+      "where": "slide 2",
+      "selectorHint": "section[id=\"2\"] li[data-marpit-fragment=\"2\"] strong"
+    },
+    {
+      "what": "edit a table cell: dbt models '1,312' to '1,340'",
+      "where": "slide 3",
+      "selectorHint": "section[id=\"3\"] table tbody tr:nth-child(2) td:last-child"
+    },
+    {
+      "what": "change the theme accent colour --helix-primary (#7c5cff), defined on the section rule, not on :root",
+      "where": "second <style> block",
+      "selectorHint": "div#\\:\\$p>svg>foreignObject>section { --helix-primary }"
+    },
+    {
+      "what": "edit SQL text inside the highlighted code block (hljs spans), e.g. 7 days to 14",
+      "where": "slide 5",
+      "selectorHint": "section[id=\"5\"] pre code .hljs-number"
+    }
+  ]
+}

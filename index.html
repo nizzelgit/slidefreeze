@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slidefreeze</title>
+  <link rel="stylesheet" href="/src/shell/styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="toolbar" role="toolbar" aria-label="Editor toolbar">
+    <div class="grp">
+      <button class="btn" data-action="open" data-testid="open" title="Open an HTML file (Ctrl+O)">Open</button>
+      <button class="btn primary" data-action="save" data-testid="save" title="Save (Ctrl+S)" disabled>Save</button>
+      <button class="btn" data-action="saveas" data-testid="save-as" title="Save as…" disabled>Save as…</button>
+      <button class="btn" data-action="connect-folder" data-testid="connect-folder" title="Browser only, best effort: choose the folder that contains the document so the canvas shows the images, stylesheets, fonts and scripts it references with relative paths. Files that scripts request while running are not covered; the desktop app shows everything.">Connect folder…</button>
+    </div>
+    <div class="grp">
+      <button class="btn" data-action="undo" data-testid="undo" title="Undo (Ctrl+Z)" disabled>↶ Undo</button>
+      <button class="btn" data-action="redo" data-testid="redo" title="Redo (Ctrl+Y)" disabled>↷ Redo</button>
+    </div>
+    <div class="grp seg" role="group" aria-label="Mode">
+      <button class="btn on" data-action="mode-edit" data-testid="mode-edit" title="Edit mode: scripts run, animations jump to their end state">Edit</button>
+      <button class="btn" data-action="mode-preview" data-testid="mode-preview" title="Preview: the document exactly as written, scripts running normally">Preview</button>
+    </div>
+    <div class="grp">
+      <button class="btn" data-action="live-toggle" data-testid="live-toggle" title="Play the page live (animations, counters, typing). Pause freezes it so you can edit that exact moment." disabled>▶ Play</button>
+      <button class="btn" data-action="live-stop" data-testid="live-stop" title="Stop playback and return to the frozen edit view" disabled>■ Stop</button>
+      <button class="btn" data-action="script-values" data-testid="script-values" title="Change a number or text that a script writes into the page (counters, chart values and labels)"># Value</button>
+      <button class="btn" data-action="interact" data-testid="interact" title="Clicks reach the page itself, e.g. to switch module tabs, so hidden states can be edited">Interact</button>
+    </div>
+    <div class="grp">
+      <button class="btn on" data-action="snap-grid" data-testid="snap-grid" title="Snap moving and resizing to a grid (hold Ctrl while dragging to move freely; Shift+arrow steps one grid cell)">▦ Grid</button>
+      <select id="grid-size" class="sel" data-testid="grid-size" title="Grid cell size in px">
+        <option value="2">2</option><option value="4">4</option><option value="5">5</option><option value="8" selected>8</option>
+        <option value="10">10</option><option value="16">16</option><option value="20">20</option><option value="25">25</option>
+        <option value="32">32</option><option value="40">40</option><option value="50">50</option><option value="100">100</option>
+      </select>
+      <button class="btn on" data-action="snap-objects" data-testid="snap-objects" title="Snap to edges and centres of other elements and show pink guide lines">⇆ Align</button>
+    </div>
+    <div class="grp">
+      <button class="btn" data-action="add-text" data-testid="add-text" title="Add a text box to the current slide">+ Text</button>
+      <button class="btn" data-action="add-rect" data-testid="add-rect" title="Add a rectangle">+ Shape</button>
+      <button class="btn" data-action="add-image" data-testid="add-image" title="Add an image (embedded as data URI)">+ Image</button>
+    </div>
+    <div class="grp">
+      <button class="btn" data-action="bold" data-testid="bold" title="Bold (Ctrl+B while editing text)"><b>B</b></button>
+      <button class="btn" data-action="italic" data-testid="italic" title="Italic"><i>I</i></button>
+      <button class="btn" data-action="underline" data-testid="underline" title="Underline"><u>U</u></button>
+      <button class="btn" data-action="insert-math" data-testid="insert-math" title="Insert a formula at the text cursor (double-click a text and place the cursor first)">∑ Formula</button>
+    </div>
+    <div class="grp">
+      <button class="btn" data-action="edit-text" data-testid="edit-text" title="Edit text of the selection (Enter / double-click)">Edit text</button>
+      <button class="btn" data-action="duplicate" data-testid="duplicate" title="Duplicate (Ctrl+D)">Duplicate</button>
+      <button class="btn" data-action="delete" data-testid="delete" title="Delete (Del)">Delete</button>
+      <button class="btn" data-action="forward" data-testid="forward" title="Move later in source order (in front)">▲</button>
+      <button class="btn" data-action="backward" data-testid="backward" title="Move earlier in source order (behind)">▼</button>
+    </div>
+    <div class="grp seg" role="group" aria-label="View">
+      <button class="btn on" data-action="view-canvas" data-testid="view-canvas">Canvas</button>
+      <button class="btn" data-action="view-split" data-testid="view-split">Split</button>
+      <button class="btn" data-action="view-code" data-testid="view-code">Code</button>
+    </div>
+    <label class="chk" title="Freeze CSS animations/transitions at their end state and throttle timers (edit mode)"><input type="checkbox" id="chk-neutralize" checked data-testid="neutralize"> Freeze animations</label>
+    <span class="spacer"></span>
+    <span id="filename" data-testid="filename" class="filename">no file</span>
+  </header>
+  <main id="workspace" class="view-canvas">
+    <aside id="left">
+      <section id="slides-panel" class="panel empty"><h3>Slides</h3><div id="slides"></div></section>
+      <section id="layers-panel" class="panel grow"><h3>Layers</h3><div id="layers"></div></section>
+    </aside>
+    <section id="center">
+      <div id="canvas-wrap">
+        <div id="empty" data-testid="empty">
+          <h1>Slidefreeze</h1>
+          <p>Edit a presentation or web page visually. The file stays the source of truth: saving changes only the bytes you edited.</p>
+          <p><button class="btn primary big" data-action="open">Open an HTML file…</button> <button class="btn big" data-action="sample" data-testid="sample">Try a sample deck</button></p>
+          <p class="dim">…or drop a file anywhere on this window.</p>
+        </div>
+      </div>
+      <div id="code-wrap" data-testid="code-wrap"></div>
+    </section>
+    <aside id="right"><section class="panel grow"><h3>Properties</h3><div id="props"></div></section></aside>
+  </main>
+  <footer id="status" data-testid="status"></footer>
+  <div id="toasts" aria-live="polite"></div>
+  <input type="file" id="file-input" accept=".html,.htm,text/html" hidden data-testid="file-input">
+</div>
+<script type="module" src="/src/shell/main.ts"></script>
+</body>
+</html>

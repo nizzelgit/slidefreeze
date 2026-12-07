@@ -1,0 +1,67 @@
+{
+  "file": "aos-animatecss-page.html",
+  "framework": "long one-page pitch (plain HTML sections) with AOS scroll reveals and Animate.css classes",
+  "libraries": [
+    "aos@2.3.4 (jsdelivr, css + js)",
+    "animate.css@4.1.1 (cdnjs)",
+    "chart.js@4.4.1 (jsdelivr, UMD)",
+    "Google Fonts: Playfair Display, Poppins"
+  ],
+  "slides": 7,
+  "navigation": "Native page scroll; fixed navbar with anchor links (html { scroll-behavior: smooth }); navbar gets .sticky after 60px",
+  "staticText": [
+    "Meridian Roasters supplies freshly roasted beans, machines and barista training to 340 cafés, hotels and offices across the UK.",
+    "One partner for beans, machines and people.",
+    "Machines that stay up",
+    "From first tasting to first delivery in 14 days.",
+    "Book a free tasting"
+  ],
+  "scriptText": [
+    "Footer year: <span id=\"year\"> contains literal \"2026\" and is overwritten with new Date().getFullYear().",
+    "Chart.js draws labels inside <canvas id=\"salesChart\"> (\"With Meridian\", \"Regional average\", \"Month −2\" ... \"Month 6\"); canvas pixels, not DOM text.",
+    "Process step numbers \"01\"..\"04\" come from a CSS counter (::before), not from HTML."
+  ],
+  "animations": "Hero uses Animate.css classes that run once on load (animate__fadeInDown, animate__fadeInUp, animate__delay-1s/2s, animate__pulse with animate__repeat-2). 43 elements carry data-aos (fade-up, fade-left/right, zoom-in, flip-left, fade-up-right ...) with data-aos-delay / -duration; AOS.init({ once: true, duration: 800 }) adds .aos-init and, when scrolled into view, .aos-animate (CSS transitions from opacity 0 + transform). The Chart.js line chart is created by an IntersectionObserver when 30 % visible and animates for 1.8 s. The CTA button gets animate__tada 1.2 s after its aos:in event; the classes are removed on animationend. END STATE: every [data-aos] element has .aos-animate (opacity 1, transform none), hero elements rest at opacity 1 after their keyframes, chart fully drawn, navbar .sticky when scrolled.",
+  "editTargets": [
+    {
+      "what": "change hero headline incl. highlighted span",
+      "where": "section 1 (hero)",
+      "selectorHint": ".hero h1.animate__animated"
+    },
+    {
+      "what": "replace the hero background image (CSS background url)",
+      "where": "section 1",
+      "selectorHint": ".hero { background: ... url(picsum) }"
+    },
+    {
+      "what": "edit a problem list item",
+      "where": "section 2",
+      "selectorHint": ".problem-list li[data-aos] h4"
+    },
+    {
+      "what": "change KPI value \"+27%\"",
+      "where": "section 4",
+      "selectorHint": ".kpi:nth-child(1) .value"
+    },
+    {
+      "what": "change chart data (lives in the inline script, not in the DOM)",
+      "where": "section 4",
+      "selectorHint": "script: datasets[0].data"
+    },
+    {
+      "what": "edit a testimonial quote, author and portrait",
+      "where": "section 6",
+      "selectorHint": ".testimonial:nth-child(2) blockquote, .author img"
+    },
+    {
+      "what": "change a price in the table",
+      "where": "section 7",
+      "selectorHint": ".price-table tbody tr:nth-child(2) td:last-child"
+    },
+    {
+      "what": "change a data-aos effect or delay on a card",
+      "where": "section 3",
+      "selectorHint": ".offer-card[data-aos=\"flip-left\"]"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "file": "gsap-scrolltrigger-page.html",
+  "framework": "scroll-driven one-page presentation (plain HTML sections) with GSAP ScrollTrigger",
+  "libraries": [
+    "gsap@3.12.5 (cdnjs)",
+    "ScrollTrigger@3.12.5 (cdnjs)",
+    "Google Fonts: Manrope, Fraunces"
+  ],
+  "slides": 6,
+  "navigation": "Native page scroll; nav anchor links (#why, #numbers, #features, #pricing) use scrollIntoView smooth. Sections 2 (.statement) and 4 (.features) are pinned by ScrollTrigger, which wraps them in div.pin-spacer at runtime (so they are no longer direct children of body).",
+  "staticText": [
+    "Solar power that pays for itself in 4 years.",
+    "Twelve months, 1,840 households.",
+    "Four things we obsessed over.",
+    "Stackable battery",
+    "Reserve today, install in spring."
+  ],
+  "scriptText": [
+    ".reveal-text paragraph in section 2 is rewritten via innerHTML into one <span class=\"w\"> per word (text unchanged: \"Energy prices rose 31% in three years. Your roof has been sitting there the whole time, doing nothing.\").",
+    "Counters in section 3 (.counter, literal \"0\") are driven by scroll scrub and end at \"1,840\", \"38%\", \"4.2\", \"96%\"."
+  ],
+  "animations": "Hero: load timeline (from() on tag, h1, sub, buttons, images, badge) plus scrubbed parallax (yPercent/scale) on hero images. Top progress bar scaleX scrubbed over the whole page; nav gets .scrolled after 80px. Section 2 is pinned for +150% while words go from opacity .15 to 1 with stagger (scrub). Section 3: head and cards fade up once; counters are scrubbed between \"top 85%\" and \"top 30%\" of .stats-grid. Section 4 is pinned while .track translates horizontally (x = -(scrollWidth - innerWidth), scrub 1); panel icons animate with containerAnimation. Section 5: images parallax (yPercent from data-parallax), figures reveal via clipPath. Section 6: plans fade up with stagger, .big-word scrubs xPercent 5 -> -35. END STATE (scrolled to bottom): all elements opacity 1 with no entrance offsets, all statement words opacity 1, counters at final values, track fully translated left, progress bar scaleX 1.",
+  "editTargets": [
+    {
+      "what": "change hero headline",
+      "where": "section 1 (hero)",
+      "selectorHint": ".hero h1"
+    },
+    {
+      "what": "change the pinned statement sentence (re-split by JS at load)",
+      "where": "section 2",
+      "selectorHint": "p.reveal-text"
+    },
+    {
+      "what": "change a counter end value (data-value / data-suffix)",
+      "where": "section 3",
+      "selectorHint": ".stat .counter[data-value]"
+    },
+    {
+      "what": "edit a feature panel title, paragraph or bullet",
+      "where": "section 4 (pinned horizontal track)",
+      "selectorHint": ".track .panel:nth-child(2) h3"
+    },
+    {
+      "what": "swap a gallery image and caption",
+      "where": "section 5",
+      "selectorHint": ".gallery-item img, figcaption"
+    },
+    {
+      "what": "change a plan price",
+      "where": "section 6",
+      "selectorHint": ".plan.featured .plan-price"
+    },
+    {
+      "what": "change the primary brand colour",
+      "where": ":root",
+      "selectorHint": "--color-primary"
+    },
+    {
+      "what": "change hero badge text",
+      "where": "section 1",
+      "selectorHint": ".hero-badge"
+    }
+  ]
+}

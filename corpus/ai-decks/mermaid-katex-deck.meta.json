@@ -1,0 +1,85 @@
+{
+  "file": "mermaid-katex-deck.html",
+  "framework": "Vanilla JS deck (technical/education)",
+  "libraries": [
+    "mermaid@10.9.1 (UMD)",
+    "katex@0.16.11 + contrib/auto-render",
+    "highlight.js@11.10.0 (atom-one-dark theme)",
+    "font-awesome@6.5.2 (CSS webfont)",
+    "Google Fonts: Sora, Source Sans 3, Fira Code"
+  ],
+  "slides": 7,
+  "navigation": "Keyboard (ArrowRight/ArrowDown/Space/PageDown, ArrowLeft/ArrowUp/PageUp, Home, End), chevron buttons; update() toggles .active (opacity/visibility/translateY), all slides stay in the DOM; location.hash set to #/n and restored on load.",
+  "staticText": [
+    "Gradient Descent",
+    "Learning objectives",
+    "Derive the update rule",
+    "What happens with different learning rates?",
+    "Homework until Thursday:"
+  ],
+  "scriptText": [
+    {
+      "text": "rendered formulas (L(θ) = …, θ_{t+1} = …, η, N, B)",
+      "source": "TeX source is literal text in the HTML between $…$ / $$…$$; KaTeX auto-render replaces the text nodes with span.katex trees at DOMContentLoaded"
+    },
+    {
+      "text": "Load mini-batch, Forward pass, Epoch finished? … (flowchart labels)",
+      "source": "literal text in <pre class=\"mermaid\"> (slide 4); mermaid.run() replaces the pre content with an SVG after document.fonts.ready"
+    },
+    {
+      "text": "POST /predict {house_id: 4711}, Model server … (sequence diagram)",
+      "source": "literal text in <pre class=\"mermaid\"> (slide 6), replaced by SVG"
+    },
+    {
+      "text": "syntax-highlighted Python code",
+      "source": "literal text in <pre class=\"code-block\"><code class=\"language-python\">; hljs.highlightAll() wraps tokens in span.hljs-* at runtime"
+    },
+    {
+      "text": "1 / 7",
+      "source": "update() writes #slideNumber textContent; same string is the static initial value"
+    }
+  ],
+  "animations": "CSS slide transition (opacity + translateY with delayed visibility), progress bar width transition, button hover transitions. No per-element entrance animations.",
+  "editTargets": [
+    {
+      "what": "change lecture title \"Gradient Descent in Practice\"",
+      "where": "slide 1",
+      "selectorHint": "section.slide:first-child h1 (contains span.hl)"
+    },
+    {
+      "what": "change lecturer name \"Dr. Amara Okafor\"",
+      "where": "slide 1",
+      "selectorHint": ".lecturer strong"
+    },
+    {
+      "what": "edit formula: learning-rate symbol or loss definition",
+      "where": "slide 3",
+      "selectorHint": ".formula-box text node with $$…$$ (TeX source; DOM shows KaTeX spans)"
+    },
+    {
+      "what": "rename flowchart node \"Save checkpoint\" to \"Save best model\"",
+      "where": "slide 4",
+      "selectorHint": "pre.mermaid source line \"H -- Yes --> I[Save checkpoint]\" (DOM shows SVG)"
+    },
+    {
+      "what": "change lr=0.01 to lr=0.005 in the code sample",
+      "where": "slide 5",
+      "selectorHint": "pre.code-block code.language-python (DOM has hljs spans)"
+    },
+    {
+      "what": "change table value 0.1842",
+      "where": "slide 5",
+      "selectorHint": "table.lr-table tbody tr:nth-child(3) td.good"
+    },
+    {
+      "what": "change latency note \"200 OK (38 ms)\" in sequence diagram",
+      "where": "slide 6",
+      "selectorHint": "pre.mermaid source line \"G-->>C: 200 OK (38 ms)\""
+    },
+    {
+      "what": "swap a Font Awesome icon (fa-flag-checkered) and edit the homework text",
+      "where": "slide 7",
+      "selectorHint": "h2 i.fa-solid, .homework"
+    }
+  ]
+}

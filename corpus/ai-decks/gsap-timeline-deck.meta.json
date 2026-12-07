@@ -1,0 +1,65 @@
+{
+  "file": "gsap-timeline-deck.html",
+  "framework": "custom vanilla slide deck (absolutely stacked .slide sections, .active class) animated with GSAP timelines",
+  "libraries": [
+    "gsap@3.12.5 (cdnjs, core only)",
+    "Google Fonts: Inter, Space Grotesk"
+  ],
+  "slides": 8,
+  "navigation": "Keyboard: ArrowRight/PageDown/Space next, ArrowLeft/PageUp previous, Home/End; buttons #prev/#next; touch swipe; URL hash #n is read at load and updated via history.replaceState",
+  "staticText": [
+    "Kennzahlen im Überblick",
+    "▲ 12,4 % ggü. Vorjahr",
+    "Hamburg / Nord",
+    "Routenplanung 2.0",
+    "Nordlicht Logistik GmbH · Q3 2026"
+  ],
+  "scriptText": [
+    "All [data-split] elements (h1/h2 on every slide and the quote on slide 6) are rewritten at load: each word becomes <span class=\"word\"><span>word</span></span>, nested inline elements (span.gradient-text) are cloned. Visible text is unchanged, e.g. \"Wachstum auf ganzer Linie\", \"Was wir heute besprechen\".",
+    "KPI numbers on slide 3 (.count, literal \"0\" in HTML) are counted up by GSAP onUpdate and formatted de-DE: \"48,6\", \"9,8\", \"2,31\", \"3,2\".",
+    "#counter text \"1 / 8\" is rewritten on every slide change (\"4 / 8\" ...)."
+  ],
+  "animations": "On each slide change gsap.to fades/shifts the old slide out (autoAlpha 0, xPercent) and gsap.fromTo brings the new one in; playSlide() clears inline props and builds a fresh gsap.timeline per slide type (data-slide): words slide up from yPercent 110 with stagger, cards/list items use from() with stagger, SVG bars scaleY from 0, region bars fromTo width 0% -> data-width%, photo reveals via clipPath inset, roadmap line scaleX, CTA elastic scale. Two blurred .bg-orb elements drift forever (repeat -1, yoyo). END STATE: everything on the active slide fully visible at natural position with no transform/opacity offsets; counters show their target values; region bar fills have inline width 92/71/48/27/12 %; .progress scaleX = current/8; only one .slide has .active.",
+  "editTargets": [
+    {
+      "what": "change the title headline (text is split into word spans at runtime)",
+      "where": "slide 1",
+      "selectorHint": "section[data-slide=\"title\"] h1[data-split]"
+    },
+    {
+      "what": "change KPI value \"48,6\" (source of truth is data-target=\"48.6\")",
+      "where": "slide 3",
+      "selectorHint": ".kpi:nth-child(1) .count[data-target]"
+    },
+    {
+      "what": "edit an agenda item text or its duration",
+      "where": "slide 2",
+      "selectorHint": ".agenda li:nth-child(2)"
+    },
+    {
+      "what": "change a bar height / label in the inline SVG chart",
+      "where": "slide 4",
+      "selectorHint": ".chart-card svg rect.bar, text.bar-label"
+    },
+    {
+      "what": "replace the picsum photo and its alt text",
+      "where": "slide 6",
+      "selectorHint": ".photo img"
+    },
+    {
+      "what": "change region bar length (data-width) and value",
+      "where": "slide 5",
+      "selectorHint": ".region .bar-fill[data-width], .region .val"
+    },
+    {
+      "what": "change accent colour of the theme",
+      "where": ":root",
+      "selectorHint": "--accent / --primary custom properties"
+    },
+    {
+      "what": "reorder or duplicate a roadmap milestone",
+      "where": "slide 7",
+      "selectorHint": ".roadmap .milestone"
+    }
+  ]
+}

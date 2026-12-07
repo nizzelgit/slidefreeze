@@ -1,0 +1,98 @@
+{
+  "file": "vue-cdn-deck.html",
+  "framework": "Vue 3 (global build, in-DOM template)",
+  "libraries": [
+    "vue@3.4.38 (vue.global.prod.js)",
+    "Google Fonts: Plus Jakarta Sans, JetBrains Mono"
+  ],
+  "slides": 7,
+  "navigation": "Keyboard (ArrowRight/Space/PageDown, ArrowLeft/PageUp, Home, End) via window listener in mounted(); Back/Next buttons and dots inside #app. <template v-for> over slides with <transition name=\"slide\"> and v-if=\"index === current\"; only the current slide is in the DOM. Template lives in #app markup with {{ }} mustaches (visible in source, replaced at runtime).",
+  "staticText": [
+    "Lumen CRM",
+    "Brightwater Dental Group",
+    "© 2026 Lumen Software, Inc. · Confidential",
+    "Jordan Reyes, Senior Account Executive · +1 (415) 555-0142"
+  ],
+  "staticTextNote": "Header and footer are outside #app and truly static. Inside #app some text is literal in the template (not data): \"first 90 days\", \"Let's start with a 30-day pilot.\", \"Recommended\", \"Book the pilot →\", \"← Back\", \"Next →\".",
+  "scriptText": [
+    {
+      "text": "Fewer empty chairs. Happier patients.",
+      "source": "data().slides[0].title via {{ slide.title }}"
+    },
+    {
+      "text": "Three problems are costing you roughly $1.3M a year",
+      "source": "data().slides[1].title"
+    },
+    {
+      "text": "No-show rate of 11.8% — almost double the industry benchmark",
+      "source": "data().slides[1].items[0] via v-for li"
+    },
+    {
+      "text": "−38%",
+      "source": "data().slides[2].stats[0].value"
+    },
+    {
+      "text": "Smart scheduling",
+      "source": "data().slides[3].features[0].title"
+    },
+    {
+      "text": "PN",
+      "source": "method initials(slide.author) from \"Priya Nair\""
+    },
+    {
+      "text": "$59",
+      "source": "template literal \"$\" + {{ plan.price }} from slides[5].plans[1].price"
+    },
+    {
+      "text": "$45,312",
+      "source": "computed annualTotal (59 * 64 * 12) formatted with toLocaleString"
+    },
+    {
+      "text": "cover illustration ($482k, 4.1%)",
+      "source": "const COVER_SVG string, bound as data: URI through :src=\"coverImage\""
+    }
+  ],
+  "animations": "Vue <transition name=\"slide\"> (opacity + translateX, direction-aware via .back class), <transition-group name=\"pop\" appear> staggered with --i custom property on bullets, CSS transitions on dots and buttons.",
+  "editTargets": [
+    {
+      "what": "change customer name \"Brightwater Dental Group\" in header",
+      "where": "static header",
+      "selectorHint": ".site-header .meta strong"
+    },
+    {
+      "what": "change cover title \"Fewer empty chairs. Happier patients.\"",
+      "where": "slide 1",
+      "selectorHint": "data().slides[0].title (rendered in h1)"
+    },
+    {
+      "what": "edit bullet \"Front desks spend 14 hours per week on manual reminder calls\"",
+      "where": "slide 2",
+      "selectorHint": "slides[1].items[1]"
+    },
+    {
+      "what": "change stat \"−38%\" to \"−41%\"",
+      "where": "slide 3",
+      "selectorHint": "slides[2].stats[0].value"
+    },
+    {
+      "what": "edit highlighted phrase \"first 90 days\"",
+      "where": "slide 3",
+      "selectorHint": "h2 mark (literal text inside the Vue template)"
+    },
+    {
+      "what": "change Growth price from 59 to 62 (annual total must follow)",
+      "where": "slide 6",
+      "selectorHint": "slides[5].plans[1].price; computed annualTotal"
+    },
+    {
+      "what": "change CTA label \"Book the pilot →\" and mailto address",
+      "where": "slide 7",
+      "selectorHint": "a.cta-btn (template literal text)"
+    },
+    {
+      "what": "change accent colour",
+      "where": "global",
+      "selectorHint": ":root --color-primary / --color-primary-dark"
+    }
+  ]
+}

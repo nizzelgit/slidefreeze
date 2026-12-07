@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="en-US"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,height=device-height,initial-scale=1.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta http-equiv="X-UA-Compatible" content="ie=edge"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><title>Data Platform Onboarding Workshop</title><meta name="description" content="Half-day workshop for new analytics engineers at Helix Robotics"><meta name="author" content="Priya Raman"><meta property="og:title" content="Data Platform Onboarding Workshop"><meta property="og:description" content="Half-day workshop for new analytics engineers at Helix Robotics"><meta name="generator" content="Marp CLI v3.4.0 (imitation for test corpus)"><style>@media screen{body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button,body[data-bespoke-view=next] .bespoke-marp-parent>.bespoke-marp-osc>button,body[data-bespoke-view=presenter] .bespoke-marp-presenter-info-container button{-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none;background-color:initial;border:0;color:inherit;cursor:pointer;font-size:inherit;opacity:.8;outline:none;padding:0;transition:opacity .2s linear}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button:disabled{cursor:not-allowed;opacity:.15!important}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button:hover:enabled{opacity:1}body,html{background-color:#000;height:100%;margin:0}body,html{overflow:hidden}body{background:#000 none}.bespoke-marp-note,.bespoke-marp-osc,.bespoke-progress-parent{display:none;transition:none}body[data-bespoke-view=""] .bespoke-marp-parent{bottom:0;left:0;position:absolute;right:0;top:0}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc{background:rgba(0,0,0,.65);border-radius:7px;bottom:50px;color:#fff;contain:paint;display:block;font-family:Helvetica,Arial,sans-serif;font-size:16px;left:50%;line-height:0;opacity:1;padding:12px;position:absolute;touch-action:manipulation;transform:translateX(-50%);transition:opacity .2s linear;-webkit-user-select:none;user-select:none;white-space:nowrap;will-change:transform;z-index:1}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>*{margin-left:6px}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>:first-child{margin-left:0}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>span{opacity:.8}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>span[data-bespoke-marp-osc=page]{display:inline-block;min-width:140px;text-align:center}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button{font-size:0;height:32px;line-height:32px;width:32px;position:relative}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button:before{color:#fff;font-size:18px;line-height:32px;position:absolute;inset:0;text-align:center}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=prev]:before{content:"\25C0"}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=next]:before{content:"\25B6"}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=fullscreen]:before{content:"\26F6"}body[data-bespoke-view=""] .bespoke-marp-parent>.bespoke-marp-osc>button[data-bespoke-marp-osc=presenter]:before{content:"\25A3"}body[data-bespoke-view=""] .bespoke-marp-parent.bespoke-marp-inactive{cursor:none}body[data-bespoke-view=""] .bespoke-marp-parent.bespoke-marp-inactive>.bespoke-marp-osc{opacity:0;pointer-events:none}body[data-bespoke-view=""] svg.bespoke-marp-slide{content-visibility:hidden;opacity:0;pointer-events:none;z-index:-1}body[data-bespoke-view=""] svg.bespoke-marp-slide.bespoke-marp-active{content-visibility:visible;opacity:1;pointer-events:auto;z-index:0}body[data-bespoke-view=""] .bespoke-progress-parent{background:#222;display:flex;height:5px;width:100%;position:absolute;left:0;top:0;z-index:2}body[data-bespoke-view=""] .bespoke-progress-parent+.bespoke-marp-parent{top:5px}body[data-bespoke-view=""] .bespoke-progress-parent .bespoke-progress-bar{background:#0288d1;flex:none;transition:width .2s cubic-bezier(0,1,1,1);width:0}.bespoke-marp-parent>svg.bespoke-marp-slide{height:100%;left:0;position:absolute;top:0;width:100%}[data-bespoke-marp-fragment=inactive]{visibility:hidden}}@media print{.bespoke-marp-note,.bespoke-marp-osc,.bespoke-progress-parent{display:none}}</style><style>@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap");div#\:\$p>svg>foreignObject>section{width:1280px;height:720px;box-sizing:border-box;overflow:hidden;position:relative;scroll-snap-align:center center}div#\:\$p>svg>foreignObject>section::after{bottom:0;content:attr(data-marpit-pagination);padding:inherit;pointer-events:none;position:absolute;right:0}div#\:\$p>svg>foreignObject>section:not([data-marpit-pagination])::after{display:none}/* Normalization */div#\:\$p>svg>foreignObject>section :is(h1,marp-h1){font-size:2em;margin:0.67em 0}div#\:\$p>svg>foreignObject>section video::-webkit-media-controls{will-change:transform}@page{size:1280px 720px;margin:0}@media print{html,body{background-color:#fff;margin:0;page-break-inside:avoid;break-inside:avoid-page}div#\:\$p>svg>foreignObject>section{page-break-before:always;break-before:page}div#\:\$p>svg>foreignObject>section,div#\:\$p>svg>foreignObject>section *{-webkit-print-color-adjust:exact!important;animation-delay:0s!important;animation-duration:0s!important;color-adjust:exact!important;print-color-adjust:exact!important;transition:none!important}div#\:\$p>svg[data-marpit-svg]{display:block;height:100vh;width:100vw}}div#\:\$p>svg>foreignObject>:where(section){container-type:size}
+/* @theme helix */
+div#\:\$p>svg>foreignObject>section{--helix-bg:#0d1117;--helix-surface:rgba(255,255,255,0.06);--helix-border:rgba(255,255,255,0.14);--helix-primary:#7c5cff;--helix-secondary:#00d4b4;--helix-accent:#ffb454;--helix-text:#e8ecf4;--helix-muted:#8b96ad;--helix-radius:20px;--helix-shadow:0 24px 48px -20px rgba(0,0,0,0.7);background:radial-gradient(900px 500px at 100% 0%,rgba(124,92,255,0.28),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(0,212,180,0.18),transparent 60%),var(--helix-bg);color:var(--helix-text);font-family:Manrope,"Segoe UI",sans-serif;font-size:28px;line-height:1.5;padding:64px 72px;display:flex;flex-direction:column;justify-content:center;letter-spacing:0.005em}
+div#\:\$p>svg>foreignObject>section :is(h1,marp-h1){font-size:2.1em;font-weight:800;line-height:1.1;letter-spacing:-0.03em;margin:0 0 0.4em;color:#fff}
+div#\:\$p>svg>foreignObject>section :is(h2,marp-h2){font-size:1.5em;font-weight:800;letter-spacing:-0.02em;margin:0 0 0.6em;color:#fff}
+div#\:\$p>svg>foreignObject>section :is(h2,marp-h2)::after{content:"";display:block;width:64px;height:5px;border-radius:5px;margin-top:14px;background:linear-gradient(90deg,var(--helix-primary),var(--helix-secondary))}
+div#\:\$p>svg>foreignObject>section :is(h3,marp-h3){font-size:1em;font-weight:600;margin:0 0 0.3em;color:var(--helix-secondary)}
+div#\:\$p>svg>foreignObject>section p{margin:0 0 0.7em}
+div#\:\$p>svg>foreignObject>section strong{color:#fff;font-weight:800}
+div#\:\$p>svg>foreignObject>section a{color:var(--helix-secondary);text-decoration:none;border-bottom:1px solid rgba(0,212,180,0.4)}
+div#\:\$p>svg>foreignObject>section ul,div#\:\$p>svg>foreignObject>section ol{margin:0;padding-left:1.2em}
+div#\:\$p>svg>foreignObject>section li{margin-bottom:0.45em}
+div#\:\$p>svg>foreignObject>section li::marker{color:var(--helix-primary);font-weight:800}
+div#\:\$p>svg>foreignObject>section blockquote{margin:1em 0 0;padding:16px 24px;border-left:5px solid var(--helix-accent);background:rgba(255,180,84,0.08);border-radius:0 14px 14px 0;font-size:0.85em;color:#ffe2b8}
+div#\:\$p>svg>foreignObject>section blockquote p{margin:0}
+div#\:\$p>svg>foreignObject>section code{font-family:"IBM Plex Mono",monospace;font-size:0.85em;background:rgba(124,92,255,0.18);padding:0.1em 0.4em;border-radius:6px;color:#d9d0ff}
+div#\:\$p>svg>foreignObject>section :is(pre,marp-pre){margin:0.4em 0 0.8em;padding:22px 26px;background:#161b26;border:1px solid var(--helix-border);border-radius:var(--helix-radius);box-shadow:var(--helix-shadow);font-size:0.62em;line-height:1.5;overflow:auto;flex:none}
+div#\:\$p>svg>foreignObject>section :is(pre,marp-pre) code{background:none;padding:0;color:#e8ecf4;font-size:1em}
+div#\:\$p>svg>foreignObject>section .hljs-keyword{color:#c792ea;font-weight:600}
+div#\:\$p>svg>foreignObject>section .hljs-string{color:#c3e88d}
+div#\:\$p>svg>foreignObject>section .hljs-number{color:#f78c6c}
+div#\:\$p>svg>foreignObject>section .hljs-comment{color:#6b7689;font-style:italic}
+div#\:\$p>svg>foreignObject>section .hljs-built_in{color:#82aaff}
+div#\:\$p>svg>foreignObject>section table{border-collapse:collapse;border-spacing:0;width:100%;font-size:0.78em;margin-top:0.8em}
+div#\:\$p>svg>foreignObject>section th{text-align:left;padding:10px 16px;color:var(--helix-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;font-size:0.78em;border-bottom:1px solid var(--helix-border)}
+div#\:\$p>svg>foreignObject>section td{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.06)}
+div#\:\$p>svg>foreignObject>section footer{position:absolute;left:72px;bottom:28px;font-size:0.5em;color:var(--helix-muted);letter-spacing:0.12em;text-transform:uppercase}
+div#\:\$p>svg>foreignObject>section::after{font-size:0.5em;color:var(--helix-muted);padding:28px 72px;content:attr(data-marpit-pagination) " / " attr(data-marpit-pagination-total)}
+div#\:\$p>svg>foreignObject>section img{border-radius:var(--helix-radius)}
+div#\:\$p>svg>foreignObject>section.lead{text-align:center;align-items:center}
+div#\:\$p>svg>foreignObject>section.lead :is(h1,marp-h1){font-size:2.8em;background:linear-gradient(120deg,#fff 20%,#b7a6ff 60%,var(--helix-secondary));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+div#\:\$p>svg>foreignObject>section.lead p{color:var(--helix-muted);font-size:1.05em}
+div#\:\$p>svg>foreignObject>section .badge{display:inline-block;padding:6px 18px;border-radius:999px;border:1px solid var(--helix-border);background:var(--helix-surface);font-size:0.6em;letter-spacing:0.14em;text-transform:uppercase;color:var(--helix-secondary);margin-bottom:28px;backdrop-filter:blur(12px)}
+div#\:\$p>svg>foreignObject>section .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:8px 0 4px}
+div#\:\$p>svg>foreignObject>section .kpi{background:linear-gradient(160deg,rgba(255,255,255,0.1),rgba(255,255,255,0.03));border:1px solid var(--helix-border);border-radius:var(--helix-radius);padding:22px 22px 18px;box-shadow:var(--helix-shadow);backdrop-filter:blur(14px)}
+div#\:\$p>svg>foreignObject>section .kpi b{display:block;font-size:1.7em;font-weight:800;line-height:1.1;color:#fff;letter-spacing:-0.02em}
+div#\:\$p>svg>foreignObject>section .kpi span{display:block;font-size:0.58em;color:var(--helix-muted);margin-top:8px;text-transform:uppercase;letter-spacing:0.1em}
+div#\:\$p>svg>foreignObject>section .kpi em{font-style:normal;font-size:0.6em;color:var(--helix-secondary)}
+div#\:\$p>svg>foreignObject>section .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+div#\:\$p>svg>foreignObject>section .card{background:var(--helix-surface);border:1px solid var(--helix-border);border-radius:var(--helix-radius);padding:24px;box-shadow:var(--helix-shadow)}
+div#\:\$p>svg>foreignObject>section[data-marpit-scope-kX9fQ2Lm] :is(h2,marp-h2){color:var(--helix-accent)}
+div#\:\$p>svg>foreignObject>section[data-marpit-scope-kX9fQ2Lm] li{font-size:1.05em;margin-bottom:0.7em}
+div#\:\$p>svg>foreignObject>section[data-marpit-scope-kX9fQ2Lm] li::marker{color:var(--helix-accent)}
+div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=background]{columns:initial!important;display:block!important;padding:0!important}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=background]::before,div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=background]::after,div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=content]::before,div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=content]::after{display:none!important}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=background]>div[data-marpit-advanced-background-container]{all:initial;display:flex;flex-direction:row;height:100%;overflow:hidden;width:100%}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=background]>div[data-marpit-advanced-background-container][data-marpit-advanced-background-direction=vertical]{flex-direction:column}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=background][data-marpit-advanced-background-split]>div[data-marpit-advanced-background-container]{width:var(--marpit-advanced-background-split,50%)}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=background][data-marpit-advanced-background-split=right]>div[data-marpit-advanced-background-container]{margin-left:calc(100% - var(--marpit-advanced-background-split, 50%))}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=background]>div[data-marpit-advanced-background-container]>figure{all:initial;background-position:center;background-repeat:no-repeat;background-size:cover;flex:auto;margin:0}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=background]>div[data-marpit-advanced-background-container]>figure>figcaption{position:absolute;border:0;clip:rect(0,0,0,0);height:1px;margin:-1px;overflow:hidden;padding:0;white-space:nowrap;width:1px}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=content],div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=pseudo]{background:transparent!important}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background=pseudo],div#\:\$p>svg>foreignObject[data-marpit-advanced-background=pseudo]{pointer-events:none!important}div#\:\$p>svg>foreignObject>section[data-marpit-advanced-background-split]{width:100%;height:100%}div#\:\$p>svg[data-marpit-svg]{display:block;height:auto;width:100%}
+</style></head><body><div class="bespoke-marp-osc"><button data-bespoke-marp-osc="prev" tabindex="-1" title="Previous slide">Previous slide</button><span data-bespoke-marp-osc="page"></span><button data-bespoke-marp-osc="next" tabindex="-1" title="Next slide">Next slide</button><button data-bespoke-marp-osc="fullscreen" tabindex="-1" title="Toggle fullscreen (f)">Toggle fullscreen</button><button data-bespoke-marp-osc="presenter" tabindex="-1" title="Open presenter view (p)">Open presenter view</button></div><div class="bespoke-progress-parent"><div class="bespoke-progress-bar"></div></div><div id=":$p"><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="1" data-class="lead" data-theme="helix" data-footer="Helix Robotics · Data Platform Team" class="lead" lang="en-US" style="--class:lead;--theme:helix;--footer:Helix Robotics · Data Platform Team;">
+<p><span class="badge">Onboarding · Cohort 14</span></p>
+<h1 id="data-platform-onboarding-workshop">Data Platform Onboarding Workshop</h1>
+<p>From your first query to a production dashboard in one afternoon</p>
+<p><strong>Priya Raman</strong> · Staff Analytics Engineer · 3 December 2026</p>
+<footer>Helix Robotics · Data Platform Team</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="2" data-theme="helix" data-footer="Helix Robotics · Data Platform Team" data-paginate="true" lang="en-US" data-marpit-pagination="2" data-marpit-pagination-total="7" data-marpit-fragments="4" style="--theme:helix;--footer:Helix Robotics · Data Platform Team;--paginate:true;">
+<h2 id="what-we-will-cover">What we will cover</h2>
+<ul>
+<li data-marpit-fragment="1"><strong>13:00</strong> – The platform in ten minutes</li>
+<li data-marpit-fragment="2"><strong>13:30</strong> – Hands-on: query the <code>fleet_telemetry</code> mart</li>
+<li data-marpit-fragment="3"><strong>14:45</strong> – Build and ship your first dbt model</li>
+<li data-marpit-fragment="4"><strong>16:00</strong> – Review, questions and next steps</li>
+</ul>
+<blockquote>
+<p>Bring your laptop with VPN access. You should already be able to log in to the warehouse.</p>
+</blockquote>
+<footer>Helix Robotics · Data Platform Team</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="3" data-theme="helix" data-footer="Helix Robotics · Data Platform Team" data-paginate="true" lang="en-US" data-marpit-pagination="3" data-marpit-pagination-total="7" style="--theme:helix;--footer:Helix Robotics · Data Platform Team;--paginate:true;">
+<h2 id="the-platform-today">The platform today</h2>
+<div class="kpis">
+<div class="kpi"><b>2.4 TB</b><span>ingested per day</span><em>+18% vs. Q2</em></div>
+<div class="kpi"><b>1,312</b><span>dbt models</span><em>94% tested</em></div>
+<div class="kpi"><b>99.7%</b><span>pipeline uptime</span><em>target 99.5%</em></div>
+<div class="kpi"><b>46 min</b><span>median data freshness</span><em>down from 3 h</em></div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Tooling</th>
+<th>Owner</th>
+<th style="text-align:right">Tables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ingestion</td>
+<td>Fivetran, Kafka Connect</td>
+<td>Platform</td>
+<td style="text-align:right">418</td>
+</tr>
+<tr>
+<td>Transformation</td>
+<td>dbt Core 1.9</td>
+<td>Analytics Engineering</td>
+<td style="text-align:right">1,312</td>
+</tr>
+<tr>
+<td>Serving</td>
+<td>Looker, Hex</td>
+<td>Domain teams</td>
+<td style="text-align:right">207</td>
+</tr>
+</tbody>
+</table>
+<footer>Helix Robotics · Data Platform Team</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="4" data-theme="helix" data-footer="Helix Robotics · Data Platform Team" data-paginate="true" lang="en-US" data-marpit-advanced-background="background" data-marpit-advanced-background-split="right" style="--theme:helix;--footer:Helix Robotics · Data Platform Team;--paginate:true;--marpit-advanced-background-split:40%;"><div data-marpit-advanced-background-container="true" data-marpit-advanced-background-direction="horizontal"><figure style="background-image:url(&quot;https://picsum.photos/id/180/900/1200&quot;);"><figcaption>Laptop on a desk</figcaption></figure></div></section></foreignObject><foreignObject width="768" height="720"><section id="4" data-theme="helix" data-footer="Helix Robotics · Data Platform Team" data-paginate="true" lang="en-US" data-marpit-advanced-background="content" data-marpit-advanced-background-split="right" data-marpit-pagination="4" data-marpit-pagination-total="7" style="--theme:helix;--footer:Helix Robotics · Data Platform Team;--paginate:true;--marpit-advanced-background-split:40%;">
+<h2 id="three-rules-we-work-by">Three rules we work by</h2>
+<ol>
+<li><strong>Everything is code.</strong> No model exists outside the repository.</li>
+<li><strong>Tests before trust.</strong> A model without tests does not reach <code>prod</code>.</li>
+<li><strong>Owners, not heroes.</strong> Every table has a named team and an on-call rota.</li>
+</ol>
+<p>Read the full handbook at <a href="https://example.com/handbook/data">example.com/handbook/data</a></p>
+<footer>Helix Robotics · Data Platform Team</footer>
+</section>
+</foreignObject><foreignObject width="1280" height="720" data-marpit-advanced-background="pseudo"><section id="4" style="--theme:helix;--footer:Helix Robotics · Data Platform Team;--paginate:true;--marpit-advanced-background-split:40%;" data-theme="helix" data-footer="Helix Robotics · Data Platform Team" data-paginate="true" lang="en-US" data-marpit-advanced-background="pseudo" data-marpit-pagination="4" data-marpit-pagination-total="7"></section></foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-theme="helix" data-footer="Helix Robotics · Data Platform Team" data-paginate="true" lang="en-US" data-marpit-pagination="5" data-marpit-pagination-total="7" style="--theme:helix;--footer:Helix Robotics · Data Platform Team;--paginate:true;">
+<h2 id="exercise-1-robots-per-site">Exercise 1: robots per site</h2>
+<p>Run this against the <code>analytics</code> warehouse. You have 15 minutes.</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-sql"><span class="hljs-comment">-- Active robots and average battery health per site, last 7 days</span>
+<span class="hljs-keyword">SELECT</span>
+  site_name,
+  <span class="hljs-built_in">COUNT</span>(<span class="hljs-keyword">DISTINCT</span> robot_id)         <span class="hljs-keyword">AS</span> active_robots,
+  ROUND(<span class="hljs-built_in">AVG</span>(battery_health_pct), <span class="hljs-number">1</span>) <span class="hljs-keyword">AS</span> avg_battery_health
+<span class="hljs-keyword">FROM</span> marts.fleet_telemetry
+<span class="hljs-keyword">WHERE</span> event_date <span class="hljs-operator">&gt;=</span> <span class="hljs-built_in">CURRENT_DATE</span> <span class="hljs-operator">-</span> <span class="hljs-number">7</span>
+  <span class="hljs-keyword">AND</span> status <span class="hljs-operator">=</span> <span class="hljs-string">'active'</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> site_name
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> active_robots <span class="hljs-keyword">DESC</span>;
+</code></pre>
+<p>Expected: <strong>23 sites</strong>, Rotterdam on top with 184 robots.</p>
+<footer>Helix Robotics · Data Platform Team</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-theme="helix" data-footer="Helix Robotics · Data Platform Team" data-paginate="true" lang="en-US" data-marpit-pagination="6" data-marpit-pagination-total="7" style="--theme:helix;--footer:Helix Robotics · Data Platform Team;--paginate:true;">
+<h2 id="from-raw-event-to-dashboard">From raw event to dashboard</h2>
+<div class="cols">
+<div class="card">
+<svg viewBox="0 0 520 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline diagram"><defs><linearGradient id="pipe" x1="0" x2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#00d4b4"/></linearGradient><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b96ad"/></marker></defs><g font-family="Manrope, sans-serif" font-size="15" font-weight="600" text-anchor="middle"><rect x="10" y="20" width="140" height="64" rx="14" fill="#161b26" stroke="url(#pipe)" stroke-width="2"/><text x="80" y="58" fill="#e8ecf4">Robot events</text><rect x="190" y="20" width="140" height="64" rx="14" fill="#161b26" stroke="url(#pipe)" stroke-width="2"/><text x="260" y="58" fill="#e8ecf4">Kafka</text><rect x="370" y="20" width="140" height="64" rx="14" fill="#161b26" stroke="url(#pipe)" stroke-width="2"/><text x="440" y="58" fill="#e8ecf4">Raw layer</text><rect x="370" y="160" width="140" height="64" rx="14" fill="url(#pipe)"/><text x="440" y="198" fill="#0d1117">dbt models</text><rect x="190" y="160" width="140" height="64" rx="14" fill="#161b26" stroke="url(#pipe)" stroke-width="2"/><text x="260" y="198" fill="#e8ecf4">Marts</text><rect x="10" y="160" width="140" height="64" rx="14" fill="#161b26" stroke="#ffb454" stroke-width="2"/><text x="80" y="198" fill="#ffb454">Dashboard</text></g><g stroke="#8b96ad" stroke-width="2" fill="none" marker-end="url(#arr)"><path d="M150 52H186"/><path d="M330 52H366"/><path d="M440 84V156"/><path d="M370 192H334"/><path d="M190 192H154"/></g></svg>
+</div>
+<div>
+<h3 id="what-happens-in-46-minutes">What happens in 46 minutes</h3>
+<ul>
+<li>Events land in Kafka within <strong>2 seconds</strong></li>
+<li>Raw tables refresh every 15 minutes</li>
+<li>dbt runs hourly, 1,312 models in 11 minutes</li>
+<li>Dashboards read only from <code>marts.*</code></li>
+</ul>
+</div>
+</div>
+<footer>Helix Robotics · Data Platform Team</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-theme="helix" data-footer="Helix Robotics · Data Platform Team" data-paginate="true" lang="en-US" data-marpit-pagination="7" data-marpit-pagination-total="7" data-marpit-scope-kX9fQ2Lm="" data-marpit-fragments="3" style="--theme:helix;--footer:Helix Robotics · Data Platform Team;--paginate:true;">
+<h2 id="your-first-two-weeks">Your first two weeks</h2>
+<ul>
+<li data-marpit-fragment="1">Finish the <strong>dbt fundamentals</strong> course by Friday, 11 December</li>
+<li data-marpit-fragment="2">Pair with your buddy on one open ticket from the <code>good-first-model</code> board</li>
+<li data-marpit-fragment="3">Ship one tested model to production and present it in the Thursday demo</li>
+</ul>
+<p>Questions? Ask in <strong>#data-platform-help</strong> or write to <a href="mailto:priya.raman@example.com">priya.raman@example.com</a></p>
+<footer>Helix Robotics · Data Platform Team</footer>
+</section>
+</foreignObject></svg></div><div class="bespoke-marp-note" data-index="0" tabindex="0"><p>Welcome everyone. Check that all nine participants have warehouse access before we start.</p></div><div class="bespoke-marp-note" data-index="2" tabindex="0"><p>Numbers are from the November platform report. Freshness improved after the Kafka migration.</p></div><div class="bespoke-marp-note" data-index="4" tabindex="0"><p>Walk around during the exercise. Common mistake: forgetting the status filter.</p></div><script>/*!! License: bespoke-marp-like navigation (compact re-implementation of the Marp CLI bespoke template behaviour) */
+!function(){"use strict";var e=document,t=e.body,n=e.getElementById(":$p");if(n){t.setAttribute("data-bespoke-view","");var a=[].slice.call(n.querySelectorAll(":scope>svg[data-marpit-svg]")),r=e.querySelector(".bespoke-marp-osc"),i=e.querySelector(".bespoke-progress-bar"),s=r&&r.querySelector('[data-bespoke-marp-osc="page"]'),o=0,c=0,l=null;n.classList.add("bespoke-marp-parent"),r&&n.appendChild(r);var u=a.map(function(e,t){e.classList.add("bespoke-marp-slide"),e.setAttribute("aria-hidden","true");var n=[].slice.call(e.querySelectorAll("[data-marpit-fragment]"));return n.sort(function(e,t){return+e.getAttribute("data-marpit-fragment")-+t.getAttribute("data-marpit-fragment")}),n}),d=function(e,r){e=Math.max(0,Math.min(a.length-1,e));var l=u[e].length;r=Math.max(0,Math.min(l,null==r?0:r)),a.forEach(function(t,n){var a=n===e;t.classList.toggle("bespoke-marp-active",a),t.setAttribute("aria-hidden",a?"false":"true"),a||t.classList.remove("bespoke-marp-active-ready")}),u[e].forEach(function(e,t){e.setAttribute("data-bespoke-marp-fragment",t<r?"active":"inactive"),t===r-1?e.setAttribute("data-bespoke-marp-current-fragment","current"):e.removeAttribute("data-bespoke-marp-current-fragment")}),o=e,c=r,s&&(s.textContent="Page "+(e+1)+" of "+a.length),i&&(i.style.width=(a.length>1?e/(a.length-1)*100:100)+"%");var d=r&&r>0?"?f="+r:"";try{history.replaceState(null,"",location.pathname+d+"#"+(e+1))}catch(x){location.hash="#"+(e+1)}var f=n.querySelector('[data-bespoke-marp-osc="prev"]'),p=n.querySelector('[data-bespoke-marp-osc="next"]');f&&(f.disabled=0===e&&0===r),p&&(p.disabled=e===a.length-1&&r===l),t.setAttribute("data-bespoke-marp-load","hashchange"),requestAnimationFrame(function(){a[e].classList.add("bespoke-marp-active-ready")})},f=function(){c<u[o].length?d(o,c+1):o<a.length-1&&d(o+1,0)},p=function(){c>0?d(o,c-1):o>0&&d(o-1,u[o-1].length)},m=function(){(e.fullscreenElement?e.exitFullscreen():t.requestFullscreen&&t.requestFullscreen())},b=function(){n.classList.remove("bespoke-marp-inactive"),clearTimeout(l),l=setTimeout(function(){n.classList.add("bespoke-marp-inactive")},2e3)};e.addEventListener("keydown",function(e){if(!(e.altKey||e.ctrlKey||e.metaKey))switch(e.key){case"ArrowRight":case"ArrowDown":case"PageDown":case" ":e.preventDefault(),e.shiftKey&&" "===e.key?p():f();break;case"ArrowLeft":case"ArrowUp":case"PageUp":e.preventDefault(),p();break;case"Home":e.preventDefault(),d(0,0);break;case"End":e.preventDefault(),d(a.length-1,u[a.length-1].length);break;case"f":case"F11":"f"===e.key&&m()}}),r&&r.addEventListener("click",function(e){var t=e.target.getAttribute&&e.target.getAttribute("data-bespoke-marp-osc");"prev"===t?p():"next"===t?f():"fullscreen"===t&&m()}),n.addEventListener("wheel",function(e){Math.abs(e.deltaY)<30||(e.deltaY>0?f():p())},{passive:!0}),e.addEventListener("mousemove",b),window.addEventListener("hashchange",function(){var e=parseInt(location.hash.slice(1),10);isNaN(e)||e-1===o||d(e-1,0)});var h=parseInt(location.hash.slice(1),10),g=parseInt((location.search.match(/[?&]f=(\d+)/)||[])[1],10);d(isNaN(h)?0:h-1,isNaN(g)?0:g),b()}}();</script></body></html>

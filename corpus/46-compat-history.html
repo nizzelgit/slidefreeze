@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>History and storage in the sandboxed canvas</title>
+<style>
+  body { font: 18px/1.4 system-ui, sans-serif; margin: 40px; }
+  .slide { display: none; padding: 24px; border: 1px solid #ccd; }
+  .slide.active { display: block; }
+</style>
+</head>
+<body>
+<!-- A deck that keeps the slide number in the URL hash, as most generated decks do. In a tab this just works;
+     in an opaque-origin srcdoc frame replaceState/pushState with a URL and localStorage throw. -->
+<section class="slide active" id="s1"><h1>One</h1></section>
+<section class="slide" id="s2"><h1>Two</h1></section>
+<p id="out">init not finished</p>
+<p id="nav">-</p>
+<script>
+  var current = 0;
+  var slides = document.querySelectorAll('.slide');
+  function updateChrome() {
+    // throws in the sandbox without the compatibility layer, and everything after it never runs
+    history.replaceState({ n: current + 1 }, '', '#' + (current + 1));
+    document.getElementById('nav').textContent = 'hash=' + location.hash + ' state=' + (history.state && history.state.n);
+  }
+  function go(i) {
+    current = i;
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    updateChrome();
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(Math.min(current + 1, slides.length - 1)); });
+  updateChrome();
+  history.pushState({ n: 7 }, '', '?page=7#seven');
+  var pushed = 'push=' + (history.state && history.state.n);
+  history.replaceState({ n: 1 }, '');
+  localStorage.setItem('theme', 'dark');
+  sessionStorage.visited = 'yes';
+  document.getElementById('out').textContent = 'init ok ' + pushed + ' state=' + history.state.n +
+    ' theme=' + localStorage.getItem('theme') + ' visited=' + sessionStorage.getItem('visited') + ' scripts=' + document.scripts.length;
+</script>
+</body>
+</html>

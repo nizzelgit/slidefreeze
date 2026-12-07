@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Minified CSS with CRLF</title>
+<style>:root{--brand:#0A7;--gap:4px}h1,h2{color:var(--brand);margin:0}.x>.y{padding:var(--gap)!important}@media screen and (min-width:1px){.m{color:#123}}a[href$=".pdf"]::after{content:"\2193 PDF;"}.u{background:url(a;b.png)}/* c */.e{}</style>
+<style media="print">body{color:#000}</style>
+<style type="text/x-template"><p>{{ not css }}</p></style>
+<style>
+  <!--
+  .legacy {
+    color: #555;
+    font-family: "Trebuchet MS", sans-serif
+  }
+  -->
+  .tabbed {
+	color: red;
+	margin: 0;
+  }
+</style>
+</head>
+<body>
+<h1 class="m">Title</h1>
+<div class="x"><p class="y legacy tabbed">Body</p></div>
+<a href="doc.pdf" class="u e">Download</a>
+</body>
+</html>

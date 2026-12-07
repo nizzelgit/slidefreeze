@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Elements a template framework repeats or wraps</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 30px; }
+  .grid { display: flex; gap: 16px; }
+  .card { width: 180px; padding: 16px; background: #fff; border: 1px solid #99a; }
+  .slide { padding: 24px; margin-top: 24px; border: 1px solid #99a; }
+  ul { margin-top: 24px; }
+</style>
+</head>
+<body>
+<!-- Offline stand-ins for what Alpine (x-for) and Vue (v-for, <transition>) do with an in-DOM template:
+     the one element in the file is shown once per list entry, and a wrapper component hands its attributes
+     (also the ones the editor adds to the canvas copy) down to the element it renders. -->
+<div class="grid" id="facts">
+  <template x-for="fact in facts">
+    <div class="card"><h3 class="label">Label</h3><p>Text</p></div>
+  </template>
+</div>
+
+<div id="app">
+  <transition name="slide">
+    <section class="slide" id="stage"><h2 id="stage-title">Inside a transition</h2></section>
+  </transition>
+  <ul id="list">
+    <li v-for="item in items" class="bullet">Item</li>
+  </ul>
+</div>
+
+<script>
+  // x-for: clone the template's element per entry, next to the template (as Alpine does)
+  var tpl = document.querySelector('template[x-for]');
+  ['Phishing', 'Passwords', 'Updates'].forEach(function (name) {
+    var c = tpl.content.firstElementChild.cloneNode(true);
+    c.querySelector('.label').textContent = name;
+    tpl.parentNode.appendChild(c);
+  });
+
+  // v-for: the element with the directive is replaced by one copy per entry
+  var li = document.querySelector('li[v-for]');
+  ['One', 'Two', 'Three', 'Four'].forEach(function (name) {
+    var c = li.cloneNode(true);
+    c.removeAttribute('v-for');
+    c.textContent = name;
+    li.parentNode.insertBefore(c, li);
+  });
+  li.remove();
+
+  // <transition>: renders its child; the wrapper's attributes fall through onto it and win over the child's own
+  var tr = document.querySelector('transition');
+  var child = tr.firstElementChild;
+  for (var i = 0; i < tr.attributes.length; i++) {
+    var a = tr.attributes[i];
+    if (a.name !== 'name') child.setAttribute(a.name, a.value);
+  }
+  tr.parentNode.replaceChild(child, tr);
+</script>
+</body>
+</html>

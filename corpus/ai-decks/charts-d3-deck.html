@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solarix Energie AG – Quartalsbericht Q3 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<style>
+  :root {
+    --bg-dark: #0c1410;
+    --bg-panel: #14211b;
+    --bg-panel-2: #1b2c24;
+    --line: rgba(255, 255, 255, 0.08);
+    --text: #eef5f0;
+    --text-dim: #9db3a6;
+    --green: #34d399;
+    --lime: #bef264;
+    --yellow: #fde047;
+    --orange: #fb923c;
+    --blue: #60a5fa;
+    --red: #f87171;
+    --radius-lg: 22px;
+    --radius-md: 14px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .presentation { position: relative; width: 100vw; height: 100vh; }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 56px 72px 88px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.97);
+    transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
+    background:
+      radial-gradient(circle at 85% 0%, rgba(52, 211, 153, 0.14), transparent 45%),
+      radial-gradient(circle at 0% 100%, rgba(253, 224, 71, 0.08), transparent 40%),
+      var(--bg-dark);
+  }
+  .slide.active { opacity: 1; visibility: visible; transform: scale(1); z-index: 2; }
+
+  .slide-label { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green); font-weight: 700; margin-bottom: 10px; }
+  h1 { font-family: 'DM Serif Display', serif; font-size: 78px; line-height: 1.02; font-weight: 400; }
+  h1 span { color: var(--lime); }
+  h2 { font-family: 'DM Serif Display', serif; font-size: 42px; font-weight: 400; margin-bottom: 26px; }
+  p.sub { font-size: 20px; color: var(--text-dim); max-width: 640px; line-height: 1.55; margin-top: 22px; }
+
+  /* Title slide */
+  .title-layout { flex: 1; display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 40px; }
+  .title-meta { margin-top: 36px; display: flex; gap: 28px; font-size: 14px; color: var(--text-dim); }
+  .title-meta b { display: block; color: var(--text); font-size: 16px; margin-top: 2px; }
+  .sun-illustration { width: 100%; max-width: 460px; justify-self: center; }
+  .sun-illustration .rays { transform-origin: 230px 170px; animation: spin 40s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* KPI tiles */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .kpi {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .slide.active .kpi { animation: rise 0.6s cubic-bezier(.2,.8,.2,1) forwards; }
+  .slide.active .kpi:nth-child(2) { animation-delay: 0.1s; }
+  .slide.active .kpi:nth-child(3) { animation-delay: 0.2s; }
+  .slide.active .kpi:nth-child(4) { animation-delay: 0.3s; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+  .kpi-label { font-size: 14px; color: var(--text-dim); }
+  .kpi-value { font-family: 'DM Serif Display', serif; font-size: 48px; margin: 8px 0 6px; }
+  .kpi-trend { font-size: 14px; font-weight: 700; }
+  .kpi-trend.up { color: var(--green); }
+  .kpi-trend.down { color: var(--red); }
+
+  .summary-list { margin-top: 30px; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px; font-size: 18px; color: var(--text-dim); }
+  .summary-list li { padding-left: 22px; position: relative; line-height: 1.5; }
+  .summary-list li::before { content: ""; position: absolute; left: 0; top: 10px; width: 9px; height: 9px; border-radius: 50%; background: var(--lime); }
+  .summary-list strong { color: var(--text); }
+
+  /* Chart layouts */
+  .chart-layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 2fr 1fr; gap: 28px; }
+  .chart-layout.even { grid-template-columns: 1fr 1fr; }
+  .chart-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    position: relative;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .chart-card h3 { font-size: 15px; font-weight: 500; color: var(--text-dim); margin-bottom: 12px; }
+  .chart-wrap { position: relative; flex: 1; min-height: 0; }
+  .side-notes { display: flex; flex-direction: column; gap: 16px; }
+  .note {
+    background: var(--bg-panel-2);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    border-left: 4px solid var(--green);
+  }
+  .note.warn { border-left-color: var(--orange); }
+  .note .big { font-size: 28px; font-weight: 700; }
+  .note p { color: var(--text-dim); font-size: 15px; line-height: 1.45; margin-top: 4px; }
+
+  #d3-chart { width: 100%; height: 100%; }
+  #d3-chart text { fill: var(--text-dim); font-family: 'DM Sans', sans-serif; font-size: 13px; }
+  #d3-chart .value-label { fill: var(--text); font-weight: 700; }
+  #d3-chart .domain, #d3-chart .tick line { stroke: var(--line); }
+
+  /* Outlook */
+  .outlook { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .outlook-card { background: var(--bg-panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px; }
+  .outlook-card .step { color: var(--lime); font-weight: 700; font-size: 13px; letter-spacing: 0.15em; }
+  .outlook-card h3 { font-size: 22px; margin: 10px 0 8px; }
+  .outlook-card p { color: var(--text-dim); line-height: 1.55; }
+  .guidance { margin-top: 30px; font-size: 22px; }
+  .guidance b { color: var(--lime); }
+
+  /* Navigation */
+  .nav {
+    position: fixed; bottom: 24px; left: 72px; right: 72px; z-index: 10;
+    display: flex; align-items: center; gap: 18px;
+  }
+  .nav-company { font-size: 13px; color: var(--text-dim); }
+  .nav-progress { flex: 1; height: 3px; background: var(--line); border-radius: 3px; }
+  .nav-progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--green), var(--lime)); border-radius: 3px; transition: width 0.5s ease; }
+  .nav-counter { font-size: 13px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  .nav button {
+    width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--bg-panel); color: var(--text); font-size: 18px; cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .nav button:hover { background: var(--bg-panel-2); border-color: var(--green); }
+</style>
+</head>
+<body>
+
+<div class="presentation" id="presentation">
+
+  <!-- ========== Slide 1: Titel ========== -->
+  <section class="slide active" data-title="Titel">
+    <div class="title-layout">
+      <div>
+        <div class="slide-label">Quartalsbericht · Q3 2026</div>
+        <h1>Mehr Sonne,<br><span>mehr Ertrag.</span></h1>
+        <p class="sub">Geschäftsentwicklung der Solarix Energie AG von Juli bis September 2026.</p>
+        <div class="title-meta">
+          <div>Vorgelegt von<b>Dr. Katrin Vogel, CFO</b></div>
+          <div>Datum<b>5. November 2026</b></div>
+          <div>Ort<b>Freiburg im Breisgau</b></div>
+        </div>
+      </div>
+      <svg class="sun-illustration" viewBox="0 0 460 340" role="img" aria-label="Illustration: Sonne über Solarmodulen">
+        <g class="rays" stroke="#fde047" stroke-width="5" stroke-linecap="round" opacity="0.7">
+          <line x1="230" y1="60" x2="230" y2="30"/><line x1="230" y1="280" x2="230" y2="310"/>
+          <line x1="120" y1="170" x2="90" y2="170"/><line x1="340" y1="170" x2="370" y2="170"/>
+          <line x1="152" y1="92" x2="131" y2="71"/><line x1="308" y1="248" x2="329" y2="269"/>
+          <line x1="308" y1="92" x2="329" y2="71"/><line x1="152" y1="248" x2="131" y2="269"/>
+        </g>
+        <circle cx="230" cy="170" r="78" fill="#fde047"/>
+        <circle cx="230" cy="170" r="78" fill="url(#sunGrad)"/>
+        <defs>
+          <radialGradient id="sunGrad" cx="0.35" cy="0.3" r="0.8">
+            <stop offset="0" stop-color="#fff7c2"/><stop offset="1" stop-color="#fb923c" stop-opacity="0.55"/>
+          </radialGradient>
+        </defs>
+        <g transform="translate(70 232)">
+          <polygon points="40,0 280,0 320,90 0,90" fill="#14211b" stroke="#34d399" stroke-width="3"/>
+          <line x1="120" y1="0" x2="107" y2="90" stroke="#34d399" stroke-width="2"/>
+          <line x1="200" y1="0" x2="213" y2="90" stroke="#34d399" stroke-width="2"/>
+          <line x1="27" y1="30" x2="293" y2="30" stroke="#34d399" stroke-width="2"/>
+          <line x1="13" y1="60" x2="307" y2="60" stroke="#34d399" stroke-width="2"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ========== Slide 2: KPIs ========== -->
+  <section class="slide" data-title="Kennzahlen">
+    <div class="slide-label">Auf einen Blick</div>
+    <h2>Die wichtigsten Kennzahlen</h2>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Umsatz</div>
+        <div class="kpi-value">48,6 Mio. €</div>
+        <div class="kpi-trend up">▲ 12,4 % ggü. Vorjahr</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">EBITDA-Marge</div>
+        <div class="kpi-value">18,2 %</div>
+        <div class="kpi-trend up">▲ 1,7 Prozentpunkte</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Installierte Leistung</div>
+        <div class="kpi-value">312 MWp</div>
+        <div class="kpi-trend up">▲ 41 MWp im Quartal</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Auftragsbestand</div>
+        <div class="kpi-value">127 Mio. €</div>
+        <div class="kpi-trend down">▼ 3,1 % ggü. Q2</div>
+      </div>
+    </div>
+    <ul class="summary-list">
+      <li><strong>Gewerbekunden</strong> wachsen erstmals schneller als das Privatkundengeschäft.</li>
+      <li>Lieferzeiten für Wechselrichter von 14 auf <strong>6 Wochen</strong> gesunken.</li>
+      <li>Neuer Standort <strong>Leipzig</strong> seit August im Regelbetrieb.</li>
+      <li>Krankenstand in der Montage bleibt mit 7,8 % über Plan.</li>
+    </ul>
+  </section>
+
+  <!-- ========== Slide 3: Bar chart ========== -->
+  <section class="slide" data-title="Umsatz" data-chart="revenue">
+    <div class="slide-label">Umsatzentwicklung</div>
+    <h2>Stärkstes drittes Quartal der Firmengeschichte</h2>
+    <div class="chart-layout">
+      <div class="chart-card">
+        <h3>Umsatz je Quartal in Mio. € – 2025 vs. 2026</h3>
+        <div class="chart-wrap"><canvas id="chart-revenue"></canvas></div>
+      </div>
+      <div class="side-notes">
+        <div class="note"><div class="big">+5,4 Mio. €</div><p>Zuwachs gegenüber Q3 2025, getragen vom Großanlagenbau.</p></div>
+        <div class="note"><div class="big">139,3 Mio. €</div><p>Umsatz in den ersten neun Monaten 2026.</p></div>
+        <div class="note warn"><div class="big">Q4-Prognose</div><p>Witterungsbedingt erwarten wir 44–46 Mio. €.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Slide 4: Line chart ========== -->
+  <section class="slide" data-title="Neukunden" data-chart="customers">
+    <div class="slide-label">Vertrieb</div>
+    <h2>Neukunden pro Monat</h2>
+    <div class="chart-layout">
+      <div class="chart-card">
+        <h3>Abgeschlossene Verträge, Januar bis September 2026</h3>
+        <div class="chart-wrap"><canvas id="chart-customers"></canvas></div>
+      </div>
+      <div class="side-notes">
+        <div class="note"><div class="big">2.914</div><p>Neue Privatkunden im dritten Quartal.</p></div>
+        <div class="note"><div class="big">187</div><p>Neue Gewerbekunden – ein Plus von 34 %.</p></div>
+        <div class="note warn"><div class="big">23 Tage</div><p>Durchschnittliche Zeit vom Angebot bis zur Unterschrift.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Slide 5: Doughnut ========== -->
+  <section class="slide" data-title="Umsatzmix" data-chart="mix">
+    <div class="slide-label">Geschäftsbereiche</div>
+    <h2>Woher der Umsatz kommt</h2>
+    <div class="chart-layout even">
+      <div class="chart-card">
+        <h3>Umsatzanteile nach Geschäftsbereich in %</h3>
+        <div class="chart-wrap"><canvas id="chart-mix"></canvas></div>
+      </div>
+      <div class="side-notes">
+        <div class="note"><div class="big">Speicher &amp; Wallbox</div><p>Anteil in zwölf Monaten von 13 % auf 19 % gestiegen. Fast jede zweite Dachanlage wird inzwischen mit Speicher verkauft.</p></div>
+        <div class="note"><div class="big">Wartung &amp; Service</div><p>Wiederkehrende Erlöse von 5,3 Mio. € im Quartal, Kündigungsquote unter 2 %.</p></div>
+        <div class="note warn"><div class="big">Privatkunden</div><p>Weiterhin größter Bereich, aber Preisdruck durch Online-Anbieter.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Slide 6: D3 ========== -->
+  <section class="slide" data-title="Regionen" data-chart="regions">
+    <div class="slide-label">Regionen</div>
+    <h2>Installierte Leistung nach Bundesland</h2>
+    <div class="chart-layout">
+      <div class="chart-card">
+        <h3>Neu installierte Leistung in MWp, Q3 2026</h3>
+        <div class="chart-wrap"><svg id="d3-chart"></svg></div>
+      </div>
+      <div class="side-notes">
+        <div class="note"><div class="big">Bayern vorn</div><p>Drei Freiflächenanlagen bei Augsburg gingen im September ans Netz.</p></div>
+        <div class="note warn"><div class="big">Sachsen holt auf</div><p>Der Standort Leipzig liefert im ersten vollen Quartal bereits 4,6 MWp.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Slide 7: Ausblick ========== -->
+  <section class="slide" data-title="Ausblick">
+    <div class="slide-label">Ausblick</div>
+    <h2>Prioritäten für das vierte Quartal</h2>
+    <div class="outlook">
+      <div class="outlook-card">
+        <div class="step">01</div>
+        <h3>Montagekapazität</h3>
+        <p>Zwölf zusätzliche Montageteams bis Dezember, Kooperation mit zwei Handwerksbetrieben in NRW.</p>
+      </div>
+      <div class="outlook-card">
+        <div class="step">02</div>
+        <h3>Gewerbe-Offensive</h3>
+        <p>Neues Pachtmodell für Hallendächer ab 500 m². Ziel: 60 Abschlüsse bis Jahresende.</p>
+      </div>
+      <div class="outlook-card">
+        <div class="step">03</div>
+        <h3>Service digitalisieren</h3>
+        <p>Kunden-App mit Ertragsmonitoring startet am 1. Dezember in die offene Beta.</p>
+      </div>
+    </div>
+    <p class="guidance">Jahresprognose bestätigt: <b>183–186 Mio. € Umsatz</b> bei einer EBITDA-Marge von rund 17 %.</p>
+  </section>
+
+</div>
+
+<!-- Navigation -->
+<div class="nav">
+  <span class="nav-company">Solarix Energie AG</span>
+  <div class="nav-progress"><div class="nav-progress-bar" id="progressBar"></div></div>
+  <span class="nav-counter" id="counter">1 / 7</span>
+  <button id="prevBtn" aria-label="Vorherige Folie">‹</button>
+  <button id="nextBtn" aria-label="Nächste Folie">›</button>
+</div>
+
+<script>
+  // ============================================================
+  // Daten
+  // ============================================================
+  const quarters = ['Q1', 'Q2', 'Q3', 'Q4'];
+  const revenue2025 = [36.8, 41.2, 43.2, 39.5];
+  const revenue2026 = [44.4, 46.3, 48.6, null];
+
+  const months = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep'];
+  const newPrivateCustomers = [612, 640, 781, 902, 1015, 1108, 1034, 921, 959];
+  const newBusinessCustomers = [31, 28, 39, 44, 52, 49, 58, 61, 68];
+
+  const revenueMix = [
+    { label: 'Privatkunden PV', share: 44, color: '#34d399' },
+    { label: 'Gewerbe & Industrie', share: 26, color: '#bef264' },
+    { label: 'Speicher & Wallbox', share: 19, color: '#fde047' },
+    { label: 'Wartung & Service', share: 11, color: '#60a5fa' },
+  ];
+
+  const regions = [
+    { name: 'Bayern', mwp: 11.8 },
+    { name: 'Baden-Württemberg', mwp: 9.4 },
+    { name: 'Nordrhein-Westfalen', mwp: 7.2 },
+    { name: 'Niedersachsen', mwp: 4.9 },
+    { name: 'Sachsen', mwp: 4.6 },
+    { name: 'Hessen', mwp: 3.1 },
+  ];
+
+  // ============================================================
+  // Chart.js Defaults
+  // ============================================================
+  Chart.defaults.color = '#9db3a6';
+  Chart.defaults.font.family = "'DM Sans', sans-serif";
+  Chart.defaults.font.size = 13;
+  Chart.defaults.borderColor = 'rgba(255,255,255,0.08)';
+
+  const charts = {};
+
+  function destroyChart(key) {
+    if (charts[key]) {
+      charts[key].destroy();
+      delete charts[key];
+    }
+  }
+
+  function renderRevenueChart() {
+    destroyChart('revenue');
+    const ctx = document.getElementById('chart-revenue');
+    charts.revenue = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: quarters,
+        datasets: [
+          { label: '2025', data: revenue2025, backgroundColor: 'rgba(157, 179, 166, 0.35)', borderRadius: 8, maxBarThickness: 56 },
+          { label: '2026', data: revenue2026, backgroundColor: '#34d399', borderRadius: 8, maxBarThickness: 56 },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 1200, easing: 'easeOutQuart', delay: (c) => c.dataIndex * 120 },
+        plugins: {
+          legend: { position: 'top', align: 'end', labels: { usePointStyle: true, boxWidth: 8 } },
+          tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${c.parsed.y.toLocaleString('de-DE')} Mio. €` } },
+        },
+        scales: {
+          y: { beginAtZero: true, ticks: { callback: (v) => v + ' Mio.' } },
+          x: { grid: { display: false } },
+        },
+      },
+    });
+  }
+
+  function renderCustomersChart() {
+    destroyChart('customers');
+    const ctx = document.getElementById('chart-customers').getContext('2d');
+    const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+    gradient.addColorStop(0, 'rgba(190, 242, 100, 0.35)');
+    gradient.addColorStop(1, 'rgba(190, 242, 100, 0)');
+
+    charts.customers = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: months,
+        datasets: [
+          { label: 'Privatkunden', data: newPrivateCustomers, borderColor: '#bef264', backgroundColor: gradient, fill: true, tension: 0.4, pointRadius: 4, pointBackgroundColor: '#bef264', yAxisID: 'y' },
+          { label: 'Gewerbekunden', data: newBusinessCustomers, borderColor: '#60a5fa', borderDash: [6, 4], tension: 0.4, pointRadius: 3, pointBackgroundColor: '#60a5fa', yAxisID: 'y1' },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 1400, easing: 'easeOutCubic' },
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { position: 'top', align: 'end', labels: { usePointStyle: true, boxWidth: 8 } } },
+        scales: {
+          y: { beginAtZero: true, title: { display: true, text: 'Privat' } },
+          y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Gewerbe' } },
+          x: { grid: { display: false } },
+        },
+      },
+    });
+  }
+
+  function renderMixChart() {
+    destroyChart('mix');
+    charts.mix = new Chart(document.getElementById('chart-mix'), {
+      type: 'doughnut',
+      data: {
+        labels: revenueMix.map((d) => d.label),
+        datasets: [{
+          data: revenueMix.map((d) => d.share),
+          backgroundColor: revenueMix.map((d) => d.color),
+          borderColor: '#14211b',
+          borderWidth: 4,
+          hoverOffset: 10,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '62%',
+        animation: { animateRotate: true, animateScale: true, duration: 1300 },
+        plugins: {
+          legend: { position: 'right', labels: { usePointStyle: true, padding: 18 } },
+          tooltip: { callbacks: { label: (c) => ` ${c.label}: ${c.parsed} %` } },
+        },
+      },
+    });
+  }
+
+  // ============================================================
+  // D3: horizontales Balkendiagramm
+  // ============================================================
+  function renderRegionsChart() {
+    const svg = d3.select('#d3-chart');
+    svg.selectAll('*').remove();
+
+    const { width, height } = svg.node().getBoundingClientRect();
+    const margin = { top: 8, right: 70, bottom: 30, left: 170 };
+    const innerW = width - margin.left - margin.right;
+    const innerH = height - margin.top - margin.bottom;
+
+    const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
+
+    const x = d3.scaleLinear().domain([0, d3.max(regions, (d) => d.mwp) * 1.05]).range([0, innerW]);
+    const y = d3.scaleBand().domain(regions.map((d) => d.name)).range([0, innerH]).padding(0.28);
+    const color = d3.scaleLinear().domain([0, regions.length - 1]).range(['#fde047', '#34d399']);
+
+    g.append('g')
+      .attr('transform', `translate(0,${innerH})`)
+      .call(d3.axisBottom(x).ticks(6).tickSize(-innerH).tickFormat((d) => d + ' MWp'))
+      .call((sel) => sel.select('.domain').remove());
+
+    g.append('g').call(d3.axisLeft(y).tickSize(0).tickPadding(12)).call((sel) => sel.select('.domain').remove());
+
+    g.selectAll('rect.bar')
+      .data(regions)
+      .join('rect')
+      .attr('class', 'bar')
+      .attr('x', 0)
+      .attr('y', (d) => y(d.name))
+      .attr('height', y.bandwidth())
+      .attr('rx', 8)
+      .attr('fill', (d, i) => color(i))
+      .attr('width', 0)
+      .transition()
+      .duration(900)
+      .delay((d, i) => i * 110)
+      .ease(d3.easeCubicOut)
+      .attr('width', (d) => x(d.mwp));
+
+    g.selectAll('text.value-label')
+      .data(regions)
+      .join('text')
+      .attr('class', 'value-label')
+      .attr('x', (d) => x(d.mwp) + 10)
+      .attr('y', (d) => y(d.name) + y.bandwidth() / 2)
+      .attr('dy', '0.35em')
+      .attr('opacity', 0)
+      .text((d) => d.mwp.toLocaleString('de-DE', { minimumFractionDigits: 1 }))
+      .transition()
+      .delay((d, i) => 700 + i * 110)
+      .duration(400)
+      .attr('opacity', 1);
+  }
+
+  const chartRenderers = {
+    revenue: renderRevenueChart,
+    customers: renderCustomersChart,
+    mix: renderMixChart,
+    regions: renderRegionsChart,
+  };
+
+  // ============================================================
+  // Navigation
+  // ============================================================
+  const slides = document.querySelectorAll('.slide');
+  const progressBar = document.getElementById('progressBar');
+  const counter = document.getElementById('counter');
+  let currentSlide = 0;
+
+  function showSlide(index) {
+    if (index < 0 || index >= slides.length) return;
+    slides[currentSlide].classList.remove('active');
+    currentSlide = index;
+    const slide = slides[currentSlide];
+    slide.classList.add('active');
+
+    progressBar.style.width = ((currentSlide + 1) / slides.length * 100) + '%';
+    counter.textContent = (currentSlide + 1) + ' / ' + slides.length;
+    document.title = slide.dataset.title + ' – Solarix Q3 2026';
+
+    // Diagramm der aktuellen Folie (neu) animieren
+    const chartKey = slide.dataset.chart;
+    if (chartKey && chartRenderers[chartKey]) {
+      setTimeout(chartRenderers[chartKey], 250);
+    }
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', () => showSlide(currentSlide + 1));
+  document.getElementById('prevBtn').addEventListener('click', () => showSlide(currentSlide - 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); showSlide(currentSlide + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); showSlide(currentSlide - 1); }
+    if (e.key === 'Home') showSlide(0);
+    if (e.key === 'End') showSlide(slides.length - 1);
+  });
+
+  // Touch / Swipe
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; });
+  document.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(dx) > 50) showSlide(currentSlide + (dx < 0 ? 1 : -1));
+  });
+
+  window.addEventListener('resize', () => {
+    if (slides[currentSlide].dataset.chart === 'regions') renderRegionsChart();
+  });
+
+  showSlide(0);
+</script>
+</body>
+</html>

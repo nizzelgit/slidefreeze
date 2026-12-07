@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding IT-Sicherheit – Hansewerk Logistik GmbH</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --ink: #1c2321;
+      --muted: #6b7672;
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --accent: #f59e0b;
+      --danger: #dc2626;
+      --radius: 20px;
+      --shadow: 0 20px 50px -20px rgba(15, 118, 110, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [x-cloak] { display: none !important; }
+
+    html, body { height: 100%; }
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    .deck {
+      position: relative;
+      height: 100vh;
+      width: 100vw;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    /* ---------- Header ---------- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 48px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .logo svg { width: 30px; height: 30px; }
+    .chapter {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* ---------- Slides ---------- */
+    .stage { position: relative; }
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 16px 80px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .slide h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(44px, 6vw, 84px);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+    .slide h1 em { color: var(--primary); font-style: normal; }
+    .slide h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(32px, 3.6vw, 52px);
+      line-height: 1.1;
+      margin-bottom: 28px;
+    }
+    .lead { font-size: 21px; color: var(--muted); max-width: 720px; line-height: 1.55; }
+    .kicker { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: var(--accent); margin-bottom: 14px; }
+
+    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+    .hero img { width: 100%; height: 420px; object-fit: cover; border-radius: 28px; box-shadow: var(--shadow); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 14px 34px -22px rgba(0,0,0,0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .card .num { font-family: 'Fraunces', serif; font-size: 46px; font-weight: 700; color: var(--primary); }
+    .card h3 { font-size: 20px; margin: 8px 0; }
+    .card p { color: var(--muted); line-height: 1.55; }
+
+    .checklist { list-style: none; display: grid; gap: 14px; }
+    .checklist li {
+      display: flex; gap: 14px; align-items: flex-start;
+      font-size: 19px; line-height: 1.45;
+      background: var(--card); padding: 16px 20px; border-radius: 14px;
+    }
+    .checklist li::before {
+      content: "✓";
+      flex: none;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      display: grid; place-items: center; font-size: 14px; font-weight: 800;
+    }
+    .checklist.dont li::before { content: "✕"; background: var(--danger); }
+
+    /* tabs on slide 4 */
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+    .tabs button {
+      font: inherit; font-weight: 700; font-size: 15px;
+      padding: 10px 18px; border-radius: 999px; border: 2px solid transparent;
+      background: var(--card); color: var(--muted); cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tabs button.active { background: var(--primary); color: #fff; }
+    .mail {
+      background: var(--card); border-radius: var(--radius); padding: 26px 30px;
+      border-left: 6px solid var(--accent); max-width: 860px; min-height: 190px;
+    }
+    .mail .from { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+    .mail .subject { font-weight: 800; font-size: 20px; margin-bottom: 10px; }
+    .mail .hint { margin-top: 14px; font-weight: 700; color: var(--danger); }
+
+    /* password meter */
+    .pw-input {
+      font: inherit; font-size: 20px; width: 100%;
+      padding: 16px 20px; border-radius: 14px; border: 2px solid #d9d4cb; background: #fff;
+      outline: none; transition: border-color 0.2s;
+    }
+    .pw-input:focus { border-color: var(--primary); }
+    .meter { height: 12px; border-radius: 999px; background: #e7e2d9; overflow: hidden; margin: 16px 0 10px; }
+    .meter > div { height: 100%; border-radius: 999px; transition: width 0.4s ease, background 0.4s ease; }
+
+    table.contacts { width: 100%; border-collapse: collapse; background: var(--card); border-radius: var(--radius); overflow: hidden; }
+    table.contacts th, table.contacts td { text-align: left; padding: 16px 22px; font-size: 17px; }
+    table.contacts th { background: var(--primary); color: #fff; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; }
+    table.contacts tr + tr td { border-top: 1px solid #eee9e0; }
+
+    /* ---------- Footer ---------- */
+    .bottombar {
+      display: flex; align-items: center; gap: 20px;
+      padding: 18px 48px 26px;
+    }
+    .progress { flex: 1; height: 6px; background: #e3ded4; border-radius: 999px; overflow: hidden; }
+    .progress > div { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 999px; transition: width 0.5s cubic-bezier(.22,1,.36,1); }
+    .nav-btn {
+      width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer;
+      background: var(--ink); color: #fff; font-size: 20px;
+      transition: transform 0.15s ease, opacity 0.2s;
+    }
+    .nav-btn:hover { transform: scale(1.08); }
+    .nav-btn:disabled { opacity: 0.25; cursor: default; transform: none; }
+    .counter { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 60px; text-align: right; }
+
+    /* transition helper classes for x-transition */
+    .t-enter { transition: opacity 0.5s ease, transform 0.5s cubic-bezier(.22,1,.36,1); }
+    .t-enter-start { opacity: 0; transform: translateX(40px); }
+    .t-enter-end { opacity: 1; transform: translateX(0); }
+    .t-leave { transition: opacity 0.2s ease; }
+    .t-leave-start { opacity: 1; }
+    .t-leave-end { opacity: 0; }
+  </style>
+</head>
+<body>
+
+<div class="deck"
+     x-data="deck()"
+     x-init="init()"
+     @keydown.right.window="next()"
+     @keydown.left.window="prev()"
+     @keydown.space.window.prevent="next()"
+     @keydown.home.window="go(0)">
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="logo">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#0f766e"/>
+        <path d="M9 22V10l7 5 7-5v12" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Hansewerk Logistik</span>
+    </div>
+    <span class="chapter" x-text="chapters[current]">Willkommen</span>
+  </header>
+
+  <main class="stage">
+
+    <!-- Slide 1: Titel -->
+    <section class="slide" x-show="current === 0"
+             x-transition:enter="t-enter" x-transition:enter-start="t-enter-start" x-transition:enter-end="t-enter-end"
+             x-transition:leave="t-leave" x-transition:leave-start="t-leave-start" x-transition:leave-end="t-leave-end">
+      <div class="hero">
+        <div>
+          <p class="kicker">Pflichtschulung 2026 · Modul 1</p>
+          <h1>Sicher arbeiten.<br><em>Jeden Tag.</em></h1>
+          <p class="lead">IT-Sicherheit für neue Kolleginnen und Kollegen: Was Sie in den ersten 30 Tagen wissen müssen – kompakt in 20 Minuten.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=70" alt="Team im Besprechungsraum" width="900" height="600">
+      </div>
+    </section>
+
+    <!-- Slide 2: Zahlen -->
+    <section class="slide" x-show="current === 1" x-cloak
+             x-transition:enter="t-enter" x-transition:enter-start="t-enter-start" x-transition:enter-end="t-enter-end"
+             x-transition:leave="t-leave" x-transition:leave-start="t-leave-start" x-transition:leave-end="t-leave-end">
+      <p class="kicker">Warum das Thema wichtig ist</p>
+      <h2>Angriffe treffen nicht „die anderen“</h2>
+      <div class="grid-3">
+        <template x-for="fact in facts" :key="fact.label">
+          <div class="card">
+            <div class="num" x-text="fact.value"></div>
+            <h3 x-text="fact.label"></h3>
+            <p x-text="fact.text"></p>
+          </div>
+        </template>
+      </div>
+      <p class="lead" style="margin-top:28px">Quelle: Interner Sicherheitsbericht 2025, IT-Abteilung Hamburg.</p>
+    </section>
+
+    <!-- Slide 3: Grundregeln -->
+    <section class="slide" x-show="current === 2" x-cloak
+             x-transition:enter="t-enter" x-transition:enter-start="t-enter-start" x-transition:enter-end="t-enter-end"
+             x-transition:leave="t-leave" x-transition:leave-start="t-leave-start" x-transition:leave-end="t-leave-end">
+      <p class="kicker">Die fünf Grundregeln</p>
+      <h2>Das gilt ab dem ersten Arbeitstag</h2>
+      <div class="grid-2">
+        <ul class="checklist">
+          <li>Bildschirm sperren, sobald Sie den Platz verlassen (Windows-Taste + L)</li>
+          <li>Zwei-Faktor-Anmeldung für alle Konten aktivieren</li>
+          <li>Updates innerhalb von 48 Stunden installieren</li>
+        </ul>
+        <ul class="checklist dont">
+          <li>Keine privaten USB-Sticks an Firmengeräten</li>
+          <li>Keine Kundendaten in private Cloud-Dienste oder Chatbots kopieren</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Slide 4: Phishing -->
+    <section class="slide" x-show="current === 3" x-cloak
+             x-transition:enter="t-enter" x-transition:enter-start="t-enter-start" x-transition:enter-end="t-enter-end"
+             x-transition:leave="t-leave" x-transition:leave-start="t-leave-start" x-transition:leave-end="t-leave-end">
+      <p class="kicker">Phishing erkennen</p>
+      <h2>Drei Mails aus dem letzten Quartal</h2>
+      <div class="tabs">
+        <template x-for="(mail, i) in mails" :key="i">
+          <button :class="{ active: mailTab === i }" @click="mailTab = i" x-text="'Beispiel ' + (i + 1)"></button>
+        </template>
+      </div>
+      <div class="mail">
+        <div class="from">Von: <span x-text="mails[mailTab].from"></span></div>
+        <div class="subject" x-text="mails[mailTab].subject"></div>
+        <p x-text="mails[mailTab].body"></p>
+        <p class="hint">⚠ <span x-text="mails[mailTab].hint"></span></p>
+      </div>
+    </section>
+
+    <!-- Slide 5: Passwörter -->
+    <section class="slide" x-show="current === 4" x-cloak
+             x-transition:enter="t-enter" x-transition:enter-start="t-enter-start" x-transition:enter-end="t-enter-end"
+             x-transition:leave="t-leave" x-transition:leave-start="t-leave-start" x-transition:leave-end="t-leave-end">
+      <p class="kicker">Passwörter</p>
+      <h2>Länge schlägt Komplexität</h2>
+      <div class="grid-2">
+        <div>
+          <p class="lead" style="margin-bottom:20px">Probieren Sie es aus – die Eingabe verlässt diese Seite nicht.</p>
+          <input class="pw-input" type="text" x-model="password" placeholder="Beispiel-Passwort eingeben …" aria-label="Beispiel-Passwort">
+          <div class="meter"><div :style="`width:${strength.percent}%; background:${strength.color}`"></div></div>
+          <p><strong x-text="strength.label"></strong> · <span x-text="password.length"></span> Zeichen</p>
+        </div>
+        <div class="card">
+          <h3>Unsere Vorgaben</h3>
+          <p>Mindestens 14 Zeichen, am besten eine Passphrase aus vier Wörtern. Der Passwortmanager <strong>KeePassXC</strong> ist auf jedem Gerät vorinstalliert.</p>
+          <p style="margin-top:12px">Passwortwechsel nur noch bei Verdacht – nicht mehr alle 90 Tage.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Ansprechpartner -->
+    <section class="slide" x-show="current === 5" x-cloak
+             x-transition:enter="t-enter" x-transition:enter-start="t-enter-start" x-transition:enter-end="t-enter-end"
+             x-transition:leave="t-leave" x-transition:leave-start="t-leave-start" x-transition:leave-end="t-leave-end">
+      <p class="kicker">Im Ernstfall</p>
+      <h2>Wen rufe ich an?</h2>
+      <table class="contacts">
+        <thead>
+          <tr><th>Situation</th><th>Kontakt</th><th>Erreichbarkeit</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Verdächtige E-Mail</td><td>phishing@hansewerk.example</td><td>Antwort in 2 Std.</td></tr>
+          <tr><td>Gerät verloren oder gestohlen</td><td>IT-Notruf 040 555 01-112</td><td>rund um die Uhr</td></tr>
+          <template x-for="c in contacts" :key="c.case">
+            <tr><td x-text="c.case"></td><td x-text="c.contact"></td><td x-text="c.hours"></td></tr>
+          </template>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Slide 7: Abschluss -->
+    <section class="slide" x-show="current === 6" x-cloak
+             x-transition:enter="t-enter" x-transition:enter-start="t-enter-start" x-transition:enter-end="t-enter-end"
+             x-transition:leave="t-leave" x-transition:leave-start="t-leave-start" x-transition:leave-end="t-leave-end">
+      <p class="kicker">Nächste Schritte</p>
+      <h1>Geschafft – <em>fast.</em></h1>
+      <p class="lead">Bitte schließen Sie den Abschlusstest (10 Fragen) bis <strong x-text="deadline"></strong> im Lernportal ab. Bestanden ist ab 8 richtigen Antworten.</p>
+      <p class="lead" style="margin-top:18px">Fragen? <a href="mailto:it-sicherheit@hansewerk.example" style="color:var(--primary);font-weight:700">it-sicherheit@hansewerk.example</a></p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bottombar">
+    <button class="nav-btn" @click="prev()" :disabled="current === 0" aria-label="Zurück">←</button>
+    <div class="progress"><div :style="`width: ${progress}%`"></div></div>
+    <span class="counter"><span x-text="current + 1"></span> / <span x-text="total"></span></span>
+    <button class="nav-btn" @click="next()" :disabled="current === total - 1" aria-label="Weiter">→</button>
+  </footer>
+</div>
+
+<script>
+  function deck() {
+    return {
+      current: 0,
+      total: 7,
+      mailTab: 0,
+      password: '',
+      deadline: '31. Januar 2027',
+      chapters: ['Willkommen', 'Lagebild', 'Grundregeln', 'Phishing', 'Passwörter', 'Notfall', 'Abschluss'],
+      facts: [
+        { value: '1.240', label: 'Phishing-Mails pro Monat', text: 'werden von unserem Mailfilter blockiert – etwa 30 kommen trotzdem durch.' },
+        { value: '82 %', label: 'der Vorfälle', text: 'beginnen mit einem Klick auf einen Link oder Anhang.' },
+        { value: '4 Min.', label: 'bis zur Meldung', text: 'ist unser Ziel. Je schneller die IT Bescheid weiß, desto kleiner der Schaden.' },
+      ],
+      mails: [
+        {
+          from: 'DHL Paketservice <zustellung@dhl-paket-info.co>',
+          subject: 'Ihre Sendung konnte nicht zugestellt werden',
+          body: 'Bitte bestätigen Sie Ihre Adresse innerhalb von 24 Stunden, sonst geht das Paket zurück an den Absender.',
+          hint: 'Falsche Absender-Domain und künstlicher Zeitdruck.',
+        },
+        {
+          from: 'Geschäftsführung <gf@hansewerk-logistik.net>',
+          subject: 'Dringend: Überweisung heute noch freigeben',
+          body: 'Ich bin im Termin und nicht erreichbar. Bitte überweisen Sie 18.400 € an den neuen Lieferanten, Details im Anhang.',
+          hint: 'CEO-Fraud: Unsere Domain endet nie auf .net – immer telefonisch rückfragen.',
+        },
+        {
+          from: 'Microsoft 365 <no-reply@m365-login-check.com>',
+          subject: 'Ihr Passwort läuft heute ab',
+          body: 'Melden Sie sich jetzt an, um Ihr Passwort beizubehalten. Ohne Bestätigung wird Ihr Konto gesperrt.',
+          hint: 'Der Link führt nicht zu microsoft.com. Passwörter laufen bei uns nicht mehr ab.',
+        },
+      ],
+      contacts: [
+        { case: 'Passwort vergessen', contact: 'Self-Service-Portal', hours: 'jederzeit' },
+        { case: 'Datenschutzfrage', contact: 'Frau Dr. Petersen, DSB', hours: 'Mo–Fr 9–16 Uhr' },
+      ],
+
+      init() {
+        const hash = parseInt(location.hash.replace('#', ''), 10);
+        if (!isNaN(hash) && hash >= 1 && hash <= this.total) this.current = hash - 1;
+        this.$watch('current', (value) => {
+          history.replaceState(null, '', '#' + (value + 1));
+        });
+      },
+
+      get progress() {
+        return ((this.current + 1) / this.total) * 100;
+      },
+
+      get strength() {
+        const len = this.password.length;
+        if (len === 0) return { percent: 0, color: '#e7e2d9', label: 'Noch nichts eingegeben' };
+        if (len < 8) return { percent: 25, color: '#dc2626', label: 'Sehr schwach' };
+        if (len < 14) return { percent: 55, color: '#f59e0b', label: 'Ausbaufähig' };
+        if (len < 20) return { percent: 80, color: '#0f766e', label: 'Gut' };
+        return { percent: 100, color: '#047857', label: 'Sehr stark' };
+      },
+
+      next() { if (this.current < this.total - 1) this.current++; },
+      prev() { if (this.current > 0) this.current--; },
+      go(i) { this.current = i; },
+    };
+  }
+</script>
+</body>
+</html>

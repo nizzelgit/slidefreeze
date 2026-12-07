@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Marp export with on-screen controls (stub)</title><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000}
+div#\:\$p>svg{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none}
+div#\:\$p>svg.bespoke-marp-active{opacity:1;pointer-events:auto}
+section{width:1280px;height:720px;box-sizing:border-box;padding:60px;background:#fff;font:40px sans-serif}
+[data-bespoke-marp-fragment=inactive]{visibility:hidden}
+.bespoke-marp-osc{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);background:#222;color:#fff;padding:6px 10px;opacity:0;pointer-events:none;z-index:5}
+body[data-bespoke-marp-inactive=""] .bespoke-marp-osc{opacity:0;pointer-events:none}
+body:not([data-bespoke-marp-inactive]) .bespoke-marp-osc{opacity:1;pointer-events:auto}
+.bespoke-marp-osc button{font:16px sans-serif}
+</style></head><body data-bespoke-marp-inactive=""><div id=":$p"><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="1" data-marpit-pagination="1"><h1 id="m1">Onboarding</h1></section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="2" data-marpit-pagination="2"><h1 id="m2">Agenda</h1><ul>
+<li data-marpit-fragment="1" id="mf1">Platform</li>
+<li data-marpit-fragment="2" id="mf2">Hands-on</li>
+<li data-marpit-fragment="3" id="mf3">Review</li>
+<li data-marpit-fragment="4" id="mf4">Feedback</li>
+<li data-marpit-fragment="5" id="mf5">Lunch</li>
+<li data-marpit-fragment="6" id="mf6">Wrap-up</li>
+</ul></section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="3" data-marpit-pagination="3"><h1 id="m3">Next steps</h1></section>
+</foreignObject></svg></div><div class="bespoke-marp-osc"><button id="osc-prev" data-bespoke-marp-osc="prev">Previous</button> <span id="osc-page" data-bespoke-marp-osc="page">Page 1 of 3</span> <button id="osc-next" data-bespoke-marp-osc="next">Next</button></div><script>
+// a stand-in for Marp's bespoke.js: keys move through fragments first, then to the next <svg>; the on-screen controls
+// are shown only while the mouse moves (they hide two seconds after the last move); no global API
+!function(){var d=document,svgs=[].slice.call(d.getElementById(":$p").querySelectorAll(":scope>svg[data-marpit-svg]")),i=0,f=0,idle=0;
+window.shown=[];
+function frags(n){return [].slice.call(svgs[n].querySelectorAll("[data-marpit-fragment]"))}
+function sync(){svgs.forEach(function(s,k){s.classList.toggle("bespoke-marp-active",k===i);frags(k).forEach(function(e,j){e.setAttribute("data-bespoke-marp-fragment",k<i||(k===i&&j<f)?"active":"inactive")})});d.getElementById("osc-page").textContent="Page "+(i+1)+" of "+svgs.length}
+function next(){if(f<frags(i).length)f++;else if(i<svgs.length-1){i++;f=0}sync()}
+function prev(){if(f>0)f--;else if(i>0){i--;f=frags(i).length}sync()}
+function nextPage(){if(i<svgs.length-1){i++;f=0}sync()}
+function prevPage(){if(i>0){i--;f=0}sync()}
+d.addEventListener("keydown",function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;switch(e.key){case"ArrowRight":case"ArrowDown":case"PageDown":case" ":e.preventDefault();next();break;case"ArrowLeft":case"ArrowUp":case"PageUp":e.preventDefault();prev();break}});
+d.addEventListener("mousemove",function(){d.body.removeAttribute("data-bespoke-marp-inactive");clearTimeout(idle);idle=setTimeout(function(){d.body.setAttribute("data-bespoke-marp-inactive","")},2000)});
+d.getElementById("osc-next").addEventListener("click",nextPage);
+d.getElementById("osc-prev").addEventListener("click",prevPage);
+sync()}();
+</script></body></html>

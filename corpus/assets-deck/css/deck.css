@@ -1,0 +1,17 @@
+@import "theme.css";
+
+/* url() in a linked stylesheet resolves against the stylesheet, not the document */
+@font-face {
+  font-family: "DeckFont";
+  src: url("../fonts/deck.woff2") format("woff2");
+}
+
+.lead {
+  color: rgb(12, 34, 56);
+  font-family: "DeckFont", sans-serif;
+}
+
+.slide {
+  background-image: url(../img/bg.png);
+  padding: 8px;
+}

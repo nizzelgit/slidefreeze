@@ -1,0 +1,94 @@
+{
+  "file": "alpine-deck.html",
+  "framework": "Alpine.js 3",
+  "libraries": [
+    "alpinejs@3.14.1",
+    "Google Fonts: Manrope, Fraunces"
+  ],
+  "slides": 7,
+  "navigation": "Keyboard via @keydown.right/left/space/home.window, prev/next buttons; x-data=\"deck()\" with current index; slides toggled with x-show + x-transition classes; URL hash updated via $watch. All 7 sections stay in the DOM (display:none when hidden).",
+  "staticText": [
+    "Sicher arbeiten.",
+    "Angriffe treffen nicht „die anderen“",
+    "Zwei-Faktor-Anmeldung für alle Konten aktivieren",
+    "Länge schlägt Komplexität",
+    "IT-Notruf 040 555 01-112"
+  ],
+  "scriptText": [
+    {
+      "text": "Willkommen / Lagebild / Grundregeln … (chapter pill)",
+      "source": "x-text=\"chapters[current]\" from deck().chapters; the HTML also contains a static fallback \"Willkommen\" that Alpine overwrites"
+    },
+    {
+      "text": "1.240",
+      "source": "deck().facts[0].value via <template x-for> + x-text (slide 2)"
+    },
+    {
+      "text": "Phishing-Mails pro Monat",
+      "source": "deck().facts[0].label"
+    },
+    {
+      "text": "Ihre Sendung konnte nicht zugestellt werden",
+      "source": "deck().mails[0].subject via x-text=\"mails[mailTab].subject\" (slide 4)"
+    },
+    {
+      "text": "Beispiel 1",
+      "source": "x-text expression 'Beispiel ' + (i + 1) on tab buttons"
+    },
+    {
+      "text": "Frau Dr. Petersen, DSB",
+      "source": "deck().contacts[1].contact, rendered as table row via x-for inside <tbody> (slide 6, mixed with two static rows)"
+    },
+    {
+      "text": "31. Januar 2027",
+      "source": "deck().deadline via <strong x-text=\"deadline\"> inside a static sentence (slide 7)"
+    },
+    {
+      "text": "Noch nichts eingegeben",
+      "source": "getter strength.label in deck()"
+    }
+  ],
+  "animations": "x-transition enter/leave with custom classes (.t-enter: opacity + translateX), CSS transitions on progress bar width, card hover lift, password meter width/colour.",
+  "editTargets": [
+    {
+      "what": "change headline \"Sicher arbeiten.\" / \"Jeden Tag.\"",
+      "where": "slide 1",
+      "selectorHint": "section.slide:nth-of-type(1) h1 (static, contains <br> and <em>)"
+    },
+    {
+      "what": "replace the Unsplash hero image",
+      "where": "slide 1",
+      "selectorHint": ".hero img"
+    },
+    {
+      "what": "change fact \"1.240\" to \"1.380\"",
+      "where": "slide 2",
+      "selectorHint": "deck().facts[0].value (JS data, x-text)"
+    },
+    {
+      "what": "edit checklist item \"Updates innerhalb von 48 Stunden installieren\"",
+      "where": "slide 3",
+      "selectorHint": "ul.checklist li:nth-child(3) (static)"
+    },
+    {
+      "what": "change phone number in static table row",
+      "where": "slide 6",
+      "selectorHint": "table.contacts tbody tr:nth-child(2) td:nth-child(2)"
+    },
+    {
+      "what": "change deadline \"31. Januar 2027\"",
+      "where": "slide 7",
+      "selectorHint": "deck().deadline (JS), shown in strong[x-text=\"deadline\"]"
+    },
+    {
+      "what": "change primary colour teal to company colour",
+      "where": "global",
+      "selectorHint": ":root --primary / --primary-light"
+    },
+    {
+      "what": "rename chapter label \"Lagebild\"",
+      "where": "header, slide 2",
+      "selectorHint": "deck().chapters[1]"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Template deck</title>
+<style>
+  body { margin: 0; font-family: Arial, sans-serif; }
+  .slide { display: none; padding: 40px; }
+  .slide.is-current { display: block; }
+</style>
+</head>
+<body>
+<main id="deck"></main>
+<template id="slides">
+  <section class="slide"><h1 id="t1">Erste Folie</h1><p id="p1">Text der ersten Folie</p></section>
+  <section class="slide"><h1 id="t2">Zweite Folie</h1></section>
+</template>
+<script>
+  const tpl = document.getElementById('slides');
+  const deck = document.getElementById('deck');
+  deck.appendChild(tpl.content.cloneNode(true));
+  tpl.remove();
+  deck.querySelector('.slide').classList.add('is-current');
+</script>
+</body>
+</html>

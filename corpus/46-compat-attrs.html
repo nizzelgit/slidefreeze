@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Attributes and styles a script or the layout decides about</title>
+<style>
+  :root { --primary: #6366f1; --gradient-main: linear-gradient(90deg, #6366f1, #ec4899); --unused: 4px; }
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 30px; }
+  h1 { color: var(--primary); }
+  .bar-track { width: 400px; height: 20px; background: #eee; }
+  .bar { height: 20px; background: var(--gradient-main); width: 0; }
+  .funds { display: flex; width: 600px; height: 40px; margin-top: 20px; }
+  .funds .f1 { flex: 45; background: #9ae6b4; }
+  .funds .f2 { flex: 55; background: #90cdf4; }
+  .avatar { width: 48px; height: 48px; border-radius: 50%; margin-top: 20px; }
+  #free { width: 200px; height: 60px; background: #fbd38d; margin-top: 20px; }
+  img { display: block; margin-top: 20px; }
+</style>
+</head>
+<body>
+<h1 id="title">Quarterly numbers</h1>
+
+<!-- read once by the script below, like reveal's data-background-*, impress's data-x or a counter's data-target -->
+<section id="panel" data-label="Why now">
+  <div class="bar-track"><div class="bar" id="bar" data-width="92"></div></div>
+</section>
+<nav id="dots"></nav>
+
+<!-- a flex item: its width comes from the container, an inline width does nothing -->
+<div class="funds"><div class="f1" id="f1">Clinical 45%</div><div class="f2" id="f2">Product 55%</div></div>
+<div id="free">Free box</div>
+
+<!-- colour declared through the shorthand -->
+<div class="avatar" id="avatar" style="background:#0d3b2e"></div>
+
+<!-- lazy image: a loader copies data-src into src -->
+<img id="lazy" alt="Lazy" width="40" height="40" data-src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 2x">
+<img id="plain" alt="Plain" width="40" height="40" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+
+<script>
+  var config = { accent: 'var(--primary)' };
+  document.querySelectorAll('[data-label]').forEach(function (sec) {
+    var b = document.createElement('button');
+    b.textContent = sec.dataset.label;
+    document.getElementById('dots').appendChild(b);
+  });
+  document.querySelectorAll('.bar').forEach(function (b) { b.style.width = b.dataset.width + '%'; });
+  document.querySelectorAll('img[data-src]').forEach(function (img) {
+    img.src = img.dataset.src;
+    if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+  });
+</script>
+</body>
+</html>

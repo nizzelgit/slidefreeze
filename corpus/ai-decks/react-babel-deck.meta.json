@@ -1,0 +1,98 @@
+{
+  "file": "react-babel-deck.html",
+  "framework": "React 18 (UMD) + in-browser Babel JSX, Tailwind Play CDN",
+  "libraries": [
+    "react@18.3.1",
+    "react-dom@18.3.1",
+    "@babel/standalone@7.24.7",
+    "tailwindcss Play CDN 3.4.5",
+    "Google Fonts: Inter, Space Grotesk"
+  ],
+  "slides": 8,
+  "navigation": "Keyboard (ArrowRight/Space/PageDown, ArrowLeft/PageUp, Home, End), prev/next buttons, clickable dots; state via useState(current). Only the current slide is in the DOM.",
+  "staticText": [
+    "Q3 2026 Results",
+    "Strong growth, healthier margins and a clear path to $60M ARR.",
+    "Confidential — Board of Directors",
+    "38 new enterprise logos, including two Fortune 500 accounts",
+    "Thank you"
+  ],
+  "staticTextNote": "These strings are literal JSX text inside <script type=\"text/babel\"> (verbatim in the file), not HTML markup: the served body is only <div id=\"root\"></div>, so nothing visible is static HTML.",
+  "scriptText": [
+    {
+      "text": "Northwind Cloud",
+      "source": "JSX literal in App() header and in slides[0].render (h1)"
+    },
+    {
+      "text": "Q3 2026 Results",
+      "source": "JSX literal, slides[0].render, <span className=\"gradient-text\">"
+    },
+    {
+      "text": "The quarter at a glance",
+      "source": "JSX prop title= on <Slide> in slides[1].render"
+    },
+    {
+      "text": "$14.2M",
+      "source": "JSX prop value= on <StatCard> (slide 2); also computed on slide 3 from revenueByQuarter[3].value via toFixed(1)"
+    },
+    {
+      "text": "Copilot (beta)",
+      "source": "inline array literal inside slides[4].render (.map)"
+    },
+    {
+      "text": "Enterprise sales cycle",
+      "source": "const risks[0].title"
+    },
+    {
+      "text": "EU Sovereign Region",
+      "source": "const roadmap[1].title"
+    },
+    {
+      "text": "01 / 08",
+      "source": "computed in App(): String(current + 1).padStart(2,\"0\") / total"
+    }
+  ],
+  "animations": "CSS keyframes slideIn on slide mount (key={slide.id} remount), staggered fadeUp via .stagger > *:nth-child, growBar scaleY on revenue bars with inline animationDelay, Tailwind transition classes on dots/progress bar.",
+  "editTargets": [
+    {
+      "what": "change title \"Q3 2026 Results\" to \"Q4 2026 Results\"",
+      "where": "slide 1",
+      "selectorHint": "h1 span.gradient-text (JSX literal in slides[0].render)"
+    },
+    {
+      "what": "change Revenue KPI from $14.2M to $14.5M",
+      "where": "slide 2",
+      "selectorHint": "<StatCard label=\"Revenue\" value=\"$14.2M\" …> prop"
+    },
+    {
+      "what": "change bar value Q3 26 from 14.2 to 14.5",
+      "where": "slide 3",
+      "selectorHint": "const revenueByQuarter[3].value"
+    },
+    {
+      "what": "reword bullet \"NPS at 61, highest since launch\"",
+      "where": "slide 4",
+      "selectorHint": "<Bullet> children, second column ul li:nth-child(3)"
+    },
+    {
+      "what": "replace the picsum image with another URL and edit the figcaption",
+      "where": "slide 4",
+      "selectorHint": "figure img[src*=\"picsum.photos\"], figcaption"
+    },
+    {
+      "what": "rename roadmap item \"EU Sovereign Region\" and change its quarter badge",
+      "where": "slide 7",
+      "selectorHint": "const roadmap[1]"
+    },
+    {
+      "what": "change brand colour from indigo to another colour",
+      "where": "global",
+      "selectorHint": ":root --brand / --brand-soft / --brand-dark"
+    },
+    {
+      "what": "change contact e-mail investors@northwind.cloud (text and mailto href)",
+      "where": "slide 8",
+      "selectorHint": "a[href^=\"mailto:\"]"
+    }
+  ]
+}

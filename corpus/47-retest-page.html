@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Badges, counters and a diagram (offline stubs)</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 0; padding: 30px; }
+  .hero { position: relative; height: 260px; background: #eef; }
+  .floating-badge { position: absolute; left: 40px; top: 60px; width: 120px; padding: 10px 12px; background: #fff; border: 1px solid #99a; border-radius: 10px; font-size: 13px; }
+  .floating-badge strong { display: block; font-size: 22px; line-height: 1.3; }
+  .kpis { display: flex; gap: 20px; margin-top: 20px; }
+  .kpi { width: 200px; padding: 12px; border: 1px solid #99a; }
+  .kpi .num { font-size: 28px; }
+  .bar { height: 8px; background: #dde; }
+  .bar i { display: block; height: 8px; width: 0; background: #36c; }
+  .ring { width: 120px; padding: 12px; border: 1px solid #99a; }
+  #revenue { font-size: 28px; }
+  pre.mermaid { margin-top: 20px; }
+  .box { display: inline-block; width: 160px; height: 60px; margin: 20px 20px 0 0; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="floating-badge" id="badge"><strong id="badge-num">98%</strong>uptime last year</div>
+</div>
+
+<p>Revenue: <span id="revenue" class="counter" data-value="1840">0</span> k€</p>
+
+<div class="kpis">
+  <div class="kpi" id="k1"><span class="num" id="n1" data-target="75">0</span><div class="bar"><i id="bar1" data-width="75"></i></div></div>
+  <div class="kpi" id="k2"><span class="num" id="n2" data-target="75">0</span><div class="bar"><i id="bar2" data-width="40"></i></div></div>
+  <div class="ring" id="ring" data-percent="92"><b class="num" id="n3" data-target="92">0</b></div>
+  <div class="kpi" id="k4"><span class="num" id="n4" data-target="84.3">0</span></div>
+  <div class="kpi" id="k5"><span class="num" id="n5" data-target="84.3">0</span></div>
+</div>
+
+<pre class="mermaid">
+flowchart LR
+    A[Load data] --> B[Forward pass]
+    B --> C[Save checkpoint]
+</pre>
+
+<div class="box" id="boxa" style="background-color: #ffeedd;">A</div>
+<div class="box" id="boxb" style="background-color: #ddeeff;">B</div>
+
+<script>
+  // counters: the end value is written in a data attribute; the bars and the ring follow their own attribute
+  document.querySelectorAll('[data-target]').forEach(function (el) { el.textContent = el.getAttribute('data-target'); });
+  document.querySelectorAll('[data-width]').forEach(function (el) { el.style.width = el.getAttribute('data-width') + '%'; });
+  // a scroll-linked counter caught on its way: what it shows is nowhere in the file
+  var rev = document.getElementById('revenue');
+  rev.textContent = Math.round(Number(rev.getAttribute('data-value')) * 0.626).toLocaleString('en-US');
+
+  // Stand-in for Mermaid's flowchart renderer: every node label is HTML inside svg > foreignObject, the source is replaced
+  (function () {
+    var NS = 'http://www.w3.org/2000/svg', X = 'http://www.w3.org/1999/xhtml';
+    document.querySelectorAll('pre.mermaid').forEach(function (pre) {
+      var src = pre.textContent, labels = [], m;
+      var re = /\[([^\]]+)\]/g;
+      while ((m = re.exec(src))) labels.push(m[1]);
+      var svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('width', 200 * labels.length);
+      svg.setAttribute('height', 60);
+      labels.forEach(function (l, i) {
+        var g = document.createElementNS(NS, 'g');
+        g.setAttribute('class', 'node');
+        var r = document.createElementNS(NS, 'rect');
+        r.setAttribute('x', 200 * i + 10); r.setAttribute('y', 10); r.setAttribute('width', 170); r.setAttribute('height', 40);
+        r.setAttribute('fill', '#eef'); r.setAttribute('stroke', '#99a');
+        var fo = document.createElementNS(NS, 'foreignObject');
+        fo.setAttribute('x', 200 * i + 20); fo.setAttribute('y', 18); fo.setAttribute('width', 150); fo.setAttribute('height', 24);
+        var div = document.createElementNS(X, 'div');
+        var span = document.createElementNS(X, 'span');
+        span.setAttribute('class', 'nodeLabel');
+        var p = document.createElementNS(X, 'p');
+        p.setAttribute('style', 'margin:0');
+        p.textContent = l;
+        span.appendChild(p); div.appendChild(span); fo.appendChild(div);
+        g.appendChild(r); g.appendChild(fo); svg.appendChild(g);
+      });
+      pre.textContent = '';
+      pre.appendChild(svg);
+    });
+  })();
+</script>
+</body>
+</html>

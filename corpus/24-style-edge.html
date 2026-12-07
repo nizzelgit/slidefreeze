@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Style edge cases</title>
+<style>
+  /* a comment with </p> and } braces */
+  .a { color: red; }
+  @media (max-width: 600px) { .a { color: blue } }
+  .b::before { content: "</style>"; }
+</style>
+</head>
+<body>
+<p id="s1" style="color: red;">trailing semicolon</p>
+<p id="s2" style="color: red">no trailing semicolon</p>
+<p id="s3" style="COLOR:Red;Font-Size:12PX">weird case, no spaces</p>
+<p id="s4" style="background: url(data:image/png;base64,iVBORw0KGgo=) no-repeat; color: blue">url with semicolon</p>
+<p id="s5" style="font-family: &quot;Open Sans&quot;, sans-serif; color: green">entities in style</p>
+<p id="s6" style="color: red !important; margin: 0 auto">important</p>
+<p id="s7" style="/* c1 */ color: red; /* c2 */ background: #fff /* c3 */">comments in style</p>
+<p id="s8" style="">empty style</p>
+<p id="s9" style=" ; ; color:red;; ">stray semicolons</p>
+<p id="s10" style='font-family: "Fira Code", monospace; content: "a;b"'>quoted semicolons</p>
+<p id="s11" style="color:red;color:blue">duplicate property</p>
+<p id="s12" style="--accent: #f00; --font: 'A;B'; color: var(--accent)">custom properties</p>
+<p id="s13">no style attribute at all</p>
+<p id="s14" class="a b" data-x="1">class and data attrs</p>
+</body>
+</html>

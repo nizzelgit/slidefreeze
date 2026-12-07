@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Templates</title></head>
+<body>
+<ul id="list"></ul>
+<template id="row">
+  <li class="row"><span class="name">NAME</span> <button>remove</button></li>
+</template>
+<template id="nested"><template><p>inner template</p></template><div>outer</div></template>
+<script type="text/template" id="tpl"><div class="item"><h3>{{title}}</h3><p>{{body}}</p></div></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Thing","name":"</not-a-tag> & <b>x</b>"}</script>
+<script>
+  var t = document.getElementById('row');
+  ['Ann', 'Bob'].forEach(function (n) { var c = t.content.cloneNode(true); c.querySelector('.name').textContent = n; document.getElementById('list').appendChild(c); });
+</script>
+</body>
+</html>

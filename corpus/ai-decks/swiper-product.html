@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumen Notes 3.0 — Product Launch</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
+
+  <style>
+    :root {
+      --bg: #0a0a12;
+      --bg-elevated: #14141f;
+      --primary: #8b5cf6;
+      --primary-light: #c4b5fd;
+      --secondary: #06b6d4;
+      --accent: #f59e0b;
+      --pink: #ec4899;
+      --text: #f5f5fa;
+      --text-muted: #a1a1b5;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-strong: rgba(255, 255, 255, 0.1);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow-lg: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+      --shadow-glow: 0 0 60px rgba(139, 92, 246, 0.35);
+      --gradient-main: linear-gradient(135deg, #8b5cf6 0%, #ec4899 50%, #f59e0b 100%);
+      --gradient-cool: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .swiper { width: 100vw; height: 100vh; }
+
+    .swiper-slide {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6vh 8vw;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    /* Background orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.55;
+      pointer-events: none;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    .orb.one { width: 520px; height: 520px; background: #8b5cf6; top: -160px; right: -120px; }
+    .orb.two { width: 420px; height: 420px; background: #06b6d4; bottom: -180px; left: -100px; animation-delay: -5s; }
+    .orb.three { width: 320px; height: 320px; background: #ec4899; top: 40%; left: 55%; opacity: 0.3; animation-delay: -9s; }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(40px, -30px) scale(1.12); }
+    }
+
+    .content { position: relative; z-index: 2; max-width: 1280px; width: 100%; margin: 0 auto; }
+
+    h1 { font-family: var(--font-display); font-size: clamp(3rem, 7vw, 6.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+    h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+    h3 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; margin-bottom: 0.5rem; }
+    p { line-height: 1.6; }
+
+    .gradient-text {
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary-light);
+      margin-bottom: 1.75rem;
+    }
+    .kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 12px #22c55e; animation: blink 1.6s ease-in-out infinite; }
+    @keyframes blink { 50% { opacity: 0.3; } }
+
+    .subtitle { font-size: clamp(1.1rem, 1.6vw, 1.5rem); color: var(--text-muted); max-width: 44ch; margin-top: 1.5rem; }
+
+    .btn-row { display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 1.8rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      color: #fff;
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s;
+    }
+    .btn.primary { background: var(--gradient-main); box-shadow: var(--shadow-glow); }
+    .btn.ghost { background: var(--glass); border: 1px solid var(--glass-border); }
+    .btn:hover { transform: translateY(-3px); }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; }
+    .hero-visual { position: relative; }
+    .hero-visual img { width: 100%; border-radius: var(--radius-xl); box-shadow: var(--shadow-lg), var(--shadow-glow); border: 1px solid var(--glass-border); display: block; }
+    .floating-badge {
+      position: absolute;
+      left: -28px;
+      bottom: 36px;
+      padding: 1rem 1.3rem;
+      border-radius: var(--radius-md);
+      background: rgba(20, 20, 31, 0.75);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.85rem;
+      animation: bob 4s ease-in-out infinite;
+    }
+    .floating-badge strong { display: block; font-family: var(--font-display); font-size: 1.5rem; }
+    @keyframes bob { 50% { transform: translateY(-10px); } }
+
+    /* Problem */
+    .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .problem-card { padding: 2rem; border-radius: var(--radius-lg); background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(14px); }
+    .problem-card .big { font-family: var(--font-display); font-size: 3.2rem; font-weight: 800; color: var(--accent); line-height: 1; margin-bottom: 0.75rem; }
+    .problem-card p { color: var(--text-muted); font-size: 0.98rem; }
+
+    /* Features */
+    .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .feature-card {
+      display: flex;
+      gap: 1.25rem;
+      padding: 1.75rem;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, var(--glass-strong), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.4s var(--ease-out), border-color 0.3s;
+    }
+    .feature-card:hover { transform: translateY(-6px); border-color: rgba(139, 92, 246, 0.6); }
+    .feature-icon { flex: none; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--gradient-cool); font-size: 1.6rem; }
+    .feature-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* KPIs */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 1rem; }
+    .stat { padding: 2rem 1.5rem; text-align: center; border-radius: var(--radius-lg); background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(14px); }
+    .stat-number { font-family: var(--font-display); font-size: clamp(2.4rem, 4.2vw, 4rem); font-weight: 800; line-height: 1; background: var(--gradient-cool); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat-label { margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+    .footnote { margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted); }
+
+    /* Testimonial */
+    .quote-layout { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 4rem; align-items: center; }
+    .quote-layout img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); }
+    blockquote { font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2.4rem); font-weight: 300; line-height: 1.35; }
+    blockquote::before { content: "“"; display: block; font-size: 5rem; line-height: 0.6; color: var(--primary); font-weight: 800; }
+    .quote-author { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.2rem; }
+    .quote-author strong { font-size: 1.1rem; }
+    .quote-author span { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* Pricing */
+    .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; align-items: stretch; }
+    .plan { position: relative; padding: 2.25rem 2rem; border-radius: var(--radius-lg); background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(14px); display: flex; flex-direction: column; }
+    .plan.featured { background: linear-gradient(170deg, rgba(139, 92, 246, 0.35), rgba(236, 72, 153, 0.12)); border-color: rgba(196, 181, 253, 0.6); box-shadow: var(--shadow-glow); transform: scale(1.04); }
+    .plan .ribbon { position: absolute; top: -14px; right: 24px; padding: 0.35rem 0.9rem; border-radius: 999px; background: var(--gradient-main); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+    .plan .price { font-family: var(--font-display); font-size: 3.2rem; font-weight: 800; margin: 0.5rem 0 0.25rem; }
+    .plan .price small { font-size: 1rem; font-weight: 400; color: var(--text-muted); }
+    .plan ul { list-style: none; margin-top: 1.25rem; display: grid; gap: 0.7rem; font-size: 0.95rem; }
+    .plan li { display: flex; gap: 0.6rem; color: var(--text-muted); }
+    .plan li::before { content: "✓"; color: var(--secondary); font-weight: 700; }
+
+    /* Timeline */
+    .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; position: relative; margin-top: 2.5rem; }
+    .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: linear-gradient(90deg, var(--primary), var(--secondary), transparent); }
+    .milestone { position: relative; padding-top: 2.5rem; }
+    .milestone::before { content: ""; position: absolute; top: 0; left: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--bg); border: 4px solid var(--primary); box-shadow: 0 0 20px var(--primary); }
+    .milestone time { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary-light); font-weight: 600; }
+    .milestone p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* CTA */
+    .cta { text-align: center; }
+    .cta .subtitle { margin-left: auto; margin-right: auto; }
+    .cta .btn-row { justify-content: center; }
+
+    /* =============================================
+       Entrance animations (triggered on slide change)
+       ============================================= */
+    .swiper-slide [data-anim] { opacity: 0; }
+
+    .swiper-slide-active [data-anim] {
+      animation-duration: 0.9s;
+      animation-timing-function: var(--ease-out);
+      animation-fill-mode: both;
+      animation-delay: calc(var(--i, 0) * 120ms + 200ms);
+    }
+    .swiper-slide-active [data-anim="fade-up"] { animation-name: fadeUp; }
+    .swiper-slide-active [data-anim="fade-left"] { animation-name: fadeLeft; }
+    .swiper-slide-active [data-anim="zoom-in"] { animation-name: zoomIn; }
+    .swiper-slide-active [data-anim="blur-in"] { animation-name: blurIn; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeLeft {
+      from { opacity: 0; transform: translateX(60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes blurIn {
+      from { opacity: 0; filter: blur(16px); }
+      to { opacity: 1; filter: blur(0); }
+    }
+
+    /* Swiper UI */
+    .swiper-pagination-bullet { width: 10px; height: 10px; background: #fff; opacity: 0.3; transition: all 0.3s; }
+    .swiper-pagination-bullet-active { width: 32px; border-radius: 6px; background: var(--primary); opacity: 1; }
+    .swiper-button-next, .swiper-button-prev { color: #fff; width: 52px; height: 52px; border-radius: 50%; background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(10px); }
+    .swiper-button-next::after, .swiper-button-prev::after { font-size: 18px; font-weight: 700; }
+
+    .slide-counter { position: fixed; top: 2rem; right: 2.5rem; z-index: 20; font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.1em; color: var(--text-muted); }
+    .slide-counter .current { color: #fff; font-weight: 600; }
+    .brand { position: fixed; top: 2rem; left: 2.5rem; z-index: 20; display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; }
+    .brand img { width: 28px; height: 28px; }
+    .progress-line { position: fixed; left: 0; bottom: 0; height: 3px; width: 0; z-index: 20; background: var(--gradient-main); transition: width 0.6s var(--ease-out); }
+
+    @media (max-width: 900px) {
+      .hero, .quote-layout { grid-template-columns: 1fr; }
+      .problem-grid, .feature-grid, .stats, .pricing, .timeline { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="brand">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOGI1Y2Y2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWM0ODk5Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOSIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0xMSA4djE2aDEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+" alt="Lumen logo">
+    Lumen
+  </div>
+  <div class="slide-counter"><span class="current" id="currentSlide">01</span> / <span id="totalSlides">08</span></div>
+  <div class="progress-line" id="progressLine"></div>
+
+  <div class="swiper" id="deck">
+    <div class="swiper-wrapper">
+
+      <!-- Slide 1: Hero -->
+      <section class="swiper-slide">
+        <div class="orb one"></div><div class="orb two"></div>
+        <div class="content hero">
+          <div>
+            <div class="kicker" data-anim="fade-up" style="--i:0"><span class="dot"></span> Available today</div>
+            <h1 data-anim="fade-up" style="--i:1">Lumen Notes <span class="gradient-text">3.0</span></h1>
+            <p class="subtitle" data-anim="fade-up" style="--i:2">The notebook that thinks with you. Capture ideas, connect them automatically and find anything in seconds.</p>
+            <div class="btn-row" data-anim="fade-up" style="--i:3">
+              <a href="#" class="btn primary">Start free trial →</a>
+              <a href="#" class="btn ghost">Watch the keynote</a>
+            </div>
+          </div>
+          <div class="hero-visual" data-anim="zoom-in" style="--i:2">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80" alt="Lumen Notes dashboard on a laptop screen">
+            <div class="floating-badge"><strong>4.9 ★</strong>from 12,480 reviews</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2: Problem -->
+      <section class="swiper-slide">
+        <div class="orb two"></div><div class="orb three"></div>
+        <div class="content">
+          <div class="kicker" data-anim="fade-up" style="--i:0">The problem</div>
+          <h2 data-anim="fade-up" style="--i:1">Knowledge work is <span class="gradient-text">drowning in tabs</span></h2>
+          <div class="problem-grid">
+            <div class="problem-card" data-anim="fade-up" style="--i:2">
+              <div class="big">9.3</div>
+              <h3>apps per day</h3>
+              <p>The average team member switches between more than nine tools to get work done.</p>
+            </div>
+            <div class="problem-card" data-anim="fade-up" style="--i:3">
+              <div class="big">2.5 h</div>
+              <h3>lost every day</h3>
+              <p>Searching for information that already exists somewhere in the company.</p>
+            </div>
+            <div class="problem-card" data-anim="fade-up" style="--i:4">
+              <div class="big">61%</div>
+              <h3>of notes never reopened</h3>
+              <p>Most notes are written once and forgotten, because nobody can find them again.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Features -->
+      <section class="swiper-slide">
+        <div class="orb one"></div>
+        <div class="content">
+          <div class="kicker" data-anim="fade-up" style="--i:0">What's new</div>
+          <h2 data-anim="fade-up" style="--i:1">Four features, one calmer workday</h2>
+          <div class="feature-grid">
+            <div class="feature-card" data-anim="fade-left" style="--i:2">
+              <div class="feature-icon">✨</div>
+              <div><h3>Smart Links</h3><p>Lumen connects related notes on its own, so context appears while you type.</p></div>
+            </div>
+            <div class="feature-card" data-anim="fade-left" style="--i:3">
+              <div class="feature-icon">🔍</div>
+              <div><h3>Instant Search</h3><p>Results in under 50 ms across notes, PDFs, images and meeting transcripts.</p></div>
+            </div>
+            <div class="feature-card" data-anim="fade-left" style="--i:4">
+              <div class="feature-icon">🎙️</div>
+              <div><h3>Meeting Recap</h3><p>Record a call and get a summary with action items five minutes later.</p></div>
+            </div>
+            <div class="feature-card" data-anim="fade-left" style="--i:5">
+              <div class="feature-icon">🔒</div>
+              <div><h3>Private by Design</h3><p>End-to-end encryption, EU hosting and SOC 2 Type II certification.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: KPIs -->
+      <section class="swiper-slide">
+        <div class="orb two"></div><div class="orb one"></div>
+        <div class="content">
+          <div class="kicker" data-anim="fade-up" style="--i:0">Beta results</div>
+          <h2 data-anim="fade-up" style="--i:1">Six months of beta, <span class="gradient-text">in numbers</span></h2>
+          <div class="stats">
+            <div class="stat" data-anim="zoom-in" style="--i:2">
+              <div class="stat-number" data-target="48200" data-suffix="">0</div>
+              <div class="stat-label">Beta users</div>
+            </div>
+            <div class="stat" data-anim="zoom-in" style="--i:3">
+              <div class="stat-number" data-target="3.2" data-decimals="1" data-suffix="M">0</div>
+              <div class="stat-label">Notes created</div>
+            </div>
+            <div class="stat" data-anim="zoom-in" style="--i:4">
+              <div class="stat-number" data-target="37" data-suffix="%">0</div>
+              <div class="stat-label">Less time searching</div>
+            </div>
+            <div class="stat" data-anim="zoom-in" style="--i:5">
+              <div class="stat-number" data-target="92" data-suffix="%">0</div>
+              <div class="stat-label">Would recommend</div>
+            </div>
+          </div>
+          <p class="footnote" data-anim="fade-up" style="--i:6">Source: Lumen beta programme, May – October 2026, survey of 4,112 participants.</p>
+        </div>
+      </section>
+
+      <!-- Slide 5: Testimonial -->
+      <section class="swiper-slide">
+        <div class="orb three"></div>
+        <div class="content quote-layout">
+          <img data-anim="blur-in" style="--i:0" src="https://picsum.photos/id/1027/640/800" alt="Portrait of Amara Okafor">
+          <div>
+            <blockquote data-anim="fade-up" style="--i:1">We replaced three tools with Lumen. Our weekly planning meeting went from ninety minutes to thirty.</blockquote>
+            <div class="quote-author" data-anim="fade-up" style="--i:2">
+              <strong>Amara Okafor</strong>
+              <span>Head of Operations, Brightside Studio</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: Pricing -->
+      <section class="swiper-slide">
+        <div class="orb one"></div><div class="orb two"></div>
+        <div class="content">
+          <div class="kicker" data-anim="fade-up" style="--i:0">Pricing</div>
+          <h2 data-anim="fade-up" style="--i:1">Simple plans, no surprises</h2>
+          <div class="pricing">
+            <div class="plan" data-anim="fade-up" style="--i:2">
+              <h3>Personal</h3>
+              <div class="price">$0 <small>forever</small></div>
+              <ul><li>Up to 500 notes</li><li>Smart Links</li><li>2 devices</li></ul>
+            </div>
+            <div class="plan featured" data-anim="fade-up" style="--i:3">
+              <span class="ribbon">Most popular</span>
+              <h3>Pro</h3>
+              <div class="price">$9 <small>per month</small></div>
+              <ul><li>Unlimited notes</li><li>Meeting Recap, 20 hours</li><li>Instant Search across files</li><li>Unlimited devices</li></ul>
+            </div>
+            <div class="plan" data-anim="fade-up" style="--i:4">
+              <h3>Team</h3>
+              <div class="price">$16 <small>per user / month</small></div>
+              <ul><li>Everything in Pro</li><li>Shared workspaces</li><li>SSO and admin console</li></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: Timeline -->
+      <section class="swiper-slide">
+        <div class="orb two"></div>
+        <div class="content">
+          <div class="kicker" data-anim="fade-up" style="--i:0">Rollout</div>
+          <h2 data-anim="fade-up" style="--i:1">What happens next</h2>
+          <div class="timeline">
+            <div class="milestone" data-anim="fade-up" style="--i:2"><time>8 Dec 2026</time><h3>Web &amp; Mac</h3><p>Lumen Notes 3.0 goes live for all existing customers.</p></div>
+            <div class="milestone" data-anim="fade-up" style="--i:3"><time>15 Jan 2027</time><h3>Windows &amp; iOS</h3><p>Native apps with offline mode and widgets.</p></div>
+            <div class="milestone" data-anim="fade-up" style="--i:4"><time>March 2027</time><h3>Android</h3><p>Public beta, including voice capture.</p></div>
+            <div class="milestone" data-anim="fade-up" style="--i:5"><time>Q2 2027</time><h3>Open API</h3><p>Integrations with Slack, Linear and Notion import.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: CTA -->
+      <section class="swiper-slide">
+        <div class="orb one"></div><div class="orb two"></div><div class="orb three"></div>
+        <div class="content cta">
+          <div class="kicker" data-anim="zoom-in" style="--i:0"><span class="dot"></span> Launch offer until 31 December</div>
+          <h1 data-anim="fade-up" style="--i:1">Think clearly.<br><span class="gradient-text">Start today.</span></h1>
+          <p class="subtitle" data-anim="fade-up" style="--i:2">Get three months of Lumen Pro for free with the code <strong>LUMEN3</strong>.</p>
+          <div class="btn-row" data-anim="fade-up" style="--i:3">
+            <a href="https://example.com/lumen" class="btn primary">Try Lumen Notes 3.0</a>
+            <a href="mailto:sales@example.com" class="btn ghost">Talk to sales</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const currentEl = document.getElementById('currentSlide');
+      const totalEl = document.getElementById('totalSlides');
+      const progressLine = document.getElementById('progressLine');
+      const pad = (n) => String(n).padStart(2, '0');
+
+      // Animated counters
+      function runCounters(slide) {
+        slide.querySelectorAll('.stat-number').forEach((el) => {
+          const target = parseFloat(el.dataset.target);
+          const decimals = parseInt(el.dataset.decimals || '0', 10);
+          const suffix = el.dataset.suffix || '';
+          const duration = 1600;
+          const startTime = performance.now();
+
+          const update = (now) => {
+            const t = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - t, 4);
+            const value = target * eased;
+            el.textContent = value.toLocaleString('en-US', {
+              minimumFractionDigits: decimals,
+              maximumFractionDigits: decimals
+            }) + suffix;
+            if (t < 1) requestAnimationFrame(update);
+          };
+          requestAnimationFrame(update);
+        });
+      }
+
+      function updateUI(swiper) {
+        currentEl.textContent = pad(swiper.activeIndex + 1);
+        totalEl.textContent = pad(swiper.slides.length);
+        progressLine.style.width = ((swiper.activeIndex + 1) / swiper.slides.length) * 100 + '%';
+        runCounters(swiper.slides[swiper.activeIndex]);
+      }
+
+      const swiper = new Swiper('#deck', {
+        direction: 'horizontal',
+        speed: 900,
+        grabCursor: true,
+        effect: 'creative',
+        creativeEffect: {
+          prev: { shadow: true, translate: ['-20%', 0, -400], opacity: 0 },
+          next: { translate: ['100%', 0, 0] }
+        },
+        keyboard: { enabled: true, onlyInViewport: false },
+        mousewheel: { thresholdDelta: 40 },
+        pagination: { el: '.swiper-pagination', clickable: true },
+        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        on: {
+          init: updateUI,
+          slideChange: updateUI
+        }
+      });
+    });
+  </script>
+</body>
+</html>

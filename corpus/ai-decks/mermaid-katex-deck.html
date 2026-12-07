@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ML Engineering 101 — Lecture 4: Gradient Descent in Practice</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Source+Sans+3:wght@400;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- highlight.js -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+
+  <!-- Mermaid -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-alt: #1e293b;
+      --panel: #172033;
+      --border: #334155;
+      --text: #e2e8f0;
+      --text-soft: #94a3b8;
+      --primary: #818cf8;
+      --secondary: #f472b6;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --code-bg: #0b1120;
+      --font-heading: 'Sora', sans-serif;
+      --font-body: 'Source Sans 3', sans-serif;
+      --font-code: 'Fira Code', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 20px;
+      line-height: 1.6;
+    }
+
+    .slides-container { position: relative; width: 100%; height: 100%; }
+
+    .slide {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      padding: 60px 90px 90px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(30px);
+      transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s linear 0.5s;
+    }
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s;
+    }
+
+    h1, h2, h3 { font-family: var(--font-heading); line-height: 1.15; }
+    h1 { font-size: 3.4rem; font-weight: 800; margin-bottom: 0.4em; }
+    h1 .hl { background: linear-gradient(120deg, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    h2 { font-size: 2.1rem; font-weight: 700; margin-bottom: 0.8em; display: flex; align-items: center; gap: 0.5em; }
+    h2 i { color: var(--primary); font-size: 0.8em; }
+    h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3em; }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-code); font-size: 0.7rem;
+      padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--border); color: var(--text-soft);
+      margin-bottom: 1.4em; width: fit-content;
+    }
+    .tag i { color: var(--success); font-size: 0.5rem; }
+
+    .title-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center; }
+    .title-grid img { width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--border); }
+    .lecturer { margin-top: 2em; display: flex; align-items: center; gap: 14px; color: var(--text-soft); font-size: 0.9rem; }
+    .lecturer i { font-size: 1.6rem; color: var(--primary); }
+    .lecturer strong { color: var(--text); display: block; }
+
+    .objectives { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .objectives li {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px 24px; display: flex; gap: 18px; align-items: flex-start;
+    }
+    .objectives li > i {
+      flex: none; width: 46px; height: 46px; border-radius: 12px;
+      background: rgba(129, 140, 248, 0.15); color: var(--primary);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .objectives p { color: var(--text-soft); font-size: 0.9rem; line-height: 1.45; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .two-col.wide-left { grid-template-columns: 1.25fr 0.75fr; }
+
+    .formula-box {
+      background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 14px; padding: 18px 26px; margin: 14px 0; font-size: 1.15rem;
+    }
+    .formula-box .caption { font-size: 0.75rem; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.1em; }
+
+    ul.plain { list-style: none; }
+    ul.plain li { margin-bottom: 0.55em; padding-left: 1.6em; position: relative; }
+    ul.plain li i { position: absolute; left: 0; top: 0.35em; font-size: 0.8em; color: var(--success); }
+    ul.plain li i.fa-triangle-exclamation { color: var(--warning); }
+
+    ul.inline-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 1.2em; font-size: 0.9rem; }
+
+    .diagram {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; display: flex; justify-content: center; align-items: center;
+    }
+    .diagram pre.mermaid { background: transparent; width: 100%; text-align: center; font-family: var(--font-body); font-size: 16px; }
+    .diagram svg { max-width: 100%; max-height: 62vh; height: auto; }
+
+    pre.code-block {
+      background: var(--code-bg); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; font-size: 0.78rem; line-height: 1.55;
+    }
+    pre.code-block code { font-family: var(--font-code); padding: 20px 24px !important; background: transparent !important; display: block; }
+    .code-title {
+      font-family: var(--font-code); font-size: 0.68rem; color: var(--text-soft);
+      background: #111a2e; padding: 8px 18px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px;
+    }
+    code.inline { font-family: var(--font-code); font-size: 0.85em; background: var(--bg-alt); padding: 2px 8px; border-radius: 6px; color: var(--secondary); }
+
+    table.lr-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    table.lr-table th, table.lr-table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    table.lr-table th { color: var(--text-soft); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .good { color: var(--success); } .bad { color: var(--secondary); }
+
+    .takeaways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 1.4em; }
+    .takeaway { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .takeaway i { font-size: 1.5rem; color: var(--secondary); margin-bottom: 12px; }
+    .takeaway p { color: var(--text-soft); font-size: 0.88rem; }
+    .homework { background: rgba(251, 191, 36, 0.08); border: 1px dashed var(--warning); border-radius: 14px; padding: 16px 22px; font-size: 0.92rem; }
+    .homework i { color: var(--warning); margin-right: 8px; }
+
+    /* Controls */
+    .controls {
+      position: fixed; bottom: 26px; right: 40px; z-index: 100;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .controls button {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--bg-alt); color: var(--text);
+      cursor: pointer; font-size: 0.8rem; transition: all 0.2s ease;
+    }
+    .controls button:hover { background: var(--primary); border-color: var(--primary); }
+    .slide-number { font-family: var(--font-code); font-size: 0.7rem; color: var(--text-soft); }
+    .course-label { position: fixed; bottom: 34px; left: 40px; font-family: var(--font-code); font-size: 0.65rem; color: var(--text-soft); z-index: 100; }
+    .progress-bar { position: fixed; top: 0; left: 0; height: 4px; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.4s ease; z-index: 100; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progress"></div>
+
+  <div class="slides-container">
+
+    <!-- Slide 1 -->
+    <section class="slide active">
+      <div class="title-grid">
+        <div>
+          <span class="tag"><i class="fa-solid fa-circle"></i> ML Engineering 101 · Lecture 4</span>
+          <h1>Gradient Descent <span class="hl">in Practice</span></h1>
+          <p>From the update rule on the whiteboard to a training pipeline that runs every night.</p>
+          <div class="lecturer">
+            <i class="fa-solid fa-user-graduate"></i>
+            <div><strong>Dr. Amara Okafor</strong>Department of Computer Science · Winter Term 2026/27</div>
+          </div>
+        </div>
+        <img alt="Loss curve illustration" width="420" height="300" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 300'%3E%3Crect width='420' height='300' fill='%23172033'/%3E%3Cg stroke='%23334155' stroke-width='1'%3E%3Cline x1='50' y1='30' x2='50' y2='250'/%3E%3Cline x1='50' y1='250' x2='390' y2='250'/%3E%3Cline x1='50' y1='195' x2='390' y2='195' stroke-dasharray='4 6'/%3E%3Cline x1='50' y1='140' x2='390' y2='140' stroke-dasharray='4 6'/%3E%3Cline x1='50' y1='85' x2='390' y2='85' stroke-dasharray='4 6'/%3E%3C/g%3E%3Cpath d='M55 50 C 100 180, 150 215, 220 228 S 340 238, 385 240' fill='none' stroke='%23818cf8' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M55 70 C 110 150, 160 185, 230 196 S 330 190, 385 178' fill='none' stroke='%23f472b6' stroke-width='3' stroke-dasharray='8 6' stroke-linecap='round'/%3E%3Ccircle cx='220' cy='228' r='6' fill='%234ade80'/%3E%3Ctext x='60' y='24' font-family='monospace' font-size='13' fill='%2394a3b8'%3Eloss%3C/text%3E%3Ctext x='345' y='272' font-family='monospace' font-size='13' fill='%2394a3b8'%3Eepoch%3C/text%3E%3Ctext x='270' y='222' font-family='monospace' font-size='12' fill='%23818cf8'%3Etrain%3C/text%3E%3Ctext x='300' y='172' font-family='monospace' font-size='12' fill='%23f472b6'%3Evalidation%3C/text%3E%3C/svg%3E">
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <h2><i class="fa-solid fa-bullseye"></i> Learning objectives</h2>
+      <ul class="objectives">
+        <li>
+          <i class="fa-solid fa-square-root-variable"></i>
+          <div><h3>Derive the update rule</h3><p>Explain why we step against the gradient and what the learning rate controls.</p></div>
+        </li>
+        <li>
+          <i class="fa-solid fa-diagram-project"></i>
+          <div><h3>Read a training loop</h3><p>Map each box of the flowchart to the corresponding lines of PyTorch code.</p></div>
+        </li>
+        <li>
+          <i class="fa-solid fa-gauge-high"></i>
+          <div><h3>Choose hyperparameters</h3><p>Pick a sensible batch size and learning rate for a mid-sized dataset.</p></div>
+        </li>
+        <li>
+          <i class="fa-solid fa-server"></i>
+          <div><h3>Understand serving</h3><p>Follow a prediction request from the client to the model server and back.</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <h2><i class="fa-solid fa-square-root-variable"></i> The update rule</h2>
+      <div class="two-col">
+        <div>
+          <p>We minimise the mean squared error over $N$ training examples with parameters $\theta$:</p>
+          <div class="formula-box">
+            <div class="caption">Loss function</div>
+            $$L(\theta) = \frac{1}{N} \sum_{i=1}^{N} \left( y_i - f_\theta(x_i) \right)^2$$
+          </div>
+          <div class="formula-box">
+            <div class="caption">Gradient step</div>
+            $$\theta_{t+1} = \theta_t - \eta \, \nabla_\theta L(\theta_t)$$
+          </div>
+        </div>
+        <div>
+          <ul class="plain">
+            <li><i class="fa-solid fa-check"></i> $\eta$ is the <strong>learning rate</strong>, typically between $10^{-4}$ and $10^{-1}$.</li>
+            <li><i class="fa-solid fa-check"></i> With mini-batches of size $B$ the gradient is only an estimate: $\hat{g} = \frac{1}{B}\sum_{j \in \mathcal{B}} \nabla_\theta \ell_j$.</li>
+            <li><i class="fa-solid fa-triangle-exclamation"></i> If $\eta$ is too large, the loss oscillates or diverges.</li>
+            <li><i class="fa-solid fa-triangle-exclamation"></i> If $\eta$ is too small, training takes forever.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <h2><i class="fa-solid fa-diagram-project"></i> The training loop as a flowchart</h2>
+      <div class="diagram">
+        <pre class="mermaid">
+flowchart LR
+    A[Load mini-batch] --> B[Forward pass]
+    B --> C[Compute loss]
+    C --> D[Backward pass]
+    D --> E[Optimizer step]
+    E --> F{Epoch finished?}
+    F -- No --> A
+    F -- Yes --> G[Evaluate on validation set]
+    G --> H{Val. loss improved?}
+    H -- Yes --> I[Save checkpoint]
+    H -- No --> J[Early stopping counter +1]
+    classDef decision fill:#312e81,stroke:#f472b6,color:#e2e8f0
+    class F,H decision
+        </pre>
+      </div>
+      <ul class="plain inline-notes">
+        <li><i class="fa-solid fa-check"></i> One pass through all batches is called an <strong>epoch</strong>.</li>
+        <li><i class="fa-solid fa-check"></i> Validation runs without gradient tracking.</li>
+        <li><i class="fa-solid fa-check"></i> We stop after 5 epochs without improvement (<code class="inline">patience=5</code>).</li>
+      </ul>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <h2><i class="fa-solid fa-code"></i> The same loop in PyTorch</h2>
+      <div class="two-col wide-left">
+        <pre class="code-block"><div class="code-title"><i class="fa-brands fa-python"></i> train.py</div><code class="language-python">model = HousePriceNet(in_features=13)
+optimizer = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.9)
+loss_fn = nn.MSELoss()
+
+for epoch in range(50):
+    model.train()
+    for x_batch, y_batch in train_loader:      # batch_size = 64
+        optimizer.zero_grad()
+        y_pred = model(x_batch)                # forward pass
+        loss = loss_fn(y_pred, y_batch)        # compute loss
+        loss.backward()                        # backward pass
+        optimizer.step()                       # update parameters
+
+    val_loss = evaluate(model, val_loader)
+    print(f"epoch {epoch:02d}  val_loss={val_loss:.4f}")</code></pre>
+        <div>
+          <h3>What happens with different learning rates?</h3>
+          <table class="lr-table">
+            <thead><tr><th>Learning rate</th><th>Val. loss after 50 epochs</th></tr></thead>
+            <tbody>
+              <tr><td>0.5</td><td class="bad">diverges (NaN)</td></tr>
+              <tr><td>0.1</td><td>0.2317</td></tr>
+              <tr><td>0.01</td><td class="good">0.1842</td></tr>
+              <tr><td>0.0001</td><td>0.4096</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide">
+      <h2><i class="fa-solid fa-server"></i> Serving a prediction</h2>
+      <div class="two-col wide-left">
+        <div class="diagram">
+          <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    participant C as Client app
+    participant G as API gateway
+    participant F as Feature store
+    participant M as Model server
+    C->>G: POST /predict {house_id: 4711}
+    G->>F: get_features(4711)
+    F-->>G: 13 feature values
+    G->>M: predict(features)
+    Note right of M: model v2.3 loaded from checkpoint
+    M-->>G: price = 412,500 EUR
+    G-->>C: 200 OK (38 ms)
+          </pre>
+        </div>
+        <div>
+          <ul class="plain">
+            <li><i class="fa-solid fa-check"></i> Latency budget: <strong>50 ms</strong> at the 95th percentile.</li>
+            <li><i class="fa-solid fa-check"></i> Features are fetched online and must match the training features exactly.</li>
+            <li><i class="fa-solid fa-triangle-exclamation"></i> Training/serving skew is the most common source of silent errors.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide">
+      <h2><i class="fa-solid fa-flag-checkered"></i> Key takeaways</h2>
+      <div class="takeaways">
+        <div class="takeaway">
+          <i class="fa-solid fa-arrow-trend-down"></i>
+          <h3>Follow the negative gradient</h3>
+          <p>Every step moves the parameters by $-\eta \nabla_\theta L$. Everything else is engineering around that idea.</p>
+        </div>
+        <div class="takeaway">
+          <i class="fa-solid fa-sliders"></i>
+          <h3>Tune the learning rate first</h3>
+          <p>It matters more than any other hyperparameter. Start with a sweep over four orders of magnitude.</p>
+        </div>
+        <div class="takeaway">
+          <i class="fa-solid fa-floppy-disk"></i>
+          <h3>Checkpoint and validate</h3>
+          <p>Keep the best model according to validation loss, never according to training loss.</p>
+        </div>
+      </div>
+      <div class="homework">
+        <i class="fa-solid fa-book-open"></i>
+        <strong>Homework until Thursday:</strong> Exercise sheet 4, tasks 1–3. Implement momentum from scratch and compare it with plain SGD on the housing dataset.
+      </div>
+    </section>
+
+  </div>
+
+  <span class="course-label">CS-4210 · Lecture 4</span>
+  <div class="controls">
+    <span class="slide-number" id="slideNumber">1 / 7</span>
+    <button id="prev" title="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+    <button id="next" title="Next"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  <script>
+    // ----- Mermaid -----
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'dark',
+      securityLevel: 'loose',
+      themeVariables: {
+        fontFamily: '"Source Sans 3", sans-serif',
+        fontSize: '16px',
+        primaryColor: '#1e293b',
+        primaryBorderColor: '#818cf8',
+        primaryTextColor: '#e2e8f0',
+        lineColor: '#94a3b8',
+        actorBkg: '#1e293b',
+        actorBorder: '#818cf8',
+        signalColor: '#e2e8f0',
+        signalTextColor: '#e2e8f0',
+        noteBkgColor: '#312e81',
+        noteTextColor: '#e2e8f0',
+        noteBorderColor: '#818cf8'
+      },
+      flowchart: { curve: 'basis', htmlLabels: true },
+      sequence: { mirrorActors: false, useMaxWidth: true }
+    });
+
+    // Render diagrams once the web fonts are ready, otherwise labels get clipped
+    document.fonts.ready.then(() => mermaid.run({ querySelector: '.mermaid' }));
+
+    // ----- highlight.js -----
+    hljs.highlightAll();
+
+    // ----- KaTeX auto-render -----
+    document.addEventListener('DOMContentLoaded', function () {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true }
+        ],
+        throwOnError: false
+      });
+    });
+
+    // ----- Slide navigation -----
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const slideNumber = document.getElementById('slideNumber');
+    const progress = document.getElementById('progress');
+    let index = 0;
+
+    function update() {
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+      slideNumber.textContent = `${index + 1} / ${slides.length}`;
+      progress.style.width = `${((index + 1) / slides.length) * 100}%`;
+      window.location.hash = `#/${index + 1}`;
+    }
+
+    function nextSlide() { if (index < slides.length - 1) { index++; update(); } }
+    function prevSlide() { if (index > 0) { index--; update(); } }
+
+    document.getElementById('next').addEventListener('click', nextSlide);
+    document.getElementById('prev').addEventListener('click', prevSlide);
+
+    document.addEventListener('keydown', (event) => {
+      switch (event.key) {
+        case 'ArrowRight':
+        case 'ArrowDown':
+        case ' ':
+        case 'PageDown':
+          nextSlide();
+          break;
+        case 'ArrowLeft':
+        case 'ArrowUp':
+        case 'PageUp':
+          prevSlide();
+          break;
+        case 'Home':
+          index = 0; update();
+          break;
+        case 'End':
+          index = slides.length - 1; update();
+          break;
+      }
+    });
+
+    // Restore slide from URL hash
+    const match = window.location.hash.match(/^#\/(\d+)$/);
+    if (match) index = Math.min(slides.length - 1, Math.max(0, parseInt(match[1], 10) - 1));
+    update();
+  </script>
+</body>
+</html>

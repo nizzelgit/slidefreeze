@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Attr quoting</title></head>
+<body>
+<div id=unquoted class=a-b data-x=1>unquoted</div>
+<div id='single' class='x "y" z' data-json='{"a":1}'>single quoted</div>
+<div id="double" class="x 'y' z" title="it's">double quoted</div>
+<input type=checkbox checked disabled value = "spaced"  name  =  n>
+<p
+   id="multi"
+   class="line1
+          line2"
+   style="color:red;
+          background: blue">multi-line start tag</p>
+<br/><br /><hr/>
+<img src=a.png alt=''/>
+<a href=http://example.com/a/b/ >trailing slash unquoted</a>
+<div DATA-Upper="UP" CLASS="Mixed Case">uppercase attr names</div>
+<button onclick="alert('x'); return false;" hidden>btn</button>
+<p style = " color : green ; ">odd style spacing</p>
+<p style=color:purple>unquoted style</p>
+<p style>boolean style</p>
+</body>
+</html>

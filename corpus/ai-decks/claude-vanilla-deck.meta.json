@@ -1,0 +1,64 @@
+{
+  "file": "claude-vanilla-deck.html",
+  "framework": "none (vanilla HTML/CSS/JS, absolutely stacked .slide sections, one .active)",
+  "libraries": [
+    "Google Fonts (Inter, Space Grotesk) via fonts.googleapis.com/css2 (unversioned)"
+  ],
+  "slides": 10,
+  "navigation": "ArrowRight / ArrowDown / Space / PageDown, click on right half of the deck, #nextBtn, or swipe left; URL hash #n selects the start slide",
+  "staticText": [
+    "Strategie 2027",
+    "Schneller. Grüner. Vernetzter.",
+    "48,6 Mio. €",
+    "Unsere drei strategischen Säulen",
+    "Investitionen von",
+    "Jonas Hartmann"
+  ],
+  "scriptText": [
+    "Slide counter \"1 / 10\" in #slideCounter: static in the HTML, but rewritten via innerHTML (`<span class=\"current\">n</span> / 10`) on every slide change",
+    "Width of #progressBar (inline style) and disabled state of #prevBtn/#nextBtn are set by JS; location hash is updated with history.replaceState"
+  ],
+  "animations": "Slide change: CSS transition on opacity/transform/visibility toggled by .active/.prev classes. Content: .animate elements start at opacity 0 and run @keyframes fadeInUp / scaleIn / slideInRight only inside .slide.active, staggered with .delay-1…6 (animation-delay !important). Bars on slide 6 grow with @keyframes growBar (scaleY) and inline animation-delay. Background orbs float infinitely (@keyframes float), badge dot pulses.",
+  "editTargets": [
+    {
+      "what": "change title 'Strategie 2027' to 'Strategie 2028'",
+      "where": "slide 1",
+      "selectorHint": ".slide:nth-of-type(1) h1 (first text node before <br>)"
+    },
+    {
+      "what": "change KPI 'Jahresumsatz' from '48,6 Mio. €' to '51,2 Mio. €'",
+      "where": "slide 3",
+      "selectorHint": ".slide:nth-of-type(3) .stat-card:nth-child(1) .stat-value"
+    },
+    {
+      "what": "reword agenda item 'Markt & Wettbewerb' (contains &amp; entity)",
+      "where": "slide 2",
+      "selectorHint": ".agenda-list li:nth-child(2)"
+    },
+    {
+      "what": "change the 2028 bar value from '72,0' to '75,0' and its height from 100% to another value",
+      "where": "slide 6",
+      "selectorHint": ".chart .bar-group:nth-child(5) .bar-value / .bar[style]"
+    },
+    {
+      "what": "change budget row 'Digitale Plattform' amount from '2,8 Mio. €' to '3,1 Mio. €'",
+      "where": "slide 8",
+      "selectorHint": ".budget-table tbody tr:nth-child(2) td:last-child"
+    },
+    {
+      "what": "replace the SVG truck label 'NORDWIND' and caption 'Echtzeit-Tracking für 312 Fahrzeuge'",
+      "where": "slide 4",
+      "selectorHint": "svg.illustration text"
+    },
+    {
+      "what": "change accent colour --accent / --gradient-main in :root",
+      "where": "<style> :root",
+      "selectorHint": ":root { --accent: #6366f1 }"
+    },
+    {
+      "what": "edit the quote author 'Jonas Hartmann' and role 'Leiter Supply Chain, Hansekontor AG'",
+      "where": "slide 9",
+      "selectorHint": ".quote-author .name, .quote-author .role"
+    }
+  ]
+}

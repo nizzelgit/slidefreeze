@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Boxes a stylesheet anchors with bottom/right (move + resize keep their size)</title>
+<style>
+  html, body { margin: 0; font-family: sans-serif; }
+  .stage { position: relative; width: 900px; height: 520px; margin: 20px; background: #f1f5f9; }
+  /* height comes from the content: a move that wrote top next to bottom would stretch it */
+  .badge { position: absolute; left: 40px; bottom: 36px; width: 180px; padding: 12px; background: #fde68a; }
+  .badge strong { display: block; font-size: 22px; }
+  /* width auto (shrink-to-fit, at least 120px): a move that wrote left next to right would stretch it */
+  .tag { position: absolute; right: 30px; top: 30px; min-width: 120px; padding: 10px 14px; background: #bfdbfe; }
+  .corner { position: absolute; right: 40px; bottom: 40px; width: 160px; height: 90px; background: #c7d2fe; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="badge" id="badge"><strong>4.9</strong>from 12,480 reviews</div>
+  <div class="tag" id="tag">New</div>
+  <div class="corner" id="corner"></div>
+</div>
+</body>
+</html>

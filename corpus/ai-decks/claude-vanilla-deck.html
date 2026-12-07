@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategie 2027 – Nordwind Logistik GmbH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           CSS Variables / Theme
+           ============================================ */
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --border-card: rgba(255, 255, 255, 0.1);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --accent-2: #22d3ee;
+            --accent-3: #f472b6;
+            --success: #34d399;
+            --warning: #fbbf24;
+            --danger: #f87171;
+            --gradient-main: linear-gradient(135deg, #6366f1 0%, #22d3ee 100%);
+            --gradient-warm: linear-gradient(135deg, #f472b6 0%, #fbbf24 100%);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            --font-heading: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ============================================
+           Background
+           ============================================ */
+        .bg-orbs {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.35;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .orb-1 { width: 600px; height: 600px; background: #6366f1; top: -200px; left: -100px; }
+        .orb-2 { width: 500px; height: 500px; background: #22d3ee; bottom: -200px; right: -100px; animation-delay: -7s; }
+        .orb-3 { width: 350px; height: 350px; background: #f472b6; top: 40%; left: 55%; opacity: 0.18; animation-delay: -13s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -60px) scale(1.08); }
+            66% { transform: translate(-30px, 30px) scale(0.95); }
+        }
+
+        /* ============================================
+           Slides
+           ============================================ */
+        .deck {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 120px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(60px);
+            transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .slide.prev {
+            transform: translateX(-60px);
+        }
+
+        .slide.center {
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Entrance animations – only run on the active slide */
+        .slide .animate {
+            opacity: 0;
+        }
+
+        .slide.active .animate {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .slide.active .animate.scale-in {
+            animation-name: scaleIn;
+        }
+
+        .slide.active .animate.slide-right {
+            animation-name: slideInRight;
+        }
+
+        .delay-1 { animation-delay: 0.1s !important; }
+        .delay-2 { animation-delay: 0.25s !important; }
+        .delay-3 { animation-delay: 0.4s !important; }
+        .delay-4 { animation-delay: 0.55s !important; }
+        .delay-5 { animation-delay: 0.7s !important; }
+        .delay-6 { animation-delay: 0.85s !important; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.85); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(60px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes growBar {
+            from { transform: scaleY(0); }
+            to { transform: scaleY(1); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.5); }
+            50% { box-shadow: 0 0 0 14px rgba(99, 102, 241, 0); }
+        }
+
+        /* ============================================
+           Typography
+           ============================================ */
+        h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+        }
+
+        h2 {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 3.6vw, 3.2rem);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .gradient-text {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-text-warm {
+            background: var(--gradient-warm);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--accent-light);
+            margin-bottom: 20px;
+        }
+
+        .eyebrow::before {
+            content: '';
+            width: 28px;
+            height: 2px;
+            background: var(--gradient-main);
+        }
+
+        .lead {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            max-width: 720px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 760px;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           Components
+           ============================================ */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border-radius: 100px;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            color: var(--accent-light);
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 32px;
+        }
+
+        .badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius);
+            padding: 32px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(129, 140, 248, 0.5);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center; }
+
+        .icon-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-main);
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.7);
+        }
+
+        .icon-box.warm { background: var(--gradient-warm); box-shadow: 0 10px 30px -10px rgba(244, 114, 182, 0.7); }
+        .icon-box.green { background: linear-gradient(135deg, #34d399, #22d3ee); box-shadow: 0 10px 30px -10px rgba(52, 211, 153, 0.7); }
+
+        .icon-box svg {
+            width: 26px;
+            height: 26px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Agenda */
+        .agenda-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px 40px;
+            max-width: 1000px;
+        }
+
+        .agenda-list li {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 18px 24px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .agenda-list .num {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent-2);
+            min-width: 36px;
+        }
+
+        /* Stats */
+        .stat-card {
+            text-align: left;
+        }
+
+        .stat-value {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .stat-trend {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .stat-trend.up { background: rgba(52, 211, 153, 0.15); color: var(--success); }
+        .stat-trend.down { background: rgba(248, 113, 113, 0.15); color: var(--danger); }
+
+        /* Bullet list */
+        .check-list {
+            list-style: none;
+        }
+
+        .check-list li {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
+        .check-list li strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .check-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 1px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: rgba(52, 211, 153, 0.15);
+            color: var(--success);
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Chart */
+        .chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 28px;
+            height: 320px;
+            padding: 24px 32px 0;
+            border-bottom: 1px solid var(--border-card);
+        }
+
+        .bar-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 100%;
+            gap: 10px;
+        }
+
+        .bar {
+            width: 100%;
+            max-width: 90px;
+            border-radius: 10px 10px 0 0;
+            background: var(--gradient-main);
+            transform-origin: bottom;
+            transform: scaleY(0);
+        }
+
+        .slide.active .bar {
+            animation: growBar 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .bar.forecast {
+            background: repeating-linear-gradient(45deg, rgba(99,102,241,0.6), rgba(99,102,241,0.6) 8px, rgba(34,211,238,0.5) 8px, rgba(34,211,238,0.5) 16px);
+        }
+
+        .bar-value { font-weight: 700; font-size: 1rem; }
+        .chart-labels { display: flex; gap: 28px; padding: 12px 32px 0; }
+        .chart-labels span { flex: 1; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+
+        /* Roadmap */
+        .roadmap {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .roadmap::before {
+            content: '';
+            position: absolute;
+            top: 11px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+            opacity: 0.6;
+        }
+
+        .phase { position: relative; padding-top: 44px; }
+
+        .phase::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--bg-primary);
+            border: 3px solid var(--accent-2);
+        }
+
+        .phase .quarter {
+            font-family: var(--font-heading);
+            color: var(--accent-2);
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+        }
+
+        .phase ul { list-style: none; margin-top: 12px; }
+        .phase ul li { color: var(--text-secondary); font-size: 0.9rem; padding: 4px 0 4px 16px; position: relative; }
+        .phase ul li::before { content: '›'; position: absolute; left: 0; color: var(--accent-light); }
+
+        /* Table */
+        .budget-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1rem;
+        }
+
+        .budget-table th {
+            text-align: left;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-card);
+        }
+
+        .budget-table td {
+            padding: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .budget-table td:last-child, .budget-table th:last-child { text-align: right; }
+        .budget-table tr.total td { font-weight: 700; border-bottom: none; color: var(--accent-2); font-size: 1.15rem; }
+
+        /* Quote */
+        blockquote {
+            font-family: var(--font-heading);
+            font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+            line-height: 1.35;
+            max-width: 900px;
+            position: relative;
+        }
+
+        .quote-author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--gradient-warm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .quote-author .name { font-weight: 600; text-align: left; }
+        .quote-author .role { color: var(--text-secondary); font-size: 0.9rem; text-align: left; }
+
+        .illustration {
+            width: 100%;
+            max-width: 480px;
+            filter: drop-shadow(0 30px 60px rgba(34, 211, 238, 0.25));
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 100px;
+            background: var(--gradient-main);
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.8);
+            margin-top: 40px;
+        }
+
+        /* ============================================
+           UI Chrome
+           ============================================ */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 0%;
+            background: var(--gradient-main);
+            z-index: 100;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.8);
+        }
+
+        .brand {
+            position: fixed;
+            top: 32px;
+            left: 48px;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+        }
+
+        .brand-mark {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--gradient-main);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 32px;
+            left: 48px;
+            z-index: 50;
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+        }
+
+        .slide-counter .current { color: var(--text-primary); font-weight: 700; }
+
+        .nav-controls {
+            position: fixed;
+            bottom: 24px;
+            right: 48px;
+            z-index: 50;
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid var(--border-card);
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: scale(1.08);
+        }
+
+        .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        .keyboard-hint {
+            position: fixed;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .keyboard-hint kbd {
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border-card);
+            background: var(--bg-card);
+            font-family: inherit;
+            margin: 0 2px;
+        }
+
+        /* ============================================
+           Responsive
+           ============================================ */
+        @media (max-width: 1024px) {
+            .slide { padding: 80px 48px; }
+            .grid-3, .grid-4, .roadmap { grid-template-columns: repeat(2, 1fr); }
+            .split { grid-template-columns: 1fr; }
+            .illustration { display: none; }
+        }
+
+        @media (max-width: 640px) {
+            .slide { padding: 72px 24px; }
+            .grid-2, .grid-3, .grid-4, .roadmap, .agenda-list { grid-template-columns: 1fr; }
+            .keyboard-hint { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="brand">
+        <div class="brand-mark"></div>
+        <span>Nordwind Logistik</span>
+    </div>
+
+    <main class="deck" id="deck">
+
+        <!-- Slide 1: Title -->
+        <section class="slide center active" data-title="Titel">
+            <div class="badge animate delay-1"><span class="dot"></span> Strategie-Offsite · 14. Januar 2027</div>
+            <h1 class="animate delay-2">Strategie 2027<br><span class="gradient-text">Schneller. Grüner. Vernetzter.</span></h1>
+            <p class="lead animate delay-3" style="margin-top: 28px;">Wie wir Nordwind Logistik in den nächsten 24 Monaten zum digitalen Marktführer im norddeutschen Mittelstand machen.</p>
+            <p class="animate delay-4" style="margin-top: 48px; color: var(--text-muted); font-size: 0.95rem;">Präsentiert von Dr. Katharina Brandt, CEO &nbsp;·&nbsp; Geschäftsleitung &amp; Bereichsleiter</p>
+        </section>
+
+        <!-- Slide 2: Agenda -->
+        <section class="slide" data-title="Agenda">
+            <div class="eyebrow animate delay-1">Agenda</div>
+            <h2 class="animate delay-2">Was wir heute besprechen</h2>
+            <p class="subtitle animate delay-2">90 Minuten, sechs Themen, eine Entscheidung am Ende.</p>
+            <ul class="agenda-list">
+                <li class="animate delay-3"><span class="num">01</span> Wo wir heute stehen</li>
+                <li class="animate delay-3"><span class="num">02</span> Markt &amp; Wettbewerb</li>
+                <li class="animate delay-4"><span class="num">03</span> Unsere drei strategischen Säulen</li>
+                <li class="animate delay-4"><span class="num">04</span> Umsatzplanung bis 2028</li>
+                <li class="animate delay-5"><span class="num">05</span> Roadmap &amp; Meilensteine</li>
+                <li class="animate delay-5"><span class="num">06</span> Budget &amp; nächste Schritte</li>
+            </ul>
+        </section>
+
+        <!-- Slide 3: Status quo -->
+        <section class="slide" data-title="Status quo">
+            <div class="eyebrow animate delay-1">01 · Status quo</div>
+            <h2 class="animate delay-2">2026 war unser <span class="gradient-text">stärkstes Jahr</span></h2>
+            <p class="subtitle animate delay-2">Trotz schwieriger Konjunktur haben wir in allen Kernkennzahlen zugelegt – nur bei den Kosten pro Sendung liegen wir noch über Plan.</p>
+            <div class="grid-4">
+                <div class="card stat-card animate scale-in delay-3">
+                    <div class="stat-value gradient-text">48,6 Mio. €</div>
+                    <div class="stat-label">Jahresumsatz</div>
+                    <span class="stat-trend up">▲ +12,4 % ggü. Vorjahr</span>
+                </div>
+                <div class="card stat-card animate scale-in delay-4">
+                    <div class="stat-value gradient-text">1.240</div>
+                    <div class="stat-label">Aktive Geschäftskunden</div>
+                    <span class="stat-trend up">▲ +186 Neukunden</span>
+                </div>
+                <div class="card stat-card animate scale-in delay-5">
+                    <div class="stat-value gradient-text">96,8 %</div>
+                    <div class="stat-label">Pünktlichkeitsquote</div>
+                    <span class="stat-trend up">▲ +1,9 Punkte</span>
+                </div>
+                <div class="card stat-card animate scale-in delay-6">
+                    <div class="stat-value gradient-text-warm">4,12 €</div>
+                    <div class="stat-label">Kosten pro Sendung</div>
+                    <span class="stat-trend down">▼ Ziel: 3,80 €</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Markt -->
+        <section class="slide" data-title="Markt">
+            <div class="split">
+                <div>
+                    <div class="eyebrow animate delay-1">02 · Markt &amp; Wettbewerb</div>
+                    <h2 class="animate delay-2">Der Markt verändert sich schneller als wir</h2>
+                    <ul class="check-list" style="margin-top: 32px;">
+                        <li class="animate delay-3"><strong>E-Commerce wächst weiter:</strong> Paketvolumen im B2B-Segment steigt jährlich um 9 %.</li>
+                        <li class="animate delay-4"><strong>CO₂-Reporting wird Pflicht:</strong> Ab 2028 verlangen 70 % unserer Großkunden Emissionsdaten pro Sendung.</li>
+                        <li class="animate delay-5"><strong>Plattformen drängen in den Markt:</strong> Digitale Speditionen gewinnen mit Echtzeit-Tracking und Sofortpreisen.</li>
+                        <li class="animate delay-6"><strong>Fahrermangel:</strong> Bundesweit fehlen rund 120.000 Berufskraftfahrer.</li>
+                    </ul>
+                </div>
+                <div class="animate slide-right delay-4" style="text-align: center;">
+                    <svg class="illustration" viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: vernetzter Lieferwagen">
+                        <defs>
+                            <linearGradient id="truckGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#6366f1"/>
+                                <stop offset="100%" stop-color="#22d3ee"/>
+                            </linearGradient>
+                            <linearGradient id="roadGrad" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+                                <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.8"/>
+                                <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="240" cy="170" r="150" fill="rgba(99,102,241,0.08)" stroke="rgba(129,140,248,0.25)" stroke-dasharray="4 8"/>
+                        <circle cx="240" cy="170" r="105" fill="rgba(34,211,238,0.06)" stroke="rgba(34,211,238,0.2)"/>
+                        <rect x="110" y="130" width="170" height="100" rx="14" fill="url(#truckGrad)"/>
+                        <path d="M280 160h50l36 36v34h-86z" fill="#818cf8"/>
+                        <path d="M292 170h32l22 24h-54z" fill="#0a0e1a" opacity="0.55"/>
+                        <circle cx="160" cy="236" r="22" fill="#0a0e1a" stroke="#f8fafc" stroke-width="6"/>
+                        <circle cx="320" cy="236" r="22" fill="#0a0e1a" stroke="#f8fafc" stroke-width="6"/>
+                        <rect x="60" y="270" width="360" height="4" rx="2" fill="url(#roadGrad)"/>
+                        <text x="195" y="190" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700" fill="#fff">NORDWIND</text>
+                        <g fill="#f472b6">
+                            <circle cx="90" cy="70" r="7"/>
+                            <circle cx="400" cy="90" r="7"/>
+                            <circle cx="410" cy="290" r="7"/>
+                        </g>
+                        <g stroke="#f472b6" stroke-width="1.5" stroke-dasharray="5 5" fill="none" opacity="0.7">
+                            <path d="M90 70 L195 130"/>
+                            <path d="M400 90 L330 160"/>
+                            <path d="M410 290 L345 240"/>
+                        </g>
+                        <text x="240" y="330" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#94a3b8">Echtzeit-Tracking für 312 Fahrzeuge</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Three pillars -->
+        <section class="slide" data-title="Säulen">
+            <div class="eyebrow animate delay-1">03 · Strategie</div>
+            <h2 class="animate delay-2">Unsere drei strategischen Säulen</h2>
+            <p class="subtitle animate delay-2">Jede Initiative im Jahr 2027 zahlt auf mindestens eine dieser Säulen ein.</p>
+            <div class="grid-3">
+                <div class="card animate delay-3">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    </div>
+                    <h3>Digitale Plattform</h3>
+                    <p>Kundenportal mit Sofortpreis, Buchung in drei Klicks und Live-Sendungsverfolgung. Start der Beta im April.</p>
+                </div>
+                <div class="card animate delay-4">
+                    <div class="icon-box green">
+                        <svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                    </div>
+                    <h3>Grüne Flotte</h3>
+                    <p>40 % der Zustellfahrzeuge elektrisch bis Ende 2027. CO₂-Ausweis auf jeder Rechnung ab dem dritten Quartal.</p>
+                </div>
+                <div class="card animate delay-5">
+                    <div class="icon-box warm">
+                        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <h3>Starkes Team</h3>
+                    <p>Eigene Fahrerakademie in Bremen, neues Schichtmodell und 60 zusätzliche Stellen in Disposition und IT.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Chart -->
+        <section class="slide" data-title="Umsatzplanung">
+            <div class="eyebrow animate delay-1">04 · Umsatzplanung</div>
+            <h2 class="animate delay-2">Von 48,6 auf <span class="gradient-text">72 Mio. €</span> bis 2028</h2>
+            <p class="subtitle animate delay-2">Umsatz in Mio. € – schraffierte Balken sind Planwerte.</p>
+            <div class="card animate delay-3" style="padding-bottom: 20px;">
+                <div class="chart">
+                    <div class="bar-group"><span class="bar-value">36,1</span><div class="bar" style="height: 50%; animation-delay: 0.5s;"></div></div>
+                    <div class="bar-group"><span class="bar-value">43,2</span><div class="bar" style="height: 60%; animation-delay: 0.6s;"></div></div>
+                    <div class="bar-group"><span class="bar-value">48,6</span><div class="bar" style="height: 67.5%; animation-delay: 0.7s;"></div></div>
+                    <div class="bar-group"><span class="bar-value">58,0</span><div class="bar forecast" style="height: 80.5%; animation-delay: 0.8s;"></div></div>
+                    <div class="bar-group"><span class="bar-value">72,0</span><div class="bar forecast" style="height: 100%; animation-delay: 0.9s;"></div></div>
+                </div>
+                <div class="chart-labels">
+                    <span>2024</span><span>2025</span><span>2026</span><span>2027 (Plan)</span><span>2028 (Plan)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Roadmap -->
+        <section class="slide" data-title="Roadmap">
+            <div class="eyebrow animate delay-1">05 · Roadmap</div>
+            <h2 class="animate delay-2">Roadmap 2027</h2>
+            <p class="subtitle animate delay-2">Vier Quartale, vier klare Ergebnisse.</p>
+            <div class="roadmap">
+                <div class="phase animate delay-3">
+                    <div class="quarter">Q1 2027</div>
+                    <h3>Fundament</h3>
+                    <ul>
+                        <li>Neues TMS produktiv</li>
+                        <li>Projektteam Plattform steht</li>
+                        <li>Bestellung 45 E-Transporter</li>
+                    </ul>
+                </div>
+                <div class="phase animate delay-4">
+                    <div class="quarter">Q2 2027</div>
+                    <h3>Beta-Start</h3>
+                    <ul>
+                        <li>Kundenportal mit 50 Pilotkunden</li>
+                        <li>Fahrerakademie eröffnet</li>
+                        <li>Ladeinfrastruktur Hamburg</li>
+                    </ul>
+                </div>
+                <div class="phase animate delay-5">
+                    <div class="quarter">Q3 2027</div>
+                    <h3>Rollout</h3>
+                    <ul>
+                        <li>Portal für alle Kunden</li>
+                        <li>CO₂-Ausweis auf Rechnung</li>
+                        <li>Standort Hannover geht live</li>
+                    </ul>
+                </div>
+                <div class="phase animate delay-6">
+                    <div class="quarter">Q4 2027</div>
+                    <h3>Skalierung</h3>
+                    <ul>
+                        <li>API für Shop-Systeme</li>
+                        <li>40 % E-Flotte erreicht</li>
+                        <li>Planung Expansion NRW</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: Budget -->
+        <section class="slide" data-title="Budget">
+            <div class="split">
+                <div>
+                    <div class="eyebrow animate delay-1">06 · Budget</div>
+                    <h2 class="animate delay-2">Investitionen von <span class="gradient-text">9,4 Mio. €</span></h2>
+                    <p class="subtitle animate delay-3">Finanziert aus laufendem Cashflow (60 %) und einem KfW-Förderkredit für klimafreundliche Nutzfahrzeuge (40 %).</p>
+                    <ul class="check-list">
+                        <li class="animate delay-4">Amortisation nach <strong>3,2 Jahren</strong></li>
+                        <li class="animate delay-5">Erwartete EBIT-Marge 2028: <strong>8,5 %</strong></li>
+                    </ul>
+                </div>
+                <div class="card animate slide-right delay-3">
+                    <table class="budget-table">
+                        <thead>
+                            <tr><th>Bereich</th><th>Anteil</th><th>Betrag</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>E-Flotte &amp; Ladeinfrastruktur</td><td>45 %</td><td>4,2 Mio. €</td></tr>
+                            <tr><td>Digitale Plattform</td><td>30 %</td><td>2,8 Mio. €</td></tr>
+                            <tr><td>Personal &amp; Akademie</td><td>17 %</td><td>1,6 Mio. €</td></tr>
+                            <tr><td>Marketing &amp; Vertrieb</td><td>8 %</td><td>0,8 Mio. €</td></tr>
+                            <tr class="total"><td>Gesamt</td><td>100 %</td><td>9,4 Mio. €</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 9: Quote -->
+        <section class="slide center" data-title="Kundenstimme">
+            <div class="eyebrow animate delay-1" style="justify-content: center;">Kundenstimme</div>
+            <blockquote class="animate delay-2">„Seit wir mit Nordwind arbeiten, wissen wir auf die Minute genau, wann unsere Ware ankommt. Wenn das Portal hält, was die Beta verspricht, <span class="gradient-text">verlagern wir unser gesamtes Volumen.</span>“</blockquote>
+            <div class="quote-author animate delay-4">
+                <div class="avatar">JH</div>
+                <div>
+                    <div class="name">Jonas Hartmann</div>
+                    <div class="role">Leiter Supply Chain, Hansekontor AG</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 10: Next steps -->
+        <section class="slide center" data-title="Nächste Schritte">
+            <div class="badge animate delay-1"><span class="dot"></span> Entscheidung heute</div>
+            <h1 class="animate delay-2" style="font-size: clamp(2.5rem, 5vw, 4.5rem);">Lasst uns <span class="gradient-text">loslegen.</span></h1>
+            <p class="lead animate delay-3" style="margin-top: 24px;">Freigabe des Budgets, Benennung der drei Säulen-Verantwortlichen und Kick-off am 2. Februar in Bremen.</p>
+            <a href="mailto:strategie@nordwind-logistik.example" class="btn animate delay-4">
+                Fragen &amp; Feedback
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <p class="animate delay-5" style="margin-top: 32px; color: var(--text-muted); font-size: 0.9rem;">Vielen Dank für eure Aufmerksamkeit!</p>
+        </section>
+
+    </main>
+
+    <div class="slide-counter" id="slideCounter"><span class="current">1</span> / 10</div>
+
+    <div class="keyboard-hint">Navigation mit <kbd>←</kbd> <kbd>→</kbd> oder <kbd>Leertaste</kbd></div>
+
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn" aria-label="Vorherige Folie">←</button>
+        <button class="nav-btn" id="nextBtn" aria-label="Nächste Folie">→</button>
+    </div>
+
+    <script>
+        // ============================================
+        // Slide Navigation
+        // ============================================
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progressBar');
+        const slideCounter = document.getElementById('slideCounter');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            if (index < 0 || index >= totalSlides) return;
+
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active', 'prev');
+                if (i < index) {
+                    slide.classList.add('prev');
+                }
+            });
+
+            slides[index].classList.add('active');
+            currentSlide = index;
+            updateUI();
+        }
+
+        function updateUI() {
+            // Progress bar
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = progress + '%';
+
+            // Counter
+            slideCounter.innerHTML = `<span class="current">${currentSlide + 1}</span> / ${totalSlides}`;
+
+            // Buttons
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+
+            // URL hash
+            history.replaceState(null, '', '#' + (currentSlide + 1));
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            switch (e.key) {
+                case 'ArrowRight':
+                case 'ArrowDown':
+                case ' ':
+                case 'PageDown':
+                    e.preventDefault();
+                    nextSlide();
+                    break;
+                case 'ArrowLeft':
+                case 'ArrowUp':
+                case 'PageUp':
+                    e.preventDefault();
+                    prevSlide();
+                    break;
+                case 'Home':
+                    showSlide(0);
+                    break;
+                case 'End':
+                    showSlide(totalSlides - 1);
+                    break;
+                case 'f':
+                    if (!document.fullscreenElement) {
+                        document.documentElement.requestFullscreen().catch(() => {});
+                    } else {
+                        document.exitFullscreen();
+                    }
+                    break;
+            }
+        });
+
+        // Button navigation
+        nextBtn.addEventListener('click', (e) => { e.stopPropagation(); nextSlide(); });
+        prevBtn.addEventListener('click', (e) => { e.stopPropagation(); prevSlide(); });
+
+        // Click navigation (right half = next, left half = previous)
+        document.getElementById('deck').addEventListener('click', (e) => {
+            if (e.target.closest('a, button')) return;
+            if (e.clientX > window.innerWidth / 2) {
+                nextSlide();
+            } else {
+                prevSlide();
+            }
+        });
+
+        // Touch / swipe navigation
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+
+        function handleSwipe() {
+            const threshold = 50;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) < threshold) return;
+            if (diff > 0) {
+                nextSlide();
+            } else {
+                prevSlide();
+            }
+        }
+
+        // Initialise from URL hash
+        const initial = parseInt(window.location.hash.replace('#', ''), 10);
+        showSlide(!isNaN(initial) && initial >= 1 && initial <= totalSlides ? initial - 1 : 0);
+    </script>
+</body>
+</html>

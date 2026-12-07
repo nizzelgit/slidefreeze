@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deck with its own navigation</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: sans-serif; background: #111; color: #eee; }
+  .slide { position: absolute; inset: 0; padding: 60px; opacity: 0; visibility: hidden; transition: opacity .4s; }
+  .slide.active { opacity: 1; visibility: visible; }
+  .reveal-up { opacity: 0; transform: translateY(30px); transition: opacity .5s, transform .5s; }
+  .reveal-up.in { opacity: 1; transform: none; }
+  .bar { width: 400px; height: 14px; background: #333; }
+  .bar-fill { width: 0; height: 100%; background: #4ad; }
+  #nav { position: fixed; right: 20px; bottom: 20px; }
+</style>
+</head>
+<body>
+<main id="deck">
+  <section class="slide active"><h1 id="t1" class="reveal-up">Start</h1><p class="reveal-up">Intro</p></section>
+  <section class="slide"><h1 id="t2" class="reveal-up">Numbers</h1><p class="reveal-up"><span class="counter" id="c2" data-target="84">0</span> million</p></section>
+  <section class="slide"><h1 id="t3" class="reveal-up">Growth</h1><p class="reveal-up"><span class="counter" id="c3" data-target="127">0</span> orders</p><div class="bar"><div class="bar-fill" id="b3" data-width="70"></div></div></section>
+  <section class="slide"><h1 id="t4" class="reveal-up">End</h1><p class="reveal-up" id="p4">Thanks</p></section>
+</main>
+<div id="nav"><button id="prev">‹</button> <span id="label">1 / 4</span> <button id="next">›</button></div>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var index = 0, isAnimating = false;
+  function reset(s) {
+    s.querySelectorAll('.reveal-up').forEach(function (e) { e.classList.remove('in'); });
+    s.querySelectorAll('.counter').forEach(function (e) { e.textContent = '0'; });
+    s.querySelectorAll('.bar-fill').forEach(function (e) { e.style.width = '0'; });
+  }
+  function play(s) {
+    s.querySelectorAll('.reveal-up').forEach(function (e, i) { setTimeout(function () { e.classList.add('in'); }, i * 110); });
+    setTimeout(function () {
+      s.querySelectorAll('.counter').forEach(function (e) {
+        var target = +e.getAttribute('data-target'), t0 = performance.now();
+        (function tick(now) {
+          var p = Math.min(1, (now - t0) / 1600);
+          e.textContent = String(Math.round(target * p));
+          if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+      });
+      s.querySelectorAll('.bar-fill').forEach(function (e) { e.style.width = e.getAttribute('data-width') + '%'; });
+    }, 350);
+  }
+  function goTo(n) {
+    if (isAnimating || n === index || n < 0 || n >= slides.length) return;
+    isAnimating = true;
+    slides[index].classList.remove('active');
+    reset(slides[index]);
+    index = n;
+    slides[index].classList.add('active');
+    document.getElementById('label').textContent = (index + 1) + ' / ' + slides.length;
+    play(slides[index]);
+    setTimeout(function () { isAnimating = false; }, 600); // keys and clicks are ignored while the transition runs
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') goTo(index + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') goTo(index - 1);
+  });
+  document.getElementById('next').addEventListener('click', function () { goTo(index + 1); });
+  document.getElementById('prev').addEventListener('click', function () { goTo(index - 1); });
+  play(slides[0]);
+})();
+</script>
+</body>
+</html>

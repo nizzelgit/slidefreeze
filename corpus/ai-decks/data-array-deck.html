@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to Halcyon — New Hire Onboarding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --primary-light: #a78bfa;
+      --secondary: #06b6d4;
+      --accent: #f59e0b;
+      --bg-dark: #0f172a;
+      --bg-darker: #020617;
+      --card-bg: rgba(255, 255, 255, 0.07);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text-light: #f1f5f9;
+      --text-muted: #94a3b8;
+      --radius: 18px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, var(--bg-darker) 0%, #1e1b4b 50%, var(--bg-dark) 100%);
+      color: var(--text-light);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .presentation {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+    }
+
+    .topbar .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, var(--primary-light), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .topbar .section-name {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+    }
+
+    /* Slide area */
+    .slide-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide {
+      width: 100%;
+      max-width: 1180px;
+      opacity: 0;
+      transform: translateY(30px) scale(0.98);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .slide.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .slide.leaving {
+      opacity: 0;
+      transform: translateY(-30px) scale(0.98);
+    }
+
+    .slide-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 50px;
+      background: rgba(124, 58, 237, 0.2);
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      color: var(--primary-light);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .slide h1 {
+      font-size: 3.6rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .slide h1 span {
+      background: linear-gradient(90deg, var(--primary-light), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .slide h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .slide .subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      line-height: 1.7;
+    }
+
+    .slide-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      margin-top: 30px;
+    }
+
+    .slide-body.single { grid-template-columns: 1fr; }
+
+    .bullets { list-style: none; }
+
+    .bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+      font-size: 1.05rem;
+      line-height: 1.5;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      opacity: 0;
+      transform: translateX(-20px);
+      animation: bulletIn 0.5s ease forwards;
+    }
+
+    .bullets li:last-child { border-bottom: none; }
+
+    .bullets li .bullet-icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    @keyframes bulletIn {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .slide-image {
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--card-border);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin-top: 34px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      text-align: center;
+      opacity: 0;
+      animation: popIn 0.5s ease forwards;
+    }
+
+    .stat-card .stat-value {
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent), #f472b6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-card .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .people-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 34px;
+    }
+
+    .person-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 22px;
+      text-align: center;
+      opacity: 0;
+      animation: popIn 0.5s ease forwards;
+    }
+
+    .person-card .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+    }
+
+    .person-card h4 { font-size: 1rem; font-weight: 600; }
+    .person-card p { font-size: 0.8rem; color: var(--text-muted); }
+
+    .slide.centered { text-align: center; }
+    .slide.centered .subtitle { margin: 0 auto; }
+
+    .cta-button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 14px 34px;
+      border-radius: 50px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(124, 58, 237, 0.5);
+    }
+
+    /* Footer / controls */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+    }
+
+    .controls button {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-light);
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .controls button:hover:not(:disabled) {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .controls button:disabled { opacity: 0.3; cursor: default; }
+
+    .dots { display: flex; gap: 8px; }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background: var(--primary-light);
+      width: 28px;
+      border-radius: 6px;
+    }
+
+    .page-number {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .progress {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.4s ease;
+    }
+
+    @media (max-width: 900px) {
+      .slide-body { grid-template-columns: 1fr; }
+      .slide-image { display: none; }
+      .people-grid { grid-template-columns: repeat(2, 1fr); }
+      .slide h1 { font-size: 2.4rem; }
+      .slide h2 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="presentation">
+    <div class="topbar">
+      <div class="logo">HALCYON</div>
+      <div class="section-name" id="sectionName">Onboarding</div>
+    </div>
+
+    <div class="slide-container" id="slideContainer">
+      <!-- Slides are rendered here by JavaScript -->
+      <noscript>Please enable JavaScript to view this presentation.</noscript>
+    </div>
+
+    <div class="controls">
+      <button id="prevBtn">&larr; Previous</button>
+      <div class="dots" id="dots"></div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span class="page-number" id="pageNumber"></span>
+        <button id="nextBtn">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+  <div class="progress" id="progress"></div>
+
+  <script>
+    // Simple SVG illustration helper (returns a data URI)
+    function makeIllustration(colorA, colorB, label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="${colorA}"/>
+            <stop offset="1" stop-color="${colorB}"/>
+          </linearGradient>
+        </defs>
+        <rect width="640" height="420" fill="#1e1b4b"/>
+        <circle cx="520" cy="90" r="140" fill="url(#g)" opacity="0.55"/>
+        <circle cx="120" cy="360" r="110" fill="url(#g)" opacity="0.35"/>
+        <rect x="90" y="110" width="460" height="230" rx="18" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)"/>
+        <rect x="120" y="145" width="180" height="16" rx="8" fill="#fff" opacity="0.85"/>
+        <rect x="120" y="180" width="330" height="10" rx="5" fill="#fff" opacity="0.35"/>
+        <rect x="120" y="204" width="280" height="10" rx="5" fill="#fff" opacity="0.35"/>
+        <rect x="120" y="228" width="310" height="10" rx="5" fill="#fff" opacity="0.35"/>
+        <rect x="120" y="270" width="120" height="38" rx="19" fill="url(#g)"/>
+        <text x="320" y="390" font-family="Arial, sans-serif" font-size="18" fill="#cbd5e1" text-anchor="middle">${label}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    // ===== Slide data =====
+    const slides = [
+      {
+        type: 'title',
+        section: 'Welcome',
+        tag: 'New Hire Onboarding · Spring Cohort 2027',
+        title: 'Welcome to <span>Halcyon</span>',
+        subtitle: "We're so glad you're here. Over the next 30 minutes we'll walk you through who we are, how we work, and what your first weeks will look like."
+      },
+      {
+        type: 'content',
+        section: 'About us',
+        tag: 'Who we are',
+        title: 'Our mission',
+        subtitle: 'We build software that helps independent clinics spend less time on paperwork and more time with patients.',
+        bullets: [
+          'Founded in 2016 in Rotterdam by two former nurses',
+          'Trusted by 3,400 clinics in 9 European countries',
+          'Fully remote-first with hubs in Rotterdam, Leeds and Porto',
+          'Profitable since 2022 — no outside pressure to grow at all costs'
+        ],
+        image: makeIllustration('#7c3aed', '#06b6d4', 'Halcyon Clinic Suite')
+      },
+      {
+        type: 'stats',
+        section: 'About us',
+        tag: 'Halcyon in numbers',
+        title: 'A quick snapshot',
+        subtitle: 'Figures as of January 2027.',
+        stats: [
+          { value: '286', label: 'Employees' },
+          { value: '31', label: 'Nationalities' },
+          { value: '€41M', label: 'Annual recurring revenue' },
+          { value: '4.7/5', label: 'Glassdoor rating' }
+        ]
+      },
+      {
+        type: 'content',
+        section: 'Culture',
+        tag: 'How we work',
+        title: 'Our four values',
+        subtitle: "They're not posters on a wall — we use them in hiring, feedback and promotion decisions.",
+        bullets: [
+          '<strong>Patients first.</strong> If it does not help a clinic, we do not build it.',
+          '<strong>Write it down.</strong> Decisions live in documents, not in meetings.',
+          '<strong>Disagree kindly.</strong> Challenge ideas, respect people.',
+          '<strong>Leave it better.</strong> Fix the small things when you see them.'
+        ],
+        image: makeIllustration('#f59e0b', '#f472b6', 'Team handbook v12')
+      },
+      {
+        type: 'people',
+        section: 'Your team',
+        tag: 'People to know',
+        title: 'Your onboarding crew',
+        subtitle: 'Reach out to any of them on Slack — they volunteered for this.',
+        people: [
+          { initials: 'MD', name: 'Marit de Vries', role: 'People Partner' },
+          { initials: 'OA', name: 'Oluwaseun Adeyemi', role: 'IT & Equipment' },
+          { initials: 'LS', name: 'Lucía Santos', role: 'Your onboarding buddy' },
+          { initials: 'TW', name: 'Tom Whitfield', role: 'Security & Compliance' }
+        ]
+      },
+      {
+        type: 'content',
+        section: 'First weeks',
+        tag: 'Your first 30 days',
+        title: 'What to expect',
+        subtitle: 'No one expects you to ship anything in week one.',
+        bullets: [
+          '<strong>Week 1:</strong> Laptop setup, security training, meet your team',
+          '<strong>Week 2:</strong> Shadow two customer calls and one support shift',
+          '<strong>Week 3:</strong> Pick up your first small project with your buddy',
+          '<strong>Week 4:</strong> 30-day check-in with your manager'
+        ],
+        image: makeIllustration('#06b6d4', '#22c55e', 'Onboarding checklist')
+      },
+      {
+        type: 'stats',
+        section: 'Benefits',
+        tag: 'Perks & benefits',
+        title: 'Taking care of you',
+        subtitle: 'The full list is in the handbook under “Benefits”.',
+        stats: [
+          { value: '30', label: 'Days of paid leave' },
+          { value: '€1,500', label: 'Yearly learning budget' },
+          { value: '€750', label: 'Home office allowance' },
+          { value: '16 wks', label: 'Paid parental leave' }
+        ]
+      },
+      {
+        type: 'closing',
+        section: 'Thank you',
+        tag: "That's it!",
+        title: 'Questions? <span>Just ask.</span>',
+        subtitle: 'Join #new-joiners on Slack and open your onboarding checklist to get started.',
+        cta: { label: 'Open my checklist', href: 'https://example.com/halcyon/onboarding' }
+      }
+    ];
+
+    // ===== Rendering =====
+    const container = document.getElementById('slideContainer');
+    const dotsContainer = document.getElementById('dots');
+    const pageNumber = document.getElementById('pageNumber');
+    const progress = document.getElementById('progress');
+    const sectionName = document.getElementById('sectionName');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    let current = 0;
+    let isAnimating = false;
+
+    function renderBullets(bullets) {
+      return `
+        <ul class="bullets">
+          ${bullets.map((b, i) => `
+            <li style="animation-delay: ${0.3 + i * 0.12}s">
+              <span class="bullet-icon">${i + 1}</span>
+              <span>${b}</span>
+            </li>`).join('')}
+        </ul>`;
+    }
+
+    function renderSlide(slide) {
+      switch (slide.type) {
+        case 'title':
+          return `
+            <div class="slide centered">
+              <div class="slide-tag">${slide.tag}</div>
+              <h1>${slide.title}</h1>
+              <p class="subtitle">${slide.subtitle}</p>
+            </div>`;
+
+        case 'content':
+          return `
+            <div class="slide">
+              <div class="slide-tag">${slide.tag}</div>
+              <h2>${slide.title}</h2>
+              <p class="subtitle">${slide.subtitle}</p>
+              <div class="slide-body ${slide.image ? '' : 'single'}">
+                ${renderBullets(slide.bullets)}
+                ${slide.image ? `<img class="slide-image" src="${slide.image}" alt="${slide.title}">` : ''}
+              </div>
+            </div>`;
+
+        case 'stats':
+          return `
+            <div class="slide">
+              <div class="slide-tag">${slide.tag}</div>
+              <h2>${slide.title}</h2>
+              <p class="subtitle">${slide.subtitle}</p>
+              <div class="stats-row">
+                ${slide.stats.map((s, i) => `
+                  <div class="stat-card" style="animation-delay: ${0.2 + i * 0.1}s">
+                    <div class="stat-value">${s.value}</div>
+                    <div class="stat-label">${s.label}</div>
+                  </div>`).join('')}
+              </div>
+            </div>`;
+
+        case 'people':
+          return `
+            <div class="slide">
+              <div class="slide-tag">${slide.tag}</div>
+              <h2>${slide.title}</h2>
+              <p class="subtitle">${slide.subtitle}</p>
+              <div class="people-grid">
+                ${slide.people.map((p, i) => `
+                  <div class="person-card" style="animation-delay: ${0.2 + i * 0.1}s">
+                    <div class="avatar">${p.initials}</div>
+                    <h4>${p.name}</h4>
+                    <p>${p.role}</p>
+                  </div>`).join('')}
+              </div>
+            </div>`;
+
+        case 'closing':
+          return `
+            <div class="slide centered">
+              <div class="slide-tag">${slide.tag}</div>
+              <h1>${slide.title}</h1>
+              <p class="subtitle">${slide.subtitle}</p>
+              <a class="cta-button" href="${slide.cta.href}" target="_blank" rel="noopener">${slide.cta.label}</a>
+            </div>`;
+
+        default:
+          return '';
+      }
+    }
+
+    function updateChrome() {
+      pageNumber.textContent = `${current + 1} / ${slides.length}`;
+      progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+      sectionName.textContent = slides[current].section;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      document.querySelectorAll('.dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === current);
+      });
+    }
+
+    function showSlide(index, instant = false) {
+      if (index < 0 || index >= slides.length || isAnimating) return;
+      const oldSlide = container.querySelector('.slide');
+
+      const mount = () => {
+        current = index;
+        container.innerHTML = renderSlide(slides[current]);
+        const newSlide = container.querySelector('.slide');
+        // force reflow so the transition runs
+        void newSlide.offsetWidth;
+        newSlide.classList.add('show');
+        updateChrome();
+        isAnimating = false;
+      };
+
+      if (oldSlide && !instant) {
+        isAnimating = true;
+        oldSlide.classList.remove('show');
+        oldSlide.classList.add('leaving');
+        setTimeout(mount, 350);
+      } else {
+        mount();
+      }
+    }
+
+    function buildDots() {
+      dotsContainer.innerHTML = slides.map((_, i) => `<div class="dot" data-index="${i}"></div>`).join('');
+      dotsContainer.addEventListener('click', (e) => {
+        if (e.target.classList.contains('dot')) {
+          showSlide(Number(e.target.dataset.index));
+        }
+      });
+    }
+
+    // ===== Events =====
+    prevBtn.addEventListener('click', () => showSlide(current - 1));
+    nextBtn.addEventListener('click', () => showSlide(current + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') showSlide(current + 1);
+      if (e.key === 'ArrowLeft') showSlide(current - 1);
+    });
+
+    // Init
+    buildDots();
+    showSlide(0, true);
+  </script>
+</body>
+</html>

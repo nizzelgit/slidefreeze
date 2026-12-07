@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Custom elements</title>
+<style>fancy-card { display:block; border:1px solid #999; padding:8px } </style></head>
+<body>
+<fancy-card heading="Hello"><span slot="body">Slotted text</span></fancy-card>
+<my-widget>
+  <template shadowrootmode="open"><style>p{color:green}</style><p>Declarative shadow content</p><slot></slot></template>
+  <b>light dom child</b>
+</my-widget>
+<x-tabs><x-tab selected>One</x-tab><x-tab>Two</x-tab></x-tabs>
+<script>
+  class FancyCard extends HTMLElement {
+    constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<div class="inner"><slot name="body"></slot></div><h4>' + (this.getAttribute('heading') || '') + '</h4>'; }
+  }
+  customElements.define('fancy-card', FancyCard);
+</script>
+</body>
+</html>

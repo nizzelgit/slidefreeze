@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Absolute layout deck</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #222; }
+  .slide { position: relative; width: 960px; height: 540px; margin: 10px auto; background: #fff; overflow: hidden; font-family: Arial, sans-serif; }
+  .box { position: absolute; box-sizing: border-box; }
+  .shape { border-radius: 8px; }
+</style>
+</head>
+<body>
+<div class="slide" id="s1">
+  <div class="box" id="title" style="left: 60px; top: 40px; width: 600px; height: 70px; font-size: 40px; color: #222;">Absolute Title</div>
+  <div class="box shape" id="rect" style="left: 100px; top: 200px; width: 200px; height: 120px; background: #4f46e5;"></div>
+  <div class="box" id="pct" style="left: 50%; top: 20%; width: 25%; height: 10%; background: #f59e0b;">percent box</div>
+  <p class="box" id="note" style="right: 40px; bottom: 30px; width: 220px; margin: 0; color: #666; font-size: 16px">Anchored bottom-right note</p>
+  <img class="box" id="logo" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" style="left: 700px; top: 30px; width: 100px; height: 100px; background: #ddd" alt="logo">
+</div>
+<div class="slide" id="s2">
+  <div class="box" id="s2title" style="left: 60px; top: 40px; width: 600px; font-size: 36px">Second <b>slide</b> title</div>
+  <div class="box" id="static-child" style="left: 60px; top: 150px; width: 400px;">
+    <p id="para">A paragraph in normal flow inside an absolute container.</p>
+    <p id="para2" style="color: #b91c1c;">Another red paragraph.</p>
+  </div>
+</div>
+</body>
+</html>

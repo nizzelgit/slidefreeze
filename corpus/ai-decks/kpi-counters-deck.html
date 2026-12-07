@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quartalsbericht Q3 2026 – Alpenglas Solar AG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Outfit:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-950: #050b18;
+    --navy-900: #0a1428;
+    --navy-800: #101d38;
+    --emerald: #10b981;
+    --emerald-soft: rgba(16, 185, 129, 0.15);
+    --amber: #f59e0b;
+    --sky: #38bdf8;
+    --rose: #fb7185;
+    --violet: #8b5cf6;
+    --text: #e8eefc;
+    --text-dim: #8a99b8;
+    --glass: rgba(255, 255, 255, 0.045);
+    --glass-border: rgba(255, 255, 255, 0.09);
+    --radius: 22px;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--navy-950);
+    color: var(--text);
+    overflow: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(900px 500px at 10% -10%, rgba(16, 185, 129, 0.18), transparent 60%),
+      radial-gradient(800px 600px at 100% 100%, rgba(56, 189, 248, 0.14), transparent 60%),
+      linear-gradient(180deg, var(--navy-900), var(--navy-950));
+    z-index: -2;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    z-index: -1;
+  }
+
+  /* ---------- Layout ---------- */
+  .deck { position: relative; width: 100vw; height: 100vh; }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 96px 7vw 88px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.97);
+    transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+  }
+
+  .slide.active { opacity: 1; pointer-events: auto; transform: scale(1); }
+
+  .slide-header { margin-bottom: 36px; }
+
+  .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--emerald);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .label::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--emerald); box-shadow: 0 0 12px var(--emerald); }
+
+  h1, h2, h3 { font-family: 'Outfit', sans-serif; }
+
+  h1 { font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); font-weight: 700; letter-spacing: -0.015em; }
+  h3 { font-size: 1.1rem; font-weight: 600; }
+
+  .muted { color: var(--text-dim); }
+  .hl { color: var(--emerald); }
+
+  /* ---------- Typewriter ---------- */
+  .typewriter { min-height: 1.1em; }
+  .typewriter .cursor {
+    display: inline-block;
+    width: 4px;
+    height: 0.9em;
+    margin-left: 6px;
+    background: var(--emerald);
+    vertical-align: -0.08em;
+    animation: blink 0.9s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ---------- Reveal ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  }
+  .slide.active .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Cards ---------- */
+  .card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    padding: 26px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: stretch; }
+
+  /* KPI */
+  .kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .kpi-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--emerald-soft); color: var(--emerald); }
+  .kpi-icon svg { width: 22px; height: 22px; }
+  .kpi-icon.sky { background: rgba(56, 189, 248, 0.15); color: var(--sky); }
+  .kpi-icon.amber { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+  .kpi-icon.violet { background: rgba(139, 92, 246, 0.18); color: var(--violet); }
+
+  .chip { font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .chip.up { background: var(--emerald-soft); color: var(--emerald); }
+  .chip.down { background: rgba(251, 113, 133, 0.15); color: var(--rose); }
+
+  .kpi-value { font-family: 'Outfit', sans-serif; font-size: 2.7rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .kpi-value .unit { font-size: 1.15rem; font-weight: 600; color: var(--text-dim); margin-left: 4px; }
+  .kpi-name { margin-top: 8px; font-size: 0.95rem; color: var(--text-dim); }
+  .kpi-foot { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--glass-border); font-size: 0.82rem; color: var(--text-dim); }
+
+  /* Progress bars */
+  .bar-row { margin-bottom: 20px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-head { display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 8px; }
+  .bar-head strong { font-variant-numeric: tabular-nums; }
+  .bar-track { height: 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+  .bar-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--emerald), var(--sky));
+    transition: width 1.4s var(--ease-out);
+  }
+  .bar-fill.amber { background: linear-gradient(90deg, var(--amber), var(--rose)); }
+  .bar-fill.violet { background: linear-gradient(90deg, var(--violet), var(--sky)); }
+
+  /* Donuts */
+  .donut-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .donut { position: relative; width: 170px; height: 170px; margin-bottom: 18px; }
+  .donut svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .donut circle { fill: none; stroke-width: 12; }
+  .donut .track { stroke: rgba(255, 255, 255, 0.08); }
+  .donut .ring { stroke: var(--emerald); stroke-linecap: round; stroke-dasharray: 439.82; stroke-dashoffset: 439.82; transition: stroke-dashoffset 1.6s var(--ease-out); }
+  .donut .ring.sky { stroke: var(--sky); }
+  .donut .ring.amber { stroke: var(--amber); }
+  .donut-center { position: absolute; inset: 0; display: grid; place-items: center; font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 700; }
+
+  /* Line chart */
+  .chart-svg { width: 100%; height: auto; display: block; }
+  .chart-line { fill: none; stroke: var(--emerald); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; }
+  .slide.active .chart-line { animation: draw 2.2s var(--ease-out) 0.4s forwards; }
+  .chart-area { opacity: 0; }
+  .slide.active .chart-area { animation: fade 1s ease 1.4s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fade { to { opacity: 1; } }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th { text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); padding: 0 0 12px; font-weight: 500; }
+  td { padding: 12px 0; border-top: 1px solid var(--glass-border); font-variant-numeric: tabular-nums; }
+  td.num, th.num { text-align: right; }
+  .pos { color: var(--emerald); }
+  .neg { color: var(--rose); }
+
+  /* Timeline */
+  .timeline { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 10px; }
+  .timeline::before { content: ""; position: absolute; top: 9px; left: 0; right: 0; height: 2px; background: var(--glass-border); }
+  .timeline-progress { position: absolute; top: 9px; left: 0; height: 2px; width: 0; background: linear-gradient(90deg, var(--emerald), var(--sky)); transition: width 2s var(--ease-out) 0.3s; }
+  .slide.active .timeline-progress { width: 62%; }
+  .tl-item { position: relative; padding-top: 36px; }
+  .tl-item::before { content: ""; position: absolute; top: 0; left: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--navy-900); border: 3px solid var(--text-dim); }
+  .tl-item.done::before { border-color: var(--emerald); background: var(--emerald); box-shadow: 0 0 0 5px var(--emerald-soft); }
+  .tl-item.current::before { border-color: var(--sky); animation: ping 1.8s infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6); } 100% { box-shadow: 0 0 0 14px rgba(56, 189, 248, 0); } }
+  .tl-date { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-dim); margin-bottom: 6px; }
+  .tl-item p { font-size: 0.88rem; color: var(--text-dim); margin-top: 6px; line-height: 1.5; }
+  .tl-status { display: inline-block; margin-top: 10px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 9px; border-radius: 6px; background: rgba(255, 255, 255, 0.06); color: var(--text-dim); }
+  .tl-item.done .tl-status { background: var(--emerald-soft); color: var(--emerald); }
+  .tl-item.current .tl-status { background: rgba(56, 189, 248, 0.15); color: var(--sky); }
+
+  /* Outlook list */
+  .outlook-list { list-style: none; display: grid; gap: 14px; }
+  .outlook-list li { display: flex; gap: 14px; align-items: flex-start; font-size: 1.02rem; line-height: 1.5; }
+  .outlook-list svg { flex: none; width: 22px; height: 22px; color: var(--emerald); margin-top: 2px; }
+
+  .cover-meta { display: flex; gap: 36px; margin-top: 44px; flex-wrap: wrap; }
+  .cover-meta div span { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-dim); margin-bottom: 4px; }
+  .cover-meta div strong { font-size: 1.05rem; font-weight: 500; }
+
+  .hero-kpis { display: flex; gap: 48px; margin-top: 48px; }
+  .hero-kpis .kpi-value { font-size: 3.4rem; }
+
+  /* ---------- Chrome ---------- */
+  .chrome-top { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 26px 7vw; z-index: 10; font-size: 0.85rem; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1rem; }
+  .brand svg { width: 26px; height: 26px; }
+  .chrome-bottom { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 22px 7vw; z-index: 10; font-size: 0.8rem; color: var(--text-dim); }
+  .nav { display: flex; align-items: center; gap: 14px; }
+  .nav button { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--glass-border); background: var(--glass); color: var(--text); cursor: pointer; font-size: 1rem; transition: background 0.2s, border-color 0.2s; }
+  .nav button:hover { background: var(--emerald-soft); border-color: var(--emerald); }
+  #slideNum { font-family: 'JetBrains Mono', monospace; color: var(--text); }
+  .progress { position: fixed; left: 0; bottom: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--emerald), var(--sky)); transition: width 0.5s var(--ease-out); z-index: 11; }
+
+  @media (max-width: 1000px) {
+    .grid-4, .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .grid-2 { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: 1fr; }
+    .timeline::before, .timeline-progress { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="chrome-top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <rect width="32" height="32" rx="9" fill="#10b981"/>
+      <path d="M7 22 13 11l5 8 3-5 4 8z" fill="#050b18"/>
+      <circle cx="23" cy="9" r="2.5" fill="#050b18"/>
+    </svg>
+    Alpenglas Solar AG
+  </div>
+  <div class="muted">Vertraulich · Nur für den Aufsichtsrat</div>
+</div>
+
+<main class="deck" id="deck">
+
+  <!-- 1 Cover -->
+  <section class="slide active">
+    <div class="label reveal">Quartalsbericht · Q3 2026</div>
+    <h1 class="typewriter"><span data-typewriter="Rekordquartal bei Umsatz und Auftragseingang"></span><span class="cursor"></span></h1>
+    <p class="muted reveal" style="font-size:1.25rem; max-width:680px; margin-top:22px; line-height:1.6;">Ergebnisse für den Zeitraum 1. Juli bis 30. September 2026 sowie Ausblick auf das Gesamtjahr.</p>
+    <div class="hero-kpis">
+      <div class="reveal">
+        <div class="kpi-value"><span class="counter" data-target="84.3" data-decimals="1">0</span><span class="unit">Mio. €</span></div>
+        <div class="kpi-name">Konzernumsatz</div>
+      </div>
+      <div class="reveal">
+        <div class="kpi-value hl">+<span class="counter" data-target="18" >0</span><span class="unit">%</span></div>
+        <div class="kpi-name">Wachstum ggü. Q3 2025</div>
+      </div>
+    </div>
+    <div class="cover-meta reveal">
+      <div><span>Vorgelegt von</span><strong>Martin Oberhuber, CFO</strong></div>
+      <div><span>Datum</span><strong>22. Oktober 2026</strong></div>
+      <div><span>Ort</span><strong>Innsbruck, Hauptsitz</strong></div>
+    </div>
+  </section>
+
+  <!-- 2 KPI overview -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="label reveal">01 · Kennzahlen im Überblick</div>
+      <h2 class="reveal">Vier Zahlen, die das Quartal beschreiben</h2>
+    </div>
+    <div class="grid-4">
+      <div class="card reveal">
+        <div class="kpi-top">
+          <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+          <span class="chip up">+18,2 %</span>
+        </div>
+        <div class="kpi-value"><span class="counter" data-target="84.3" data-decimals="1">0</span><span class="unit">Mio. €</span></div>
+        <div class="kpi-name">Umsatz</div>
+        <div class="kpi-foot">Vorjahr: 71,3 Mio. €</div>
+      </div>
+      <div class="card reveal">
+        <div class="kpi-top">
+          <div class="kpi-icon sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.75 1.75 0 0 1 0 3.5h-3a1.75 1.75 0 0 0 0 3.5h4"/></svg></div>
+          <span class="chip up">+2,1 Pkt.</span>
+        </div>
+        <div class="kpi-value"><span class="counter" data-target="14.6" data-decimals="1">0</span><span class="unit">%</span></div>
+        <div class="kpi-name">EBITDA-Marge</div>
+        <div class="kpi-foot">EBITDA: 12,3 Mio. €</div>
+      </div>
+      <div class="card reveal">
+        <div class="kpi-top">
+          <div class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
+          <span class="chip up">+31 %</span>
+        </div>
+        <div class="kpi-value"><span class="counter" data-target="127">0</span><span class="unit">Mio. €</span></div>
+        <div class="kpi-name">Auftragseingang</div>
+        <div class="kpi-foot">Book-to-Bill: 1,51</div>
+      </div>
+      <div class="card reveal">
+        <div class="kpi-top">
+          <div class="kpi-icon violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
+          <span class="chip down">−0,4 Pkt.</span>
+        </div>
+        <div class="kpi-value"><span class="counter" data-target="1842" data-separator=".">0</span></div>
+        <div class="kpi-name">Mitarbeitende (FTE)</div>
+        <div class="kpi-foot">Fluktuation: 6,8 %</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Revenue chart + table -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="label reveal">02 · Umsatzentwicklung</div>
+      <h2 class="reveal">Sechs Quartale Wachstum in Folge</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>Konzernumsatz je Quartal <span class="muted" style="font-weight:400;">(Mio. €)</span></h3>
+        <svg class="chart-svg" viewBox="0 0 600 280" role="img" aria-label="Liniendiagramm Umsatz Q2 2025 bis Q3 2026">
+          <defs>
+            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#10b981" stop-opacity="0.35"/>
+              <stop offset="1" stop-color="#10b981" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="rgba(255,255,255,0.07)">
+            <line x1="40" y1="40" x2="580" y2="40"/>
+            <line x1="40" y1="100" x2="580" y2="100"/>
+            <line x1="40" y1="160" x2="580" y2="160"/>
+            <line x1="40" y1="220" x2="580" y2="220"/>
+          </g>
+          <g fill="#8a99b8" font-size="11" font-family="JetBrains Mono, monospace">
+            <text x="8" y="44">90</text>
+            <text x="8" y="104">80</text>
+            <text x="8" y="164">70</text>
+            <text x="8" y="224">60</text>
+          </g>
+          <path class="chart-area" d="M60 196 L160 152 L260 138 L360 122 L460 104 L560 74 L560 240 L60 240 Z" fill="url(#areaGrad)"/>
+          <path class="chart-line" d="M60 196 L160 152 L260 138 L360 122 L460 104 L560 74"/>
+          <g fill="#050b18" stroke="#10b981" stroke-width="3">
+            <circle cx="60" cy="196" r="5"/><circle cx="160" cy="152" r="5"/><circle cx="260" cy="138" r="5"/>
+            <circle cx="360" cy="122" r="5"/><circle cx="460" cy="104" r="5"/><circle cx="560" cy="74" r="6" fill="#10b981"/>
+          </g>
+          <g fill="#e8eefc" font-size="12" font-weight="700" text-anchor="middle" font-family="DM Sans, sans-serif">
+            <text x="60" y="182">64,0</text><text x="160" y="138">71,3</text><text x="260" y="124">73,7</text>
+            <text x="360" y="108">76,4</text><text x="460" y="90">79,3</text><text x="548" y="58">84,3</text>
+          </g>
+          <g fill="#8a99b8" font-size="11" text-anchor="middle" font-family="DM Sans, sans-serif">
+            <text x="60" y="262">Q2/25</text><text x="160" y="262">Q3/25</text><text x="260" y="262">Q4/25</text>
+            <text x="360" y="262">Q1/26</text><text x="460" y="262">Q2/26</text><text x="560" y="262">Q3/26</text>
+          </g>
+        </svg>
+      </div>
+      <div class="card reveal">
+        <h3 style="margin-bottom:18px;">Umsatz nach Segment</h3>
+        <table>
+          <thead>
+            <tr><th>Segment</th><th class="num">Q3 2026</th><th class="num">Δ Vorjahr</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Photovoltaik-Module</td><td class="num">46,8</td><td class="num pos">+22,4 %</td></tr>
+            <tr><td>Speichersysteme</td><td class="num">21,5</td><td class="num pos">+34,1 %</td></tr>
+            <tr><td>Service &amp; Wartung</td><td class="num">11,2</td><td class="num pos">+6,7 %</td></tr>
+            <tr><td>Projektgeschäft</td><td class="num">4,8</td><td class="num neg">−19,0 %</td></tr>
+            <tr><td><strong>Gesamt</strong></td><td class="num"><strong>84,3</strong></td><td class="num pos"><strong>+18,2 %</strong></td></tr>
+          </tbody>
+        </table>
+        <p class="muted" style="font-size:0.8rem; margin-top:16px;">Alle Angaben in Mio. €, ungeprüft.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Targets: progress bars -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="label reveal">03 · Zielerreichung</div>
+      <h2 class="reveal">Jahresziele 2026: Stand nach neun Monaten</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card reveal">
+        <div class="bar-row">
+          <div class="bar-head"><span>Umsatz (Ziel: 320 Mio. €)</span><strong><span class="counter" data-target="75">0</span> %</strong></div>
+          <div class="bar-track"><div class="bar-fill" data-width="75"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Auftragseingang (Ziel: 380 Mio. €)</span><strong><span class="counter" data-target="88">0</span> %</strong></div>
+          <div class="bar-track"><div class="bar-fill" data-width="88"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Kostensenkung Fertigung (Ziel: −8 %)</span><strong><span class="counter" data-target="61">0</span> %</strong></div>
+          <div class="bar-track"><div class="bar-fill amber" data-width="61"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Neue Installationspartner (Ziel: 150)</span><strong><span class="counter" data-target="94">0</span> %</strong></div>
+          <div class="bar-track"><div class="bar-fill violet" data-width="94"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>CO₂-Reduktion Scope 1+2 (Ziel: −25 %)</span><strong><span class="counter" data-target="70">0</span> %</strong></div>
+          <div class="bar-track"><div class="bar-fill" data-width="70"></div></div>
+        </div>
+      </div>
+      <div class="card reveal" style="display:flex; flex-direction:column; justify-content:center;">
+        <h3 style="margin-bottom:14px;">Einordnung</h3>
+        <p class="muted" style="line-height:1.7;">Vier von fünf Jahreszielen liegen über dem linearen Soll von 75&nbsp;%. Einzig die <strong style="color:var(--amber);">Kostensenkung in der Fertigung</strong> bleibt zurück – Ursache sind höhere Glaspreise und der verzögerte Anlauf von Linie 4 in Wörgl.</p>
+        <p style="margin-top:18px; font-size:0.95rem;">Gegenmaßnahme: Neuer Rahmenvertrag mit zwei Glaslieferanten ab 1. November.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Donuts -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="label reveal">04 · Kunden &amp; Qualität</div>
+      <h2 class="reveal">Zufriedene Kunden, stabile Fertigung</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card donut-wrap reveal">
+        <div class="donut">
+          <svg viewBox="0 0 160 160"><circle class="track" cx="80" cy="80" r="70"/><circle class="ring" cx="80" cy="80" r="70" data-percent="92"/></svg>
+          <div class="donut-center"><span><span class="counter" data-target="92">0</span>%</span></div>
+        </div>
+        <h3>Kundenzufriedenheit</h3>
+        <p class="muted" style="font-size:0.9rem; margin-top:6px;">Befragung von 1.130 Installateuren, September 2026</p>
+      </div>
+      <div class="card donut-wrap reveal">
+        <div class="donut">
+          <svg viewBox="0 0 160 160"><circle class="track" cx="80" cy="80" r="70"/><circle class="ring sky" cx="80" cy="80" r="70" data-percent="97"/></svg>
+          <div class="donut-center"><span><span class="counter" data-target="97.4" data-decimals="1">0</span>%</span></div>
+        </div>
+        <h3>Liefertreue</h3>
+        <p class="muted" style="font-size:0.9rem; margin-top:6px;">Pünktlich ausgelieferte Aufträge (Vorquartal: 95,8 %)</p>
+      </div>
+      <div class="card donut-wrap reveal">
+        <div class="donut">
+          <svg viewBox="0 0 160 160"><circle class="track" cx="80" cy="80" r="70"/><circle class="ring amber" cx="80" cy="80" r="70" data-percent="81"/></svg>
+          <div class="donut-center"><span><span class="counter" data-target="81">0</span>%</span></div>
+        </div>
+        <h3>Anlagenauslastung</h3>
+        <p class="muted" style="font-size:0.9rem; margin-top:6px;">Durchschnitt der Werke Wörgl, Kufstein und Rosenheim</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Timeline -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="label reveal">05 · Meilensteine</div>
+      <h2 class="reveal">Projekt „Linie 4“ und Markteintritt Italien</h2>
+    </div>
+    <div class="card reveal">
+      <div class="timeline">
+        <div class="timeline-progress"></div>
+        <div class="tl-item done">
+          <div class="tl-date">März 2026</div>
+          <h3>Baubeginn Linie 4</h3>
+          <p>Hallenerweiterung in Wörgl gestartet, Investition 28 Mio. €.</p>
+          <span class="tl-status">Abgeschlossen</span>
+        </div>
+        <div class="tl-item done">
+          <div class="tl-date">Juni 2026</div>
+          <h3>Vertriebsbüro Bozen</h3>
+          <p>Team von sechs Personen, erste 14 Partnerbetriebe gewonnen.</p>
+          <span class="tl-status">Abgeschlossen</span>
+        </div>
+        <div class="tl-item done">
+          <div class="tl-date">September 2026</div>
+          <h3>Maschinenaufbau</h3>
+          <p>Laminatoren und Stringer geliefert, Abnahme mit vier Wochen Verzug.</p>
+          <span class="tl-status">Abgeschlossen</span>
+        </div>
+        <div class="tl-item current">
+          <div class="tl-date">November 2026</div>
+          <h3>Probebetrieb</h3>
+          <p>Hochlauf auf 40 % der Nennkapazität, Zertifizierung nach IEC 61215.</p>
+          <span class="tl-status">Läuft</span>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Februar 2027</div>
+          <h3>Serienstart</h3>
+          <p>Volle Kapazität von 600 MW pro Jahr, 85 neue Arbeitsplätze.</p>
+          <span class="tl-status">Geplant</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 Outlook -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="label reveal">06 · Ausblick</div>
+      <h2 class="reveal">Prognose für 2026 <span class="hl">angehoben</span></h2>
+    </div>
+    <div class="grid-2">
+      <div class="card reveal">
+        <ul class="outlook-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Umsatzprognose neu: <strong>325 bis 335 Mio. €</strong> (bisher 310 bis 320 Mio. €)</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>EBITDA-Marge im Gesamtjahr zwischen <strong>13,5 und 14,5 %</strong></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Auftragsbestand sichert die Auslastung bis <strong>Ende April 2027</strong></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Dividendenvorschlag: <strong>1,40 € je Aktie</strong> (Vorjahr 1,15 €)</span></li>
+        </ul>
+      </div>
+      <div class="card reveal" style="text-align:center; display:flex; flex-direction:column; justify-content:center;">
+        <div class="muted" style="font-size:0.85rem; text-transform:uppercase; letter-spacing:0.12em;">Erwarteter Jahresumsatz</div>
+        <div class="kpi-value" style="font-size:4.6rem; margin:14px 0 6px;"><span class="counter hl" data-target="330">0</span><span class="unit">Mio. €</span></div>
+        <div class="muted">Mittelwert der neuen Prognosespanne</div>
+        <div style="margin-top:26px; font-size:0.95rem;">Nächster Termin: Bilanzpressekonferenz am <strong>18. März 2027</strong></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="chrome-bottom">
+  <div>Q3 2026 · Bericht an den Aufsichtsrat</div>
+  <div class="nav">
+    <button id="prev" aria-label="Zurück">‹</button>
+    <span id="slideNum">01 / 07</span>
+    <button id="next" aria-label="Weiter">›</button>
+  </div>
+</div>
+<div class="progress" id="progress"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const slideNum = document.getElementById('slideNum');
+  const progress = document.getElementById('progress');
+  const CIRCUMFERENCE = 2 * Math.PI * 70;
+  let current = 0;
+  let typeTimer = null;
+
+  const pad = (n) => String(n).padStart(2, '0');
+
+  // ---- Counter animation ----
+  function formatNumber(value, decimals, separator) {
+    let str = value.toFixed(decimals).replace('.', ',');
+    if (separator) {
+      const parts = str.split(',');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, separator);
+      str = parts.join(',');
+    }
+    return str;
+  }
+
+  function animateCounter(el) {
+    const target = parseFloat(el.dataset.target);
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const separator = el.dataset.separator || '';
+    const duration = 1600;
+    const start = performance.now();
+
+    if (el._raf) cancelAnimationFrame(el._raf);
+
+    function tick(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 4); // easeOutQuart
+      el.textContent = formatNumber(target * eased, decimals, separator);
+      if (t < 1) {
+        el._raf = requestAnimationFrame(tick);
+      } else {
+        el.textContent = formatNumber(target, decimals, separator);
+      }
+    }
+    el._raf = requestAnimationFrame(tick);
+  }
+
+  // ---- Typewriter ----
+  function typewriter(el) {
+    const text = el.dataset.typewriter;
+    clearInterval(typeTimer);
+    el.textContent = '';
+    let i = 0;
+    typeTimer = setInterval(() => {
+      el.textContent = text.slice(0, ++i);
+      if (i >= text.length) clearInterval(typeTimer);
+    }, 38);
+  }
+
+  // ---- Per-slide animation trigger ----
+  function resetSlide(slide) {
+    slide.querySelectorAll('.reveal').forEach((el) => el.classList.remove('in'));
+    slide.querySelectorAll('.bar-fill').forEach((el) => { el.style.width = '0'; });
+    slide.querySelectorAll('.ring').forEach((el) => { el.style.strokeDashoffset = CIRCUMFERENCE; });
+    slide.querySelectorAll('.counter').forEach((el) => {
+      if (el._raf) cancelAnimationFrame(el._raf);
+      el.textContent = '0';
+    });
+  }
+
+  function playSlide(slide) {
+    // staggered reveals
+    slide.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = (i * 110) + 'ms';
+      requestAnimationFrame(() => el.classList.add('in'));
+    });
+
+    // typewriter headline
+    slide.querySelectorAll('[data-typewriter]').forEach(typewriter);
+
+    // counters, bars and rings start slightly later
+    setTimeout(() => {
+      if (!slide.classList.contains('active')) return;
+      slide.querySelectorAll('.counter').forEach(animateCounter);
+      slide.querySelectorAll('.bar-fill').forEach((el) => {
+        el.style.width = el.dataset.width + '%';
+      });
+      slide.querySelectorAll('.ring').forEach((el) => {
+        const pct = parseFloat(el.dataset.percent);
+        el.style.strokeDashoffset = CIRCUMFERENCE * (1 - pct / 100);
+      });
+    }, 350);
+  }
+
+  function goTo(index) {
+    if (index < 0 || index >= slides.length) return;
+    slides[current].classList.remove('active');
+    resetSlide(slides[current]);
+    current = index;
+    slides[current].classList.add('active');
+    slideNum.textContent = pad(current + 1) + ' / ' + pad(slides.length);
+    progress.style.width = ((current + 1) / slides.length * 100) + '%';
+    playSlide(slides[current]);
+  }
+
+  // ---- Navigation ----
+  document.getElementById('next').addEventListener('click', () => goTo(current + 1));
+  document.getElementById('prev').addEventListener('click', () => goTo(current - 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); goTo(current + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(current - 1); }
+    else if (e.key === 'Home') goTo(0);
+    else if (e.key === 'End') goTo(slides.length - 1);
+  });
+
+  let wheelLock = false;
+  document.addEventListener('wheel', (e) => {
+    if (wheelLock || Math.abs(e.deltaY) < 30) return;
+    wheelLock = true;
+    goTo(current + (e.deltaY > 0 ? 1 : -1));
+    setTimeout(() => { wheelLock = false; }, 900);
+  }, { passive: true });
+
+  // ---- Init ----
+  slides.forEach(resetSlide);
+  goTo(0);
+})();
+</script>
+</body>
+</html>

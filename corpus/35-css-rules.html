@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CSS rules and variables</title>
+<link rel="stylesheet" href="data:text/css,.ext%7Bcolor:rgb(1,2,3)%7D">
+<style>
+  /* tokens that must not confuse a scanner: } { " ' url( ; */
+  :root {
+    --accent: #2f7bff;
+    --pad: 12px;
+    --label: "a;b}";
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --accent: #5b9bff; }
+  }
+  [data-theme="warm"] { --accent: #e5484d; }
+  h2 { color: var(--accent); margin: 0 0 8px; }
+  .card {
+    padding: var(--pad);
+    border: 1px solid #ccc;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'/>") no-repeat;
+  }
+  .note{color:#333;font-size:14px}.note b{font-weight:700}
+  .lead { color: green !important; }
+  @media (min-width: 1px) {
+    .wide { color: rgb(10, 20, 30); }
+  }
+  @supports (display: grid) { .grid { display: grid; } }
+  @layer base { .layered { color: purple; } }
+  @container (min-width: 100px) { .cq { color: teal; } }
+  .nest { color: navy; &:hover { color: red; } }
+  @keyframes pulse { from { opacity: 0; } 50% { opacity: .5 } to { opacity: 1; } }
+  @font-face { font-family: Local; src: local("Arial"); }
+  .esc\:colon { color: olive; }
+  .dup { color: maroon }
+  .dup { color: maroon }
+  .bad { color: red; content: "unterminated
+  }
+  .after-bad { color: blue; }
+</style>
+</head>
+<body>
+<h2 id="h-a">Heading A</h2>
+<h2 id="h-b">Heading B</h2>
+<div class="card" id="card"><p class="note" id="note">A <b>note</b></p></div>
+<p class="lead" id="lead" style="color: black">Lead text</p>
+<p class="wide" id="wide">Inside media</p>
+<p class="layered" id="layered">Layered</p>
+<p class="nest" id="nest">Nested</p>
+<p class="ext" id="ext">External</p>
+<p class="dup" id="dup">Duplicate rule</p>
+<p class="after-bad" id="after-bad">After bad string</p>
+</body>
+</html>

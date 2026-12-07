@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Swiper API (stub)</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: sans-serif; }
+  .swiper { position: absolute; inset: 0; overflow: hidden; }
+  .swiper-wrapper { display: flex; height: 100%; }
+  .swiper-slide { flex: 0 0 100%; padding: 40px; box-sizing: border-box; }
+  .swiper-slide [data-anim] { opacity: 0; }
+  .swiper-slide-active [data-anim] { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="swiper" id="deck">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide"><h1 id="w1" data-anim>Product</h1></div>
+    <div class="swiper-slide"><h1 id="w2" data-anim>Problem</h1></div>
+    <div class="swiper-slide"><h1 id="w3" data-anim>Numbers</h1><p data-anim><span id="stat" data-count="48">0</span> users</p></div>
+    <div class="swiper-slide"><h1 id="w4" data-anim>Plans</h1></div>
+  </div>
+</div>
+<button id="sw-next" style="position:fixed;right:10px;bottom:10px">next</button>
+<script>
+// a stand-in for Swiper: the instance hangs on the container (el.swiper), slides lie side by side on a track it translates
+(function () {
+  var el = document.getElementById('deck'), wrap = el.querySelector('.swiper-wrapper');
+  var slides = Array.prototype.slice.call(wrap.children);
+  var sw = {
+    slides: slides, activeIndex: 0, params: { loop: false }, calls: [],
+    slideTo: function (i, speed) {
+      sw.calls.push(i);
+      sw.activeIndex = Math.max(0, Math.min(i, slides.length - 1));
+      wrap.style.transform = 'translate3d(' + (-sw.activeIndex * el.clientWidth) + 'px,0,0)';
+      slides.forEach(function (s, k) { s.classList.toggle('swiper-slide-active', k === sw.activeIndex); });
+      // the deck's own slideChange handler: counts the stat up when its slide becomes active
+      var st = slides[sw.activeIndex].querySelector('[data-count]');
+      if (st) setTimeout(function () { st.textContent = st.getAttribute('data-count'); }, 400);
+    },
+    slideNext: function () { sw.slideTo(sw.activeIndex + 1); },
+  };
+  el.swiper = sw;
+  window.Swiper = function () { return sw; };
+  sw.slideTo(0);
+  sw.calls.length = 0;
+  document.getElementById('sw-next').addEventListener('click', function () { sw.slideNext(); });
+})();
+</script>
+</body>
+</html>

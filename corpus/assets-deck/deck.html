@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deck with an assets folder</title>
+<link rel="stylesheet" href="css/deck.css">
+<style>
+  .hero { background-image: url("img/bg.png"); background-size: 8px 8px; width: 40px; height: 20px; }
+</style>
+<script src="js/app.js"></script>
+</head>
+<body>
+<section class="slide" id="s1">
+  <h1 id="title">Relative assets</h1>
+  <p id="lead" class="lead">The picture and the styles come from files next to this document.</p>
+  <img id="pic" src="img/bild.png" alt="red picture" width="80" height="60">
+  <img id="pic2" srcset="img/bild.png 1x, img/bild.png 2x" alt="same picture via srcset" width="40" height="30">
+  <div class="hero" id="hero"></div>
+  <div id="styled" style="background-image: url('img/bg.png'); width: 20px; height: 20px"></div>
+  <img id="cdn" src="https://example.invalid/never.png" alt="absolute URL, left alone" width="1" height="1">
+</section>
+</body>
+</html>

@@ -1,0 +1,67 @@
+{
+  "file": "tailwind-cdn-deck.html",
+  "framework": "Tailwind CSS Play CDN (runtime JIT in the browser) + vanilla JS navigation; slides are section.slide with display none/flex toggled by .is-active",
+  "libraries": [
+    "tailwindcss 3.4.16 (cdn.tailwindcss.com/3.4.16, Play CDN script + inline tailwind.config)",
+    "lucide 0.460.0 (unpkg UMD, lucide.createIcons())",
+    "Google Fonts (Manrope, Sora) via fonts.googleapis.com/css2 (unversioned)",
+    "images.unsplash.com photo"
+  ],
+  "slides": 8,
+  "navigation": "ArrowRight / PageDown / Space / Enter, button #next (\"Weiter\"), dots in #dots, or swipe left",
+  "staticText": [
+    "Arbeitsalltag",
+    "Unser Vormittag in vier Blöcken",
+    "Ein guter Prompt hat vier Bausteine",
+    "Nur im Firmen-Account",
+    "Feedback geben"
+  ],
+  "scriptText": [
+    "Counter \"1 / 8\" in #counter: static initial text, overwritten via textContent on each slide change",
+    "All icons: <i data-lucide=\"…\"> placeholders are replaced by <svg class=\"lucide …\"> elements by lucide.createIcons() at load (the <i> elements no longer exist in the live DOM)",
+    "Dots in #dots are created by JS; Tailwind injects its generated <style> into <head> at runtime"
+  ],
+  "animations": "Elements with [data-animate] inside .slide.is-active run @keyframes fadeUp, staggered by inline custom property --d (animation-delay: calc(var(--d) * 110ms)). Slide switch is an instant display toggle (no transition). Background blobs use the custom Tailwind animation animate-blob from tailwind.config; progress bar width transitions via Tailwind transition-all.",
+  "editTargets": [
+    {
+      "what": "change title 'KI im Arbeitsalltag' (second word is in a gradient span)",
+      "where": "slide 1",
+      "selectorHint": "section.slide:nth-of-type(1) h1"
+    },
+    {
+      "what": "change time '10:45' to '11:00' for block 'Praxis-Session'",
+      "where": "slide 2",
+      "selectorHint": "section.slide:nth-of-type(2) .grid > div:nth-child(3) p.font-display"
+    },
+    {
+      "what": "change '38 %' to '42 %' in the headline",
+      "where": "slide 3",
+      "selectorHint": "section.slide:nth-of-type(3) h2 span.text-coral"
+    },
+    {
+      "what": "change floating stat '4,1 Std.' to '4,5 Std.'",
+      "where": "slide 3",
+      "selectorHint": "section.slide:nth-of-type(3) .glass p.text-mint"
+    },
+    {
+      "what": "edit the multi-line example prompt inside the <pre> block (whitespace-sensitive, contains &amp;)",
+      "where": "slide 5",
+      "selectorHint": "section.slide:nth-of-type(5) pre:last-of-type"
+    },
+    {
+      "what": "change table badge 'Nur im Firmen-Account' to 'Erlaubt' and its colour classes",
+      "where": "slide 7",
+      "selectorHint": "table tbody tr:nth-child(2) td:last-child span"
+    },
+    {
+      "what": "swap the Unsplash photo for another image",
+      "where": "slide 3",
+      "selectorHint": "section.slide:nth-of-type(3) img[src*=\"unsplash\"]"
+    },
+    {
+      "what": "change brand colour brand.500 '#0ea5e9' in the inline tailwind.config script",
+      "where": "<head> tailwind.config",
+      "selectorHint": "script: tailwind.config.theme.extend.colors.brand"
+    }
+  ]
+}

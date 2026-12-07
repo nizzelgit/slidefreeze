@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>SVG drawing</title>
+<style>
+  body { margin: 0; font-family: Arial, sans-serif; }
+  svg { display: block; width: 960px; margin: 20px auto; background: #fafafa; }
+  .note { font-size: 12px; }
+</style>
+</head>
+<body>
+<svg id="fig" viewBox="0 0 480 240">
+  <g id="card" transform="translate(40,40)">
+    <rect id="card-bg" width="200" height="80" rx="3" fill="#eee" stroke="#999"/>
+    <text id="card-title" x="16" y="30" font-size="16">Von außen</text>
+    <text id="card-note" x="16" y="56" class="note">Gesichter &amp; Stimmen</text>
+  </g>
+  <path d="M250 80 L 400 80" stroke="#666" fill="none"/>
+</svg>
+<script>
+  // like a slide deck that uses Space to advance: typing a space must still reach the text box
+  document.addEventListener('keydown', function (e) { if (e.key === ' ') e.preventDefault(); });
+</script>
+</body>
+</html>

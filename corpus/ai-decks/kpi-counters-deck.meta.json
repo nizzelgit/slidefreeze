@@ -1,0 +1,66 @@
+{
+  "file": "kpi-counters-deck.html",
+  "framework": "none (vanilla HTML/CSS/JS in an IIFE; stacked .slide sections with one .active)",
+  "libraries": [
+    "Google Fonts (DM Sans, Outfit, JetBrains Mono) via fonts.googleapis.com/css2 (unversioned)"
+  ],
+  "slides": 7,
+  "navigation": "ArrowRight / Space / PageDown, button #next (\"›\"), or mouse wheel down",
+  "staticText": [
+    "Alpenglas Solar AG",
+    "Vier Zahlen, die das Quartal beschreiben",
+    "Vorjahr: 71,3 Mio. €",
+    "Photovoltaik-Module",
+    "Baubeginn Linie 4",
+    "1,40 € je Aktie"
+  ],
+  "scriptText": [
+    "Typewriter headline on slide 1: \"Rekordquartal bei Umsatz und Auftragseingang\" is NOT a text node in the HTML; it lives in the attribute data-typewriter of an empty <span> and is typed character by character with setInterval",
+    "Animated counters: every <span class=\"counter\" data-target=\"…\"> contains \"0\" in the HTML and is counted up with requestAnimationFrame to its data-target, formatted German style (data-decimals, comma decimal, optional data-separator): e.g. \"84,3\", \"14,6\", \"127\", \"1.842\", \"92\", \"97,4\", \"330\". Counters are reset to \"0\" when leaving a slide",
+    "Slide number \"01 / 07\" in #slideNum: static initial text, rewritten via textContent",
+    "Progress bar widths (.bar-fill[data-width]) and donut rings (.ring[data-percent] → style.strokeDashoffset) are set by JS; static labels/units next to them (\"Mio. €\", \"%\") are literal HTML"
+  ],
+  "animations": "Slide switch via CSS transition (opacity + scale) on .active. On entering a slide JS adds .in to each .reveal with an incremental inline transition-delay (i * 110 ms) for staggered card reveals; after 350 ms it starts the counters (rAF, easeOutQuart, 1.6 s), sets .bar-fill widths (CSS width transition 1.4 s) and SVG donut stroke-dashoffset (transition 1.6 s). The line chart on slide 3 draws itself with CSS @keyframes draw (stroke-dashoffset 1000 → 0) and the area fades in; the timeline progress line grows via width transition; the current timeline dot pings; the typewriter cursor blinks.",
+  "editTargets": [
+    {
+      "what": "change KPI 'Umsatz' from 84,3 to 86,1 Mio. € (data-target=\"84.3\", visible text is JS-animated)",
+      "where": "slide 2",
+      "selectorHint": ".slide:nth-of-type(2) .card:nth-child(1) .counter[data-target]"
+    },
+    {
+      "what": "change the typewriter headline 'Rekordquartal bei Umsatz und Auftragseingang'",
+      "where": "slide 1",
+      "selectorHint": "h1.typewriter span[data-typewriter] (attribute value)"
+    },
+    {
+      "what": "change static footnote 'Vorjahr: 71,3 Mio. €'",
+      "where": "slide 2",
+      "selectorHint": ".slide:nth-of-type(2) .card:nth-child(1) .kpi-foot"
+    },
+    {
+      "what": "change table cell 'Speichersysteme' Q3 value '21,5' to '22,0'",
+      "where": "slide 3",
+      "selectorHint": ".slide:nth-of-type(3) table tbody tr:nth-child(2) td:nth-child(2)"
+    },
+    {
+      "what": "change progress bar 'Umsatz (Ziel: 320 Mio. €)' from 75 % to 78 % (counter data-target and .bar-fill data-width must match)",
+      "where": "slide 4",
+      "selectorHint": ".bar-row:nth-child(1) .counter[data-target], .bar-row:nth-child(1) .bar-fill[data-width]"
+    },
+    {
+      "what": "change donut 'Kundenzufriedenheit' from 92 % to 94 % (ring data-percent + counter data-target)",
+      "where": "slide 5",
+      "selectorHint": ".donut-wrap:nth-child(1) .ring[data-percent], .donut-wrap:nth-child(1) .counter"
+    },
+    {
+      "what": "change timeline status of 'Probebetrieb' from 'Läuft' to 'Abgeschlossen' (class current → done)",
+      "where": "slide 6",
+      "selectorHint": ".tl-item.current, .tl-item.current .tl-status"
+    },
+    {
+      "what": "edit SVG chart data label '84,3' and axis label 'Q3/26'",
+      "where": "slide 3",
+      "selectorHint": "svg.chart-svg text"
+    }
+  ]
+}

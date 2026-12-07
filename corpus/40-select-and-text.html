@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Auswählen und Text bearbeiten: Muster aus generierten Decks</title>
+<style>
+  body { margin: 0; font: 15px/1.4 system-ui, sans-serif; color: #e8ecf4; background: #0e1320; }
+  #bg { position: fixed; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #101830, #1b2445); }
+  main { position: relative; width: 760px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; padding: 14px 20px; }
+  h1 { font-size: 24px; margin: 0; grid-column: 1 / 3; }
+  h2, h3 { font-size: 18px; margin: 0; }
+  p { margin: 0; }
+  .grad { color: #7cc4ff; }
+  .region .name { font-weight: 600; }
+  .track { height: 6px; background: #2a3458; border-radius: 3px; }
+  .fill { width: 60%; height: 6px; background: #7cc4ff; border-radius: 3px; }
+  .bar-value { display: block; font-weight: 700; }
+  .bar { height: 10px; width: 120px; background: #55d6a0; }
+  table { border-collapse: collapse; }
+  td { padding: 2px 8px; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #5a4410; color: #ffd27a; font-size: 12px; font-weight: 700; }
+  .pill { padding: 1px 8px; border: 1px solid #7cc4ff; border-radius: 6px; font-size: 12px; }
+  .btn { display: inline-block; padding: 6px 14px; border-radius: 8px; background: #7cc4ff; color: #0e1320; text-decoration: none; font-weight: 700; }
+  .who svg, .room svg { width: 14px; height: 14px; vertical-align: -2px; }
+  .word { display: inline-block; }
+  .line { display: block; }
+  .kpi-value { font-size: 22px; font-weight: 800; }
+  .kpi-label { font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: #9aa6c4; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  .agenda { display: flex; justify-content: space-between; }
+  .time { color: #9aa6c4; }
+  pre { margin: 0; font: 13px/1.4 ui-monospace, Consolas, monospace; }
+  #prompt { white-space: pre-wrap; background: #0a0e18; padding: 6px 10px; border-radius: 6px; }
+  .code { background: #0a0e18; padding: 6px 10px; border-radius: 6px; }
+  .code-title { color: #9aa6c4; font-size: 11px; }
+  .hl-number { color: #ffb86c; }
+  .notes { display: none; }
+  .fade-in { opacity: 0; }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<main>
+  <h1 id="title">
+      Mehr Zeit im <span class="grad" id="grad">Arbeitsalltag</span>
+    </h1>
+
+  <div class="region" id="region"><span class="name" id="rname">Hamburg / Nord</span> <span class="val" id="rval">17,9 Mio.</span><div class="track"><div class="fill"></div></div></div>
+  <div class="bar-group" id="bargroup"><span class="bar-value" id="barval">72,0</span><div class="bar"></div></div>
+
+  <table><tr><td id="cell"><span class="badge" id="badge">Nur im Firmen-Account</span></td><td id="cell2"><span class="pill" id="pill">Beta</span></td></tr></table>
+  <div class="milestone" id="milestone"><time id="when" datetime="2027-01-15">15 Jan 2027</time><h3>Launch</h3><p>Go live.</p></div>
+
+  <section id="cta-sec"><h3>Nächster Schritt</h3><a class="btn" id="cta" href="#beschluss">Beschlussvorlage öffnen</a></section>
+  <p id="para">Ein <b id="bold">fetter</b> Begriff und <a id="link" href="#x">ein Link</a> im Satz.</p>
+
+  <span class="who" id="who"><i data-icon="user"></i> Moderation: Selin Kaya</span>
+  <span class="room" id="room"><i data-swap="pin"></i> Raum 4.12</span>
+
+  <h2 id="split" data-split>Wachstum auf ganzer Linie</h2>
+  <blockquote id="quote" data-lines>Energie kostet mehr. Ihr Dach kann helfen.</blockquote>
+
+  <div class="kpi" id="kpi"><div class="kpi-value" id="kv"><span class="count" id="count" data-target="48.6">0</span> Mio. €</div><div class="kpi-label" id="short">EBIT-Marge</div></div>
+  <div class="metric" id="metric"><div class="value" id="lone" data-count="11300">0</div><h3 id="typed"><span data-typewriter="Rekordquartal bei Umsatz"></span></h3></div>
+
+  <ul><li class="agenda" id="agenda">Umsatz nach Region <span class="time" id="dur">10 min</span></li></ul>
+  <div class="homework" id="hw">Train the model on the housing dataset.
+      </div>
+
+  <pre id="prompt">Schreibe eine Mail.
+Vorschlag für Donnerstag.</pre>
+  <pre class="code" id="codeblock"><div class="code-title">train.py</div><code id="code">opt = SGD(lr=0.01, momentum=0.9)</code></pre>
+
+  <svg id="draw" viewBox="0 0 300 60" width="300" height="60"><text id="svglabel" x="20" y="35" font-size="16" fill="#ffffff">Event Streaming</text><path id="wire" d="M0 30 H300" stroke="#66ccff" stroke-width="16" fill="none" opacity="0.35"/></svg>
+  <p class="fade-in" id="faded">+27 % mehr Abschlüsse</p>
+
+  <aside class="notes" id="notes">Begrüßung, kurz auf die Agenda verweisen.</aside>
+</main>
+<script>
+  // icon placeholders become <svg> (as lucide does: the attributes move over to the new element)
+  document.querySelectorAll('i[data-icon]').forEach(function (i) {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    for (var k = 0; k < i.attributes.length; k++) svg.setAttribute(i.attributes[k].name, i.attributes[k].value);
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.innerHTML = '<circle cx="12" cy="8" r="4" fill="currentColor"></circle><path d="M4 22a8 8 0 0 1 16 0" fill="currentColor"></path>';
+    i.parentNode.replaceChild(svg, i);
+  });
+  // ... or a fresh element without any of the old attributes
+  document.querySelectorAll('i[data-swap]').forEach(function (i) {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.innerHTML = '<circle cx="12" cy="10" r="5" fill="currentColor"></circle>';
+    i.parentNode.replaceChild(svg, i);
+  });
+  // headline split into word spans for a stagger animation
+  document.querySelectorAll('[data-split]').forEach(function (h) {
+    var words = h.textContent.trim().split(/\s+/);
+    h.innerHTML = words.map(function (w) { return '<span class="word"><span>' + w + '</span></span>'; }).join(' ');
+  });
+  // quote split into one block per sentence
+  document.querySelectorAll('[data-lines]').forEach(function (q) {
+    var parts = q.textContent.trim().split(/(?<=\.)\s+/);
+    q.innerHTML = parts.map(function (s) { return '<div class="line">' + s + '</div>'; }).join('');
+  });
+  // counters run when the deck shows their slide (never in this file on its own)
+  document.addEventListener('deck:show', function () {
+    document.querySelectorAll('.count').forEach(function (el) { el.textContent = String(parseFloat(el.dataset.target)).replace('.', ','); });
+    document.querySelectorAll('[data-count]').forEach(function (el) { el.textContent = Number(el.getAttribute('data-count')).toLocaleString('en-US'); });
+  });
+  // typewriter
+  document.querySelectorAll('[data-typewriter]').forEach(function (el) {
+    var text = el.getAttribute('data-typewriter'), n = 0;
+    (function tick() { el.textContent = text.slice(0, ++n); if (n < text.length) setTimeout(tick, 20); })();
+  });
+  // a tiny highlighter: numbers get a coloured span
+  document.querySelectorAll('pre.code code').forEach(function (c) {
+    c.innerHTML = c.textContent.replace(/\d+\.\d+/g, function (m) { return '<span class="hl-number">' + m + '</span>'; });
+  });
+</script>
+</body>
+</html>

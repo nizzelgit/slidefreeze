@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slides drawn from data</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: sans-serif; }
+  #stage { padding: 60px; }
+  #dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: #bbb; margin: 0 3px; }
+  #dots button.on { background: #36c; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="bar"><span id="pos">1 / 4</span> <span id="dots"></span> <button id="nextBtn">Next</button></div>
+<script>
+// only the current slide exists in the DOM; the dots are made by the script and have no element in the file
+(function () {
+  var data = [
+    { title: 'Welcome', text: 'Slide one' },
+    { title: 'Team', text: 'Slide two' },
+    { title: 'Plan', text: 'Slide three' },
+    { title: 'Questions', text: 'Slide four' },
+  ];
+  var index = 0, isAnimating = false;
+  var stage = document.getElementById('stage'), dots = document.getElementById('dots');
+  data.forEach(function (_, i) {
+    var b = document.createElement('button');
+    b.addEventListener('click', function () { go(i); });
+    dots.appendChild(b);
+  });
+  function render() {
+    stage.innerHTML = '<h1 class="title">' + data[index].title + '</h1><p>' + data[index].text + '</p>';
+    document.getElementById('pos').textContent = (index + 1) + ' / ' + data.length;
+    Array.prototype.forEach.call(dots.children, function (b, i) { b.classList.toggle('on', i === index); });
+  }
+  function go(n) {
+    if (isAnimating || n < 0 || n >= data.length || n === index) return;
+    isAnimating = true;
+    index = n;
+    render();
+    setTimeout(function () { isAnimating = false; }, 350);
+  }
+  document.getElementById('nextBtn').addEventListener('click', function () { go(index + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') go(index + 1);
+    if (e.key === 'ArrowLeft') go(index - 1);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

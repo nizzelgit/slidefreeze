@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Images bound by a template framework</title>
+<style>
+  body { font-family: sans-serif; margin: 24px; }
+  img { display: block; margin: 12px 0; }
+</style>
+</head>
+<body>
+  <div id="app">
+    <h1>Bound images</h1>
+    <img id="bound" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" :src="cover" alt="Bound" width="40" height="40">
+    <img id="computed" v-bind:src="logo" alt="Computed" width="40" height="40">
+    <div class="row" v-for="item in items">
+      <img id="loop" :src="item.src" alt="Loop" width="40" height="40">
+    </div>
+  </div>
+  <script>
+    // A stand-in for Vue / Alpine (offline): every :src / v-bind:src / x-bind:src is read from the data object.
+    var RED = '%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22red%22/%3E%3C/svg%3E';
+    var data = {
+      cover: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22blue%22/%3E%3C/svg%3E',
+      logo: 'data:image/svg+xml,' + RED,
+      items: [{ src: 'data:image/svg+xml,' + RED }]
+    };
+    function read(path, scope) {
+      return path.split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, scope);
+    }
+    var imgs = document.querySelectorAll('#app img');
+    for (var i = 0; i < imgs.length; i++) {
+      var expr = imgs[i].getAttribute(':src') || imgs[i].getAttribute('v-bind:src') || imgs[i].getAttribute('x-bind:src');
+      var scope = Object.create(data);
+      scope.item = data.items[0];
+      if (expr) imgs[i].setAttribute('src', read(expr, scope));
+    }
+  </script>
+</body>
+</html>

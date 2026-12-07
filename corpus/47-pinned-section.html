@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A pinned section (GSAP ScrollTrigger pin, offline stub)</title>
+<style>
+  html, body { margin: 0; font-family: sans-serif; }
+  section { height: 600px; padding: 40px; box-sizing: border-box; }
+  section:nth-of-type(odd) { background: #eef; }
+</style>
+</head>
+<body>
+<section id="a"><h2>Opening</h2></section>
+<section id="b"><h2>Pinned story</h2><p id="progress">0</p></section>
+<section id="c"><h2>Results</h2></section>
+<section id="d"><h2>Closing</h2></section>
+<script>
+// what ScrollTrigger's pin does: the section is wrapped in div.pin-spacer that is taller by the scroll distance of the pin;
+// while the pin runs (and after it) the section is moved down inside the spacer by the distance scrolled so far
+(function () {
+  var PIN = 900;
+  var sec = document.getElementById('b');
+  var spacer = document.createElement('div');
+  spacer.className = 'pin-spacer';
+  spacer.style.cssText = 'height:' + (600 + PIN) + 'px;box-sizing:border-box;padding-bottom:' + PIN + 'px';
+  sec.parentNode.insertBefore(spacer, sec);
+  spacer.appendChild(sec);
+  function sync() {
+    var top = spacer.getBoundingClientRect().top + window.scrollY;
+    var run = Math.max(0, Math.min(PIN, window.scrollY - top));
+    sec.style.transform = 'translate(0px, ' + run + 'px)';
+    document.getElementById('progress').textContent = String(Math.round(100 * run / PIN));
+  }
+  window.addEventListener('scroll', sync);
+  sync();
+})();
+</script>
+</body>
+</html>

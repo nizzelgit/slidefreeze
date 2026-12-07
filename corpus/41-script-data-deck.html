@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Data-driven deck</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 24px; }
+  #stage { border: 1px solid #ccd; border-radius: 8px; padding: 16px; min-height: 150px; }
+  #stage h1 span { color: #2f7bff; }
+  .section { float: right; font-size: 12px; text-transform: uppercase; }
+  .row { display: flex; gap: 24px; margin-top: 16px; align-items: center; }
+  .typewriter { min-height: 1.2em; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<button id="next">Next</button>
+<p class="footer"><span id="where"></span> · <span id="cur">1</span> / <span id="total">0</span></p>
+
+<h2 class="typewriter"><span data-typewriter="Rekordquartal bei Umsatz und Auftragseingang"></span></h2>
+
+<div id="app" x-data="{ deadline: '31. Januar 2027', seats: 64 }">
+  <p class="lead">Bitte bis <strong x-text="deadline"></strong> im Lernportal abschließen (10 Fragen, 8 richtig).</p>
+  <p class="total">Für 64 Plätze: <strong id="sum"></strong> pro Jahr.</p>
+</div>
+
+<div class="row">
+  <svg id="bars" width="320" height="70" viewBox="0 0 320 70"></svg>
+  <canvas id="chart" width="260" height="70"></canvas>
+  <button id="more">More</button>
+  <div id="late"></div>
+</div>
+
+<script>
+  const slides = [
+    {
+      section: 'Intro',
+      title: 'Welcome to <span>Halcyon</span>',
+      bullets: ['<strong>Write it down.</strong> Decisions live in documents.', 'Ship small &amp; often.'],
+    },
+    {
+      section: 'About us',
+      title: 'Who we are',
+      bullets: ['Founded in Lisbon', 'Remote first'],
+    },
+    {
+      section: 'About us',
+      title: 'How we work',
+      bullets: ['Four day week', 'Written culture'],
+    },
+  ];
+  const regions = [{ name: 'Bayern', mwp: 11.8 }, { name: 'Hessen', mwp: 4.2 }];
+  const chartLabels = ['Speicher & Wallbox', 'Dach'];
+
+  const start = parseInt(location.hash.replace('#', ''), 10) || 0;
+  let current = Math.min(start, slides.length - 1);
+  const stage = document.getElementById('stage');
+
+  function render() {
+    const s = slides[current];
+    stage.innerHTML = `<div class="section">${s.section}</div><h1>${s.title}</h1><ul>${s.bullets.map((b) => `<li>${b}</li>`).join('')}</ul><p class="note">Internal use only</p>`;
+    document.getElementById('cur').textContent = current + 1;
+    document.getElementById('where').textContent = s.section;
+  }
+  document.getElementById('next').addEventListener('click', () => { current = (current + 1) % slides.length; render(); });
+  render();
+
+  // a total that is calculated, not written anywhere
+  const steps = 'abcdefghij'.split('');
+  document.getElementById('total').textContent = steps.length;
+
+  // typewriter headline: the text comes from the attribute
+  document.querySelectorAll('[data-typewriter]').forEach((el) => { el.textContent = el.dataset.typewriter; });
+
+  // stand-in for Alpine: fills x-text from the x-data object
+  const data = document.getElementById('app').getAttribute('x-data');
+  document.querySelectorAll('#app [x-text]').forEach((el) => {
+    const m = new RegExp(el.getAttribute('x-text') + ":\\s*(?:'([^']*)'|(\\d+))").exec(data);
+    if (m) el.textContent = m[1] || m[2];
+  });
+  document.getElementById('sum').textContent = '$' + (59 * 64 * 12).toLocaleString('en-US');
+
+  // D3-like value labels with a decimal comma
+  const NS = 'http://www.w3.org/2000/svg';
+  regions.forEach((r, i) => {
+    const t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', 12 + i * 150);
+    t.setAttribute('y', 30);
+    t.setAttribute('class', 'value');
+    t.textContent = r.mwp.toFixed(1).replace('.', ',');
+    document.getElementById('bars').appendChild(t);
+    const n = document.createElementNS(NS, 'text');
+    n.setAttribute('x', 12 + i * 150);
+    n.setAttribute('y', 55);
+    n.textContent = r.name;
+    document.getElementById('bars').appendChild(n);
+  });
+
+  // chart labels painted on a canvas: pixels only
+  const ctx = document.getElementById('chart').getContext('2d');
+  ctx.font = '14px sans-serif';
+  chartLabels.forEach((l, i) => ctx.fillText(l, 6, 24 + i * 24));
+
+  // elements that appear only when the running page is used
+  document.getElementById('more').addEventListener('click', () => {
+    for (let i = 0; i < 3; i++) document.getElementById('late').appendChild(document.createElement('i'));
+  });
+</script>
+</body>
+</html>

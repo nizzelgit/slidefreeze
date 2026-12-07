@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>impress.js API (stub)</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: sans-serif; }
+  #impress { position: absolute; left: 50%; top: 50%; }
+  .step { position: absolute; width: 600px; height: 300px; margin: -150px 0 0 -300px; opacity: .2; }
+  .step.active { opacity: 1; }
+  .substep { opacity: 0; }
+  .substep.substep-visible { opacity: 1; }
+</style>
+</head>
+<body class="impress-not-supported">
+<div id="impress">
+  <div id="one" class="step" data-x="0" data-y="0"><h1 id="i1">First step</h1></div>
+  <div id="two" class="step" data-x="1500" data-y="0"><h1 id="i2">Second step</h1><p class="substep" id="s1">Later one</p><p class="substep" id="s2">Later two</p></div>
+  <div id="three" class="step" data-x="3000" data-y="2000"><h1 id="i3">Third step</h1></div>
+</div>
+<script>
+// a stand-in for impress.js: steps sit far apart on a canvas that the API moves; only impress().goto() changes the step
+(function () {
+  var root = document.getElementById('impress');
+  var steps = Array.prototype.slice.call(root.querySelectorAll('.step'));
+  var current = null, gotos = [];
+  steps.forEach(function (s) { s.style.left = s.getAttribute('data-x') + 'px'; s.style.top = s.getAttribute('data-y') + 'px'; });
+  var api = {
+    init: function () { document.body.classList.remove('impress-not-supported'); document.body.classList.add('impress-enabled'); api.goto(steps[0]); },
+    goto: function (el) {
+      if (typeof el === 'number') el = steps[el];
+      if (!el) return false;
+      gotos.push(el.id);
+      steps.forEach(function (s) { s.classList.toggle('active', s === el); s.classList.toggle('present', s === el); });
+      root.style.transform = 'translate(' + -el.getAttribute('data-x') + 'px,' + -el.getAttribute('data-y') + 'px)';
+      current = el;
+      return el;
+    },
+    next: function () { return api.goto(steps[(steps.indexOf(current) + 1) % steps.length]); },
+    gotos: gotos,
+  };
+  window.impress = function () { return api; };
+  api.init();
+})();
+</script>
+</body>
+</html>

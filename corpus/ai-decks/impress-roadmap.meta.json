@@ -1,0 +1,66 @@
+{
+  "file": "impress-roadmap.html",
+  "framework": "impress.js",
+  "libraries": [
+    "impress.js@2.0.0 (jsdelivr gh: impress/impress.js@2.0.0/js/impress.js, includes bundled plugins: navigation, progress, toolbar, help, substep, mouse-timeout ...)",
+    "Google Fonts: Sora, DM Sans"
+  ],
+  "slides": 9,
+  "navigation": "ArrowRight / Space / PageDown = next step (on step #q2 it first reveals 3 .substep items); ArrowLeft = previous; \"o\" key jumps to the overview step; clicking a step goes to it; toolbar (prev / select / next / autoplay) bottom right; hash #/step-id.",
+  "staticText": [
+    "Atlas Platform",
+    "Live Tracking 2.0",
+    "Predictive ETA",
+    "Where we want to be in December 2027",
+    "Position updates every 15 seconds"
+  ],
+  "scriptText": [
+    "Progress text \"1/9\" bottom left (.impress-progress) and the progress bar width: impress.js progress plugin",
+    "Toolbar buttons \"<\", \">\", autoplay button and the <select> with step ids: impress.js navigation-ui / autoplay plugins inject them into #impress-toolbar",
+    "Help popup (\"Left & Right – Previous & Next step\" ...) in #impress-help: impress.js help plugin, shown for a few seconds after load",
+    "document.title is rewritten on every impress:stepenter by the inline script"
+  ],
+  "animations": "impress.js moves/rotates/scales the 3D canvas between steps with CSS transforms and transitions (data-transition-duration 1100 ms, perspective 1200). Steps fade from opacity .18 to 1 via .active. Elements with class \"rise\" slide up via CSS transitions when their step gets .active (staggered delays); .substep items on #q2 fade in on .substep-visible; CSS keyframes \"pulse\" (first KPI card while active) and \"twinkle\" (star field on body::before, infinite from load).",
+  "editTargets": [
+    {
+      "what": "change KPI 'Active customers' target from 3,400 to 3,600 and 'today: 2,150'",
+      "where": "step #targets",
+      "selectorHint": "#targets .kpi:nth-child(2) .value"
+    },
+    {
+      "what": "rename the Q3 release 'Carrier Marketplace' and edit its first bullet",
+      "where": "step #q3",
+      "selectorHint": "#q3 h2, #q3 ul.features li:first-child"
+    },
+    {
+      "what": "change the GA date chip '17 March 2027' to '24 March 2027'",
+      "where": "step #q1",
+      "selectorHint": "#q1 .meta-row .chip:last-child strong"
+    },
+    {
+      "what": "move/rotate a step in 3D space (edit data-x / data-y / data-rotate attributes)",
+      "where": "step #q2",
+      "selectorHint": "#q2[data-x][data-rotate]"
+    },
+    {
+      "what": "change the budget chip '€6.8M' to '€7.2M'",
+      "where": "step #vision",
+      "selectorHint": "#vision .chip:nth-child(3) strong"
+    },
+    {
+      "what": "edit the layer label 'Event Streaming' inside the inline SVG diagram",
+      "where": "step #foundation",
+      "selectorHint": "#foundation svg text:nth-of-type(2)"
+    },
+    {
+      "what": "change the primary colour variable --primary (#5b8def) or the card radius --radius",
+      "where": ":root in <style>",
+      "selectorHint": ":root { --primary; --radius }"
+    },
+    {
+      "what": "edit the byline 'Meridian Freight Systems · Product Management · December 2026'",
+      "where": "step #title",
+      "selectorHint": "#title .byline"
+    }
+  ]
+}

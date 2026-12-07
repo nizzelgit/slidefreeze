@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumen CRM — Sales Pitch for Brightwater Dental Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/vue@3.4.38/dist/vue.global.prod.js"></script>
+  <style>
+    :root {
+      --color-bg: #fffdf8;
+      --color-surface: #ffffff;
+      --color-text: #1f1b2e;
+      --color-muted: #6f6a80;
+      --color-primary: #ff5c35;
+      --color-primary-dark: #d9431f;
+      --color-secondary: #2b2540;
+      --color-highlight: #ffe9a8;
+      --color-border: #ece7dc;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-bg);
+      color: var(--color-text);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    [v-cloak] { display: none; }
+
+    /* ===== Static header ===== */
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 44px;
+      border-bottom: 1px solid var(--color-border);
+      background: var(--color-surface);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: conic-gradient(from 210deg, var(--color-primary), #ffb347, var(--color-primary));
+    }
+    .site-header .meta { font-size: 13px; color: var(--color-muted); }
+    .site-header .meta strong { color: var(--color-text); }
+
+    /* ===== App ===== */
+    #app { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; }
+    .viewport { flex: 1; position: relative; overflow: hidden; }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 40px 88px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .slide--cover { background: var(--color-secondary); color: #fff; }
+    .slide--cover .eyebrow { color: #ffb347; }
+    .slide--cover .subtitle { color: #c9c4dc; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      margin: 0 0 16px;
+    }
+    h1 { font-size: clamp(42px, 5.4vw, 76px); line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 20px; font-weight: 800; }
+    h2 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 28px; font-weight: 800; max-width: 900px; }
+    .subtitle { font-size: 20px; line-height: 1.55; color: var(--color-muted); max-width: 680px; margin: 0; }
+    mark { background: var(--color-highlight); padding: 0 6px; border-radius: 6px; color: inherit; }
+
+    .cover-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; }
+    .cover-grid img { width: 100%; border-radius: 24px; box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6); }
+
+    .bullets { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; max-width: 860px; }
+    .bullets li {
+      position: relative;
+      padding: 18px 22px 18px 58px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      font-size: 19px;
+      line-height: 1.45;
+    }
+    .bullets li::before {
+      content: attr(data-index);
+      position: absolute; left: 18px; top: 16px;
+      width: 28px; height: 28px; border-radius: 9px;
+      background: var(--color-primary); color: #fff;
+      font-size: 13px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .stat { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 20px; padding: 28px; }
+    .stat-value { font-size: 54px; font-weight: 800; letter-spacing: -0.03em; color: var(--color-primary); line-height: 1; }
+    .stat-label { font-weight: 700; margin: 12px 0 6px; font-size: 18px; }
+    .stat-note { color: var(--color-muted); font-size: 15px; line-height: 1.5; margin: 0; }
+
+    .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 28px; }
+    .feature { display: flex; gap: 16px; align-items: flex-start; }
+    .feature-icon {
+      flex: none; width: 48px; height: 48px; border-radius: 14px;
+      background: var(--color-highlight); font-size: 24px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .feature h3 { margin: 0 0 4px; font-size: 19px; }
+    .feature p { margin: 0; color: var(--color-muted); line-height: 1.5; }
+
+    .quote { max-width: 900px; }
+    .quote blockquote { margin: 0 0 24px; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; }
+    .quote blockquote::before { content: "“"; color: var(--color-primary); }
+    .quote blockquote::after { content: "”"; color: var(--color-primary); }
+    .quote-author { display: flex; align-items: center; gap: 14px; }
+    .avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--color-secondary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+    .quote-author span { display: block; color: var(--color-muted); font-size: 15px; }
+
+    .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+    .plan { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 22px; padding: 26px; display: flex; flex-direction: column; }
+    .plan.is-featured { border: 2px solid var(--color-primary); box-shadow: 0 24px 48px -28px rgba(255, 92, 53, 0.7); transform: translateY(-8px); }
+    .plan-name { font-weight: 800; font-size: 20px; display: flex; justify-content: space-between; align-items: center; }
+    .plan-badge { font-size: 11px; background: var(--color-primary); color: #fff; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .plan-price { font-size: 42px; font-weight: 800; margin: 14px 0 2px; letter-spacing: -0.02em; }
+    .plan-price small { font-size: 15px; color: var(--color-muted); font-weight: 500; }
+    .plan ul { padding-left: 18px; margin: 14px 0 0; color: var(--color-muted); line-height: 1.8; }
+
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-top: 30px; padding: 16px 28px; border-radius: 999px;
+      background: var(--color-primary); color: #fff; font-weight: 700; font-size: 18px;
+      text-decoration: none; align-self: flex-start;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .cta-btn:hover { background: var(--color-primary-dark); transform: translateY(-2px); }
+
+    /* ===== Controls ===== */
+    .controls {
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      padding: 14px 44px;
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+    }
+    .controls button.arrow {
+      font: inherit; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--color-border); background: var(--color-bg);
+      padding: 9px 18px; border-radius: 999px; color: var(--color-text);
+      transition: all 0.2s;
+    }
+    .controls button.arrow:hover:not(:disabled) { border-color: var(--color-primary); color: var(--color-primary); }
+    .controls button.arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+    .dots { display: flex; gap: 8px; }
+    .dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: none; background: var(--color-border); cursor: pointer; transition: all 0.3s var(--ease-out); }
+    .dots button.active { background: var(--color-primary); width: 28px; border-radius: 999px; }
+    .page { font-family: var(--font-mono); font-size: 13px; color: var(--color-muted); min-width: 56px; text-align: center; }
+
+    /* ===== Vue transitions ===== */
+    .slide-enter-active { transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
+    .slide-leave-active { transition: opacity 0.3s ease, transform 0.3s ease; }
+    .slide-enter-from { opacity: 0; transform: translateX(60px); }
+    .slide-leave-to { opacity: 0; transform: translateX(-40px); }
+    .back .slide-enter-from { transform: translateX(-60px); }
+    .back .slide-leave-to { transform: translateX(40px); }
+
+    .pop-enter-active { transition: all 0.5s var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms + 200ms); }
+    .pop-enter-from { opacity: 0; transform: translateY(18px); }
+
+    /* ===== Static footer ===== */
+    .site-footer {
+      display: flex; justify-content: space-between;
+      padding: 10px 44px;
+      font-size: 12px; color: var(--color-muted);
+      background: var(--color-bg);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="brand"><span class="brand-mark"></span>Lumen CRM</div>
+    <div class="meta">Prepared for <strong>Brightwater Dental Group</strong> · 14 November 2026</div>
+  </header>
+
+  <div id="app" v-cloak>
+    <div class="viewport" :class="{ back: direction === 'back' }">
+      <template v-for="(slide, index) in slides" :key="slide.id">
+        <transition name="slide">
+          <section v-if="index === current" class="slide" :class="'slide--' + slide.type" :data-slide="slide.id">
+
+            <!-- cover -->
+            <div v-if="slide.type === 'cover'" class="cover-grid">
+              <div>
+                <p class="eyebrow">{{ slide.eyebrow }}</p>
+                <h1>{{ slide.title }}</h1>
+                <p class="subtitle">{{ slide.subtitle }}</p>
+              </div>
+              <img :src="coverImage" alt="Abstract dashboard illustration" width="480" height="360">
+            </div>
+
+            <!-- bullets -->
+            <template v-else-if="slide.type === 'bullets'">
+              <p class="eyebrow">{{ slide.eyebrow }}</p>
+              <h2>{{ slide.title }}</h2>
+              <transition-group tag="ul" class="bullets" name="pop" appear>
+                <li v-for="(item, i) in slide.items" :key="item" :data-index="i + 1" :style="{ '--i': i }">{{ item }}</li>
+              </transition-group>
+            </template>
+
+            <!-- stats -->
+            <template v-else-if="slide.type === 'stats'">
+              <p class="eyebrow">{{ slide.eyebrow }}</p>
+              <h2>Practices on Lumen see results in the <mark>first 90 days</mark></h2>
+              <div class="stats">
+                <div class="stat" v-for="stat in slide.stats" :key="stat.label">
+                  <div class="stat-value">{{ stat.value }}</div>
+                  <div class="stat-label">{{ stat.label }}</div>
+                  <p class="stat-note">{{ stat.note }}</p>
+                </div>
+              </div>
+            </template>
+
+            <!-- features -->
+            <template v-else-if="slide.type === 'features'">
+              <p class="eyebrow">{{ slide.eyebrow }}</p>
+              <h2>{{ slide.title }}</h2>
+              <div class="features">
+                <div class="feature" v-for="f in slide.features" :key="f.title">
+                  <div class="feature-icon">{{ f.icon }}</div>
+                  <div>
+                    <h3>{{ f.title }}</h3>
+                    <p>{{ f.text }}</p>
+                  </div>
+                </div>
+              </div>
+            </template>
+
+            <!-- quote -->
+            <div v-else-if="slide.type === 'quote'" class="quote">
+              <p class="eyebrow">{{ slide.eyebrow }}</p>
+              <blockquote>{{ slide.quote }}</blockquote>
+              <div class="quote-author">
+                <div class="avatar">{{ initials(slide.author) }}</div>
+                <div><strong>{{ slide.author }}</strong><span>{{ slide.role }}</span></div>
+              </div>
+            </div>
+
+            <!-- pricing -->
+            <template v-else-if="slide.type === 'pricing'">
+              <p class="eyebrow">{{ slide.eyebrow }}</p>
+              <h2>{{ slide.title }}</h2>
+              <div class="pricing">
+                <div class="plan" v-for="plan in slide.plans" :key="plan.name" :class="{ 'is-featured': plan.featured }">
+                  <div class="plan-name">{{ plan.name }} <span v-if="plan.featured" class="plan-badge">Recommended</span></div>
+                  <div class="plan-price">${{ plan.price }} <small>/ seat / month</small></div>
+                  <ul>
+                    <li v-for="perk in plan.perks" :key="perk">{{ perk }}</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="subtitle" style="margin-top: 22px;">For 64 seats on Growth: <strong>${{ annualTotal.toLocaleString('en-US') }}</strong> per year, billed annually.</p>
+            </template>
+
+            <!-- cta -->
+            <template v-else-if="slide.type === 'cta'">
+              <p class="eyebrow">Next steps</p>
+              <h1>Let's start with a 30-day pilot.</h1>
+              <p class="subtitle">Two locations, full data migration, no commitment. Kick-off possible in the week of {{ slide.kickoff }}.</p>
+              <a class="cta-btn" href="mailto:jordan.reyes@lumencrm.example">Book the pilot →</a>
+            </template>
+
+          </section>
+        </transition>
+      </template>
+    </div>
+
+    <nav class="controls">
+      <button class="arrow" @click="prev" :disabled="current === 0">← Back</button>
+      <div class="dots">
+        <button v-for="(slide, index) in slides" :key="slide.id" :class="{ active: index === current }" :aria-label="'Slide ' + (index + 1)" @click="goTo(index)"></button>
+      </div>
+      <span class="page">{{ current + 1 }} / {{ slides.length }}</span>
+      <button class="arrow" @click="next" :disabled="current === slides.length - 1">Next →</button>
+    </nav>
+  </div>
+
+  <footer class="site-footer">
+    <span>© 2026 Lumen Software, Inc. · Confidential</span>
+    <span>Jordan Reyes, Senior Account Executive · +1 (415) 555-0142</span>
+  </footer>
+
+  <script>
+    const { createApp } = Vue;
+
+    const COVER_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5c35"/><stop offset="1" stop-color="#ffb347"/></linearGradient></defs><rect width="480" height="360" rx="24" fill="#3a3356"/><rect x="28" y="28" width="424" height="44" rx="12" fill="#4a4270"/><circle cx="54" cy="50" r="8" fill="#ff5c35"/><rect x="74" y="44" width="120" height="12" rx="6" fill="#6f6796"/><rect x="28" y="92" width="200" height="110" rx="14" fill="#4a4270"/><text x="46" y="128" font-family="sans-serif" font-size="14" fill="#c9c4dc">Booked revenue</text><text x="46" y="172" font-family="sans-serif" font-weight="800" font-size="36" fill="#fff">$482k</text><rect x="252" y="92" width="200" height="110" rx="14" fill="url(#g)"/><text x="270" y="128" font-family="sans-serif" font-size="14" fill="#fff">No-show rate</text><text x="270" y="172" font-family="sans-serif" font-weight="800" font-size="36" fill="#fff">4.1%</text><rect x="28" y="222" width="424" height="110" rx="14" fill="#4a4270"/><polyline points="48,310 108,286 168,294 228,262 288,270 348,240 432,236" fill="none" stroke="#ffb347" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+    createApp({
+      data() {
+        return {
+          current: 0,
+          direction: 'forward',
+          coverImage: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(COVER_SVG),
+          slides: [
+            {
+              id: 'cover',
+              type: 'cover',
+              eyebrow: 'Proposal · Multi-location rollout',
+              title: 'Fewer empty chairs. Happier patients.',
+              subtitle: 'How Lumen CRM helps Brightwater Dental fill its schedule across all 12 locations.',
+            },
+            {
+              id: 'problem',
+              type: 'bullets',
+              eyebrow: 'What we heard from you',
+              title: 'Three problems are costing you roughly $1.3M a year',
+              items: [
+                'No-show rate of 11.8% — almost double the industry benchmark',
+                'Front desks spend 14 hours per week on manual reminder calls',
+                'Patient data lives in four systems that do not talk to each other',
+                'Marketing cannot see which campaigns actually bring new patients',
+              ],
+            },
+            {
+              id: 'results',
+              type: 'stats',
+              eyebrow: 'Proof',
+              stats: [
+                { value: '−38%', label: 'No-shows', note: 'Median across 210 dental practices after one quarter.' },
+                { value: '11 h', label: 'Saved per front desk / week', note: 'Automated reminders, confirmations and recalls.' },
+                { value: '4.7×', label: 'Return on investment', note: 'Based on recovered chair time in year one.' },
+              ],
+            },
+            {
+              id: 'features',
+              type: 'features',
+              eyebrow: 'The platform',
+              title: 'Everything your teams need in one place',
+              features: [
+                { icon: '📅', title: 'Smart scheduling', text: 'Fills cancellations automatically from the waitlist.' },
+                { icon: '💬', title: 'Two-way messaging', text: 'SMS, email and WhatsApp with templates per location.' },
+                { icon: '📊', title: 'Group reporting', text: 'Compare locations, providers and campaigns in real time.' },
+                { icon: '🔒', title: 'HIPAA compliant', text: 'BAA included, data encrypted at rest and in transit.' },
+              ],
+            },
+            {
+              id: 'quote',
+              type: 'quote',
+              eyebrow: 'Customer voice',
+              quote: 'We recovered 23 chair hours per week in the first two months. The front desk finally has time for the patients standing in front of them.',
+              author: 'Priya Nair',
+              role: 'COO, Harborview Dental Partners (9 locations)',
+            },
+            {
+              id: 'pricing',
+              type: 'pricing',
+              eyebrow: 'Investment',
+              title: 'Simple pricing that scales with you',
+              plans: [
+                { name: 'Starter', price: 39, perks: ['Scheduling & reminders', 'Email support', '1 location'] },
+                { name: 'Growth', price: 59, featured: true, perks: ['Everything in Starter', 'Group reporting', 'Unlimited locations', 'Dedicated onboarding'] },
+                { name: 'Enterprise', price: 89, perks: ['Everything in Growth', 'SSO & audit log', 'Custom integrations'] },
+              ],
+            },
+            {
+              id: 'cta',
+              type: 'cta',
+              kickoff: 'January 11',
+            },
+          ],
+        };
+      },
+      computed: {
+        annualTotal() {
+          const growth = this.slides.find((s) => s.id === 'pricing').plans.find((p) => p.featured);
+          return growth.price * 64 * 12;
+        },
+      },
+      methods: {
+        next() {
+          if (this.current < this.slides.length - 1) {
+            this.direction = 'forward';
+            this.current++;
+          }
+        },
+        prev() {
+          if (this.current > 0) {
+            this.direction = 'back';
+            this.current--;
+          }
+        },
+        goTo(index) {
+          this.direction = index < this.current ? 'back' : 'forward';
+          this.current = index;
+        },
+        initials(name) {
+          return name.split(' ').map((part) => part[0]).join('');
+        },
+        onKeydown(event) {
+          if (event.key === 'ArrowRight' || event.key === ' ' || event.key === 'PageDown') this.next();
+          else if (event.key === 'ArrowLeft' || event.key === 'PageUp') this.prev();
+          else if (event.key === 'Home') this.goTo(0);
+          else if (event.key === 'End') this.goTo(this.slides.length - 1);
+        },
+      },
+      mounted() {
+        window.addEventListener('keydown', this.onKeydown);
+      },
+      beforeUnmount() {
+        window.removeEventListener('keydown', this.onKeydown);
+      },
+    }).mount('#app');
+  </script>
+</body>
+</html>

@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fernwood Health · Series A Investor Pitch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0f1f1a;
+      --paper: #f4f1ea;
+      --green-900: #0d3b2e;
+      --green-600: #1f7a5c;
+      --green-300: #7fd1ae;
+      --coral: #ff7a59;
+      --sand: #e6dfd0;
+      --muted: #5d6b65;
+      --card: #ffffff;
+      --radius: 20px;
+      --shadow: 0 18px 50px rgba(13, 59, 46, 0.14);
+      --slide-pad: clamp(2rem, 6vw, 6rem);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    /* ── Looping background ─────────────────────────────── */
+    .bg-shapes { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+    .bg-shapes .blob {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.5;
+    }
+    .blob.b1 { width: 420px; height: 420px; background: var(--green-300); top: -140px; right: -80px; filter: blur(60px); }
+    .blob.b2 { width: 320px; height: 320px; background: var(--coral); bottom: -120px; left: 12%; filter: blur(80px); opacity: 0.28; }
+    .blob.b3 { width: 200px; height: 200px; background: var(--sand); top: 40%; left: -60px; filter: blur(30px); opacity: 0.9; }
+    .bg-ring {
+      position: absolute;
+      right: 6vw;
+      bottom: 12vh;
+      width: 120px;
+      height: 120px;
+      border: 2px dashed rgba(13, 59, 46, 0.25);
+      border-radius: 50%;
+    }
+
+    /* ── Slides ─────────────────────────────────────────── */
+    .slides { position: relative; z-index: 1; height: 100vh; }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: var(--slide-pad);
+      padding-bottom: calc(var(--slide-pad) + 40px);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .slide.is-active { display: flex; }
+
+    .kicker {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--green-600);
+      margin-bottom: 1rem;
+    }
+
+    h1, h2 { font-family: "DM Serif Display", serif; font-weight: 400; line-height: 1.05; color: var(--green-900); }
+    h1 { font-size: clamp(3rem, 7vw, 6.5rem); max-width: 14ch; }
+    h2 { font-size: clamp(2.2rem, 4vw, 3.6rem); max-width: 22ch; margin-bottom: 2rem; }
+    h1 em, h2 em { font-style: italic; color: var(--coral); }
+
+    .subtitle { font-size: clamp(1.1rem, 1.6vw, 1.45rem); color: var(--muted); max-width: 52ch; margin-top: 1.5rem; line-height: 1.55; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+
+    /* ── Slide 1: cover ─────────────────────────────────── */
+    .cover-meta { display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; }
+    .pill {
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--sand);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .pill.solid { background: var(--green-900); color: #fff; border-color: var(--green-900); }
+
+    .dot-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+      width: min(420px, 38vw);
+      justify-self: end;
+    }
+    .dot-grid span {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--green-600);
+      display: block;
+    }
+
+    /* ── Slide 2: problem ───────────────────────────────── */
+    .problem-list { list-style: none; display: grid; gap: 1.1rem; }
+    .problem-list li {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.5rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.2rem;
+      align-items: center;
+    }
+    .problem-list .big { font-family: "DM Serif Display", serif; font-size: 2.4rem; color: var(--coral); min-width: 5.2rem; }
+    .problem-list p { color: var(--muted); font-size: 1rem; line-height: 1.45; }
+    .problem-list strong { color: var(--ink); display: block; font-size: 1.08rem; }
+    .portrait { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    .portrait img { width: 100%; height: 440px; object-fit: cover; display: block; }
+
+    /* ── Slide 3: solution ──────────────────────────────── */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .step {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .step-num {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--green-900);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+    .step h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .step p { color: var(--muted); line-height: 1.5; font-size: 0.98rem; }
+    .step svg { width: 100%; height: 60px; margin-top: 1.2rem; }
+    .step svg path { fill: none; stroke: var(--green-600); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ── Slide 4: traction (line chart) ─────────────────── */
+    .chart-wrap { background: var(--card); border-radius: var(--radius); padding: 1.8rem; box-shadow: var(--shadow); }
+    .chart-wrap svg { width: 100%; height: auto; display: block; }
+    .chart-wrap .axis { stroke: var(--sand); stroke-width: 1; }
+    .chart-wrap .label { font-family: "DM Sans", sans-serif; font-size: 12px; fill: var(--muted); }
+    .chart-wrap .line-main { fill: none; stroke: var(--green-600); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .chart-wrap .line-alt { fill: none; stroke: var(--coral); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 6 8; }
+    .chart-wrap .pt { fill: var(--card); stroke: var(--green-600); stroke-width: 3; }
+    .legend { display: flex; gap: 1.5rem; margin-top: 1rem; font-size: 0.85rem; color: var(--muted); }
+    .legend i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: 0.4rem; vertical-align: middle; }
+
+    .metric-stack { display: grid; gap: 1.4rem; }
+    .metric .value { font-family: "DM Serif Display", serif; font-size: 3.4rem; color: var(--green-900); line-height: 1; }
+    .metric .desc { color: var(--muted); margin-top: 0.3rem; }
+
+    /* ── Slide 5: market ────────────────────────────────── */
+    .market { display: flex; align-items: center; gap: 4rem; }
+    .circles { position: relative; width: 440px; height: 440px; flex-shrink: 0; }
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 1.4rem;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      font-weight: 700;
+    }
+    .circle small { font-weight: 400; font-size: 0.8rem; opacity: 0.8; }
+    .circle.tam { width: 440px; height: 440px; background: var(--sand); }
+    .circle.sam { width: 300px; height: 300px; background: var(--green-300); }
+    .circle.som { width: 160px; height: 160px; background: var(--green-900); color: #fff; justify-content: center; padding-top: 0; }
+    .market ul { list-style: none; display: grid; gap: 1.2rem; }
+    .market li { padding-left: 1.4rem; border-left: 3px solid var(--green-600); font-size: 1.1rem; line-height: 1.5; }
+    .market li span { display: block; color: var(--muted); font-size: 0.95rem; }
+
+    /* ── Slide 6: team ──────────────────────────────────── */
+    .team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    .member { background: var(--card); border-radius: var(--radius); padding: 1.6rem; text-align: center; box-shadow: var(--shadow); }
+    .avatar {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: grid;
+      place-items: center;
+      font-family: "DM Serif Display", serif;
+      font-size: 1.8rem;
+      color: #fff;
+    }
+    .member h3 { font-size: 1.1rem; }
+    .member .role { color: var(--green-600); font-weight: 700; font-size: 0.85rem; margin: 0.2rem 0 0.6rem; }
+    .member p { color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+
+    /* ── Slide 7: ask ───────────────────────────────────── */
+    .ask { text-align: center; align-items: center; }
+    .ask h1 { max-width: 18ch; }
+    .funds { display: flex; gap: 1rem; margin-top: 2.5rem; width: min(820px, 80vw); height: 54px; border-radius: 14px; overflow: hidden; }
+    .funds div { display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 0.9rem; white-space: nowrap; overflow: hidden; border-radius: 14px; }
+    .funds .f1 { background: var(--green-900); flex: 45; }
+    .funds .f2 { background: var(--green-600); flex: 30; }
+    .funds .f3 { background: var(--coral); flex: 15; }
+    .funds .f4 { background: #b9ad94; flex: 10; }
+    .contact { margin-top: 2rem; color: var(--muted); }
+    .contact a { color: var(--green-600); font-weight: 700; text-decoration: none; }
+
+    /* ── Controls ───────────────────────────────────────── */
+    .controls {
+      position: fixed;
+      z-index: 5;
+      bottom: 1.6rem;
+      left: var(--slide-pad);
+      right: var(--slide-pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .dots { display: flex; gap: 8px; }
+    .dots button {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      border: none;
+      background: var(--sand);
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.3s;
+    }
+    .dots button.on { background: var(--green-900); width: 28px; border-radius: 6px; }
+    .arrows button {
+      background: var(--green-900);
+      color: #fff;
+      border: none;
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+    .arrows button:disabled { opacity: 0.3; cursor: default; }
+
+    @media (max-width: 960px) {
+      .two-col, .steps, .team { grid-template-columns: 1fr; }
+      .market { flex-direction: column; }
+      .dot-grid { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-shapes" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="bg-ring"></div>
+  </div>
+
+  <div class="slides" id="slides">
+
+    <!-- 1 ─ Cover -->
+    <section class="slide is-active" id="slide-1">
+      <div class="two-col">
+        <div>
+          <p class="kicker anim">Series A · November 2026</p>
+          <h1 class="anim">Primary care that <em>comes to you</em></h1>
+          <p class="subtitle anim">Fernwood Health brings nurse-led home visits and remote monitoring to 2.3 million older adults in rural communities.</p>
+          <div class="cover-meta">
+            <span class="pill solid anim">Raising $18M</span>
+            <span class="pill anim">Portland, Oregon</span>
+            <span class="pill anim">Founded 2023</span>
+          </div>
+        </div>
+        <div class="dot-grid" id="dotGrid"></div>
+      </div>
+    </section>
+
+    <!-- 2 ─ Problem -->
+    <section class="slide" id="slide-2">
+      <div class="two-col">
+        <div>
+          <p class="kicker anim">The problem</p>
+          <h2 class="anim">Rural patients wait too long and travel too far</h2>
+          <ul class="problem-list">
+            <li class="card-anim"><span class="big">47 mi</span><p><strong>Average round trip to a clinic</strong>For patients over 70 in our launch counties.</p></li>
+            <li class="card-anim"><span class="big">23 days</span><p><strong>Median wait for an appointment</strong>Up from 14 days in 2019.</p></li>
+            <li class="card-anim"><span class="big">1 in 3</span><p><strong>ER visits were avoidable</strong>With earlier primary care contact.</p></li>
+          </ul>
+        </div>
+        <div class="portrait anim">
+          <img alt="Country road through farmland" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 440'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f9d9b0'/%3E%3Cstop offset='1' stop-color='%23f4f1ea'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='440' fill='url(%23s)'/%3E%3Ccircle cx='450' cy='120' r='46' fill='%23ff7a59' opacity='.85'/%3E%3Cpath d='M0 260 Q150 180 300 240 T600 210 V440 H0Z' fill='%237fd1ae'/%3E%3Cpath d='M0 310 Q200 240 380 300 T600 280 V440 H0Z' fill='%231f7a5c'/%3E%3Cpath d='M260 440 Q300 360 330 300 L350 300 Q360 360 420 440Z' fill='%23e6dfd0'/%3E%3Crect x='120' y='236' width='44' height='34' fill='%23ffffff'/%3E%3Cpath d='M114 238 L142 214 L170 238Z' fill='%230d3b2e'/%3E%3Crect x='136' y='250' width='12' height='20' fill='%23ff7a59'/%3E%3C/svg%3E" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 ─ Solution -->
+    <section class="slide" id="slide-3">
+      <p class="kicker anim">Our solution</p>
+      <h2 class="anim">One care team, three touchpoints</h2>
+      <div class="steps">
+        <div class="step card-anim">
+          <div class="step-num">1</div>
+          <h3>Home visit</h3>
+          <p>A nurse practitioner visits within 48 hours of enrollment and builds a care plan.</p>
+          <svg viewBox="0 0 240 60"><path class="draw" d="M10 50 L50 50 L50 28 L80 8 L110 28 L110 50 L230 50 M70 50 L70 34 L90 34 L90 50"/></svg>
+        </div>
+        <div class="step card-anim">
+          <div class="step-num">2</div>
+          <h3>Remote monitoring</h3>
+          <p>Blood pressure, weight and glucose sync automatically from devices we provide.</p>
+          <svg viewBox="0 0 240 60"><path class="draw" d="M10 32 L70 32 L84 10 L104 52 L120 22 L132 38 L146 32 L230 32"/></svg>
+        </div>
+        <div class="step card-anim">
+          <div class="step-num">3</div>
+          <h3>Same-day video</h3>
+          <p>Patients reach their own nurse by tablet, with a physician on call around the clock.</p>
+          <svg viewBox="0 0 240 60"><path class="draw" d="M40 12 H150 V48 H40 Z M150 24 L190 10 V50 L150 36"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 ─ Traction -->
+    <section class="slide" id="slide-4">
+      <p class="kicker anim">Traction</p>
+      <div class="two-col">
+        <div class="chart-wrap anim">
+          <svg viewBox="0 0 560 320" role="img" aria-label="Active patients by quarter">
+            <line class="axis" x1="50" y1="270" x2="540" y2="270" />
+            <line class="axis" x1="50" y1="190" x2="540" y2="190" />
+            <line class="axis" x1="50" y1="110" x2="540" y2="110" />
+            <line class="axis" x1="50" y1="30" x2="540" y2="30" />
+            <text class="label" x="14" y="274">0</text>
+            <text class="label" x="14" y="194">4k</text>
+            <text class="label" x="14" y="114">8k</text>
+            <text class="label" x="10" y="34">12k</text>
+            <path class="line-alt draw-alt" d="M70 262 L148 250 L226 236 L304 220 L382 200 L460 178 L530 156" />
+            <path class="line-main draw" d="M70 258 L148 244 L226 218 L304 186 L382 140 L460 92 L530 44" />
+            <circle class="pt" cx="70" cy="258" r="5" /><circle class="pt" cx="148" cy="244" r="5" />
+            <circle class="pt" cx="226" cy="218" r="5" /><circle class="pt" cx="304" cy="186" r="5" />
+            <circle class="pt" cx="382" cy="140" r="5" /><circle class="pt" cx="460" cy="92" r="5" />
+            <circle class="pt" cx="530" cy="44" r="5" />
+            <text class="label" x="58" y="296">Q1 25</text><text class="label" x="214" y="296">Q3 25</text>
+            <text class="label" x="370" y="296">Q1 26</text><text class="label" x="512" y="296">Q3 26</text>
+          </svg>
+          <div class="legend">
+            <span><i style="background:#1f7a5c"></i>Active patients</span>
+            <span><i style="background:#ff7a59"></i>Original plan</span>
+          </div>
+        </div>
+        <div class="metric-stack">
+          <div class="metric card-anim"><div class="value" data-count="11300">0</div><div class="desc">active patients, up 3.1× year over year</div></div>
+          <div class="metric card-anim"><div class="value" data-count="9.4" data-prefix="$" data-suffix="M" data-decimals="1">0</div><div class="desc">annual recurring revenue</div></div>
+          <div class="metric card-anim"><div class="value" data-count="41" data-suffix="%">0</div><div class="desc">fewer hospital admissions vs. control group</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 ─ Market -->
+    <section class="slide" id="slide-5">
+      <p class="kicker anim">Market</p>
+      <h2 class="anim">A $64 billion market hiding in plain sight</h2>
+      <div class="market">
+        <div class="circles">
+          <div class="circle tam">$64B<small>TAM · rural Medicare spend</small></div>
+          <div class="circle sam">$12B<small>SAM · 9 target states</small></div>
+          <div class="circle som">$1.1B<small>SOM by 2030</small></div>
+        </div>
+        <ul>
+          <li class="card-anim">Value-based contracts with 4 Medicare Advantage plans<span>Covering 310,000 eligible members today</span></li>
+          <li class="card-anim">Per-member revenue of $832 a year<span>Gross margin 46%, target 58% at scale</span></li>
+          <li class="card-anim">Expansion into Idaho and Montana in 2027<span>Licences filed, two regional partners signed</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6 ─ Team -->
+    <section class="slide" id="slide-6">
+      <p class="kicker anim">Team</p>
+      <h2 class="anim">Clinicians and operators who have done this before</h2>
+      <div class="team">
+        <div class="member card-anim"><div class="avatar" style="background:#0d3b2e">AO</div><h3>Dr. Amara Okafor</h3><div class="role">CEO &amp; Co-founder</div><p>Family physician, former medical director at Cascadia Rural Health.</p></div>
+        <div class="member card-anim"><div class="avatar" style="background:#1f7a5c">DL</div><h3>Daniel Lindqvist</h3><div class="role">COO &amp; Co-founder</div><p>Scaled home-care operations from 3 to 40 markets at Lumen Care.</p></div>
+        <div class="member card-anim"><div class="avatar" style="background:#ff7a59">PR</div><h3>Priya Raman</h3><div class="role">CTO</div><p>Built remote monitoring platforms used by 600 clinics.</p></div>
+        <div class="member card-anim"><div class="avatar" style="background:#b9ad94">TM</div><h3>Teresa Morales, NP</h3><div class="role">Chief Nursing Officer</div><p>Leads 140 nurse practitioners across three states.</p></div>
+      </div>
+    </section>
+
+    <!-- 7 ─ Ask -->
+    <section class="slide ask" id="slide-7">
+      <p class="kicker anim">The ask</p>
+      <h1 class="anim">$18M to reach <em>50,000</em> patients</h1>
+      <p class="subtitle anim">24 months of runway, break-even at the market level by Q4 2028.</p>
+      <div class="funds">
+        <div class="f1 fund-anim">Clinical teams 45%</div>
+        <div class="f2 fund-anim">Technology 30%</div>
+        <div class="f3 fund-anim">Expansion 15%</div>
+        <div class="f4 fund-anim">G&amp;A 10%</div>
+      </div>
+      <p class="contact anim">Amara Okafor · <a href="mailto:amara@fernwoodhealth.example">amara@fernwoodhealth.example</a></p>
+    </section>
+
+  </div>
+
+  <div class="controls">
+    <span id="slideLabel">01 / 07</span>
+    <div class="dots" id="dots"></div>
+    <div class="arrows">
+      <button id="prevBtn" aria-label="Previous slide">←</button>
+      <button id="nextBtn" aria-label="Next slide">→</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const dotsEl = document.getElementById('dots');
+      const label = document.getElementById('slideLabel');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      let index = 0;
+      let busy = false;
+      let currentTimeline = null;
+
+      /* Build dot grid for the cover (12 × 9) */
+      const grid = document.getElementById('dotGrid');
+      const COLS = 12, ROWS = 9;
+      for (let i = 0; i < COLS * ROWS; i++) {
+        grid.appendChild(document.createElement('span'));
+      }
+
+      /* Build pagination dots */
+      slides.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        b.addEventListener('click', () => show(i));
+        dotsEl.appendChild(b);
+      });
+
+      const pad = (n) => String(n).padStart(2, '0');
+
+      /* ── Looping background animation ── */
+      anime({
+        targets: '.blob.b1',
+        translateX: [0, -60],
+        translateY: [0, 50],
+        scale: [1, 1.15],
+        duration: 9000,
+        easing: 'easeInOutSine',
+        direction: 'alternate',
+        loop: true
+      });
+      anime({
+        targets: '.blob.b2',
+        translateX: [0, 90],
+        translateY: [0, -40],
+        duration: 12000,
+        easing: 'easeInOutSine',
+        direction: 'alternate',
+        loop: true
+      });
+      anime({
+        targets: '.blob.b3',
+        translateY: [0, -80],
+        duration: 7000,
+        easing: 'easeInOutQuad',
+        direction: 'alternate',
+        loop: true
+      });
+      anime({
+        targets: '.bg-ring',
+        rotate: 360,
+        duration: 24000,
+        easing: 'linear',
+        loop: true
+      });
+
+      /* ── Per-slide timelines ── */
+      function commonIntro(tl, slide) {
+        tl.add({
+          targets: slide.querySelectorAll('.anim'),
+          opacity: [0, 1],
+          translateY: [36, 0],
+          delay: anime.stagger(90)
+        });
+      }
+
+      function cards(tl, slide, offset) {
+        const els = slide.querySelectorAll('.card-anim');
+        if (!els.length) return;
+        tl.add({
+          targets: els,
+          opacity: [0, 1],
+          translateY: [50, 0],
+          scale: [0.94, 1],
+          delay: anime.stagger(120)
+        }, offset || '-=500');
+      }
+
+      function drawLines(tl, slide, offset) {
+        const paths = slide.querySelectorAll('.draw');
+        if (!paths.length) return;
+        tl.add({
+          targets: paths,
+          strokeDashoffset: [anime.setDashoffset, 0],
+          duration: 1600,
+          easing: 'easeInOutCubic',
+          delay: anime.stagger(200)
+        }, offset || '-=600');
+      }
+
+      function countUp(tl, slide, offset) {
+        slide.querySelectorAll('[data-count]').forEach((el) => {
+          const decimals = parseInt(el.dataset.decimals || '0', 10);
+          const obj = { n: 0 };
+          tl.add({
+            targets: obj,
+            n: parseFloat(el.dataset.count),
+            duration: 1500,
+            easing: 'easeOutExpo',
+            update: () => {
+              el.textContent = (el.dataset.prefix || '') +
+                obj.n.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) +
+                (el.dataset.suffix || '');
+            }
+          }, offset);
+        });
+      }
+
+      const animations = {
+        1(tl, slide) {
+          commonIntro(tl, slide);
+          tl.add({
+            targets: '#dotGrid span',
+            scale: [0, 1],
+            opacity: [0, 1],
+            delay: anime.stagger(40, { grid: [COLS, ROWS], from: 'center' }),
+            duration: 600
+          }, 200);
+          // ripple loop on the grid after the intro
+          tl.add({
+            targets: '#dotGrid span',
+            scale: [
+              { value: 0.4, easing: 'easeOutSine', duration: 400 },
+              { value: 1, easing: 'easeInOutQuad', duration: 900 }
+            ],
+            backgroundColor: [
+              { value: '#ff7a59', duration: 400 },
+              { value: '#1f7a5c', duration: 900 }
+            ],
+            delay: anime.stagger(70, { grid: [COLS, ROWS], from: 'first' })
+          }, '+=200');
+        },
+        2(tl, slide) {
+          commonIntro(tl, slide);
+          cards(tl, slide);
+        },
+        3(tl, slide) {
+          commonIntro(tl, slide);
+          cards(tl, slide);
+          drawLines(tl, slide);
+        },
+        4(tl, slide) {
+          commonIntro(tl, slide);
+          tl.add({
+            targets: slide.querySelector('.draw-alt'),
+            opacity: [0, 1],
+            duration: 600
+          }, '-=300');
+          drawLines(tl, slide, '-=600');
+          tl.add({
+            targets: slide.querySelectorAll('.pt'),
+            r: [0, 5],
+            delay: anime.stagger(140),
+            duration: 500,
+            easing: 'easeOutBack'
+          }, '-=1500');
+          cards(tl, slide, '-=1400');
+          countUp(tl, slide, '-=1200');
+        },
+        5(tl, slide) {
+          commonIntro(tl, slide);
+          tl.add({
+            targets: slide.querySelectorAll('.circle'),
+            scale: [0, 1],
+            translateX: ['-50%', '-50%'],
+            opacity: [0, 1],
+            delay: anime.stagger(220),
+            duration: 1100,
+            easing: 'easeOutElastic(1, .7)'
+          }, '-=400');
+          cards(tl, slide, '-=900');
+        },
+        6(tl, slide) {
+          commonIntro(tl, slide);
+          cards(tl, slide);
+          tl.add({
+            targets: slide.querySelectorAll('.avatar'),
+            rotate: [-90, 0],
+            scale: [0.3, 1],
+            delay: anime.stagger(120),
+            easing: 'easeOutBack'
+          }, '-=900');
+        },
+        7(tl, slide) {
+          commonIntro(tl, slide);
+          tl.add({
+            targets: slide.querySelectorAll('.fund-anim'),
+            scaleX: [0, 1],
+            opacity: [0, 1],
+            delay: anime.stagger(150),
+            easing: 'easeOutQuart',
+            duration: 900
+          }, '-=500');
+        }
+      };
+
+      function play(i) {
+        const slide = slides[i];
+        if (currentTimeline) currentTimeline.pause();
+        anime.remove(slide.querySelectorAll('*'));
+        currentTimeline = anime.timeline({
+          easing: 'easeOutCubic',
+          duration: 800
+        });
+        animations[i + 1](currentTimeline, slide);
+      }
+
+      function updateUI() {
+        label.textContent = pad(index + 1) + ' / ' + pad(slides.length);
+        dotsEl.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === index));
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === slides.length - 1;
+      }
+
+      function show(i) {
+        if (busy || i === index || i < 0 || i >= slides.length) return;
+        busy = true;
+        const out = slides[index];
+        const dir = i > index ? 1 : -1;
+
+        anime({
+          targets: out,
+          opacity: [1, 0],
+          translateX: [0, -40 * dir],
+          duration: 350,
+          easing: 'easeInQuad',
+          complete: () => {
+            out.classList.remove('is-active');
+            out.style.opacity = '';
+            out.style.transform = '';
+            index = i;
+            slides[index].classList.add('is-active');
+            updateUI();
+            play(index);
+            busy = false;
+          }
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(index + 1); }
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(index - 1); }
+        if (e.key === 'Home') show(0);
+        if (e.key === 'End') show(slides.length - 1);
+      });
+      prevBtn.addEventListener('click', () => show(index - 1));
+      nextBtn.addEventListener('click', () => show(index + 1));
+
+      updateUI();
+      play(0);
+    })();
+  </script>
+</body>
+</html>

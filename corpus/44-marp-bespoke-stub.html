@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Marp export (stub)</title><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000}
+div#\:\$p>svg{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none}
+div#\:\$p>svg.bespoke-marp-active{opacity:1;pointer-events:auto}
+section{width:1280px;height:720px;box-sizing:border-box;padding:60px;background:#fff;font:40px sans-serif}
+[data-bespoke-marp-fragment=inactive]{visibility:hidden}
+</style></head><body><div id=":$p"><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="1" data-marpit-pagination="1"><h1 id="m1">Onboarding</h1></section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="2" data-marpit-pagination="2"><h1 id="m2">Agenda</h1><ul>
+<li data-marpit-fragment="1" id="mf1">Platform</li>
+<li data-marpit-fragment="2" id="mf2">Hands-on</li>
+</ul></section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="3" data-marpit-pagination="3"><h1 id="m3">Next steps</h1></section>
+</foreignObject></svg></div><script>
+// a stand-in for Marp's bespoke.js: keys move through fragments first, then to the next <svg>; no global API
+!function(){var d=document,svgs=[].slice.call(d.getElementById(":$p").querySelectorAll(":scope>svg[data-marpit-svg]")),i=0,f=0;
+function frags(n){return [].slice.call(svgs[n].querySelectorAll("[data-marpit-fragment]"))}
+function sync(){svgs.forEach(function(s,k){s.classList.toggle("bespoke-marp-active",k===i);frags(k).forEach(function(e,j){e.setAttribute("data-bespoke-marp-fragment",k<i||(k===i&&j<f)?"active":"inactive")})})}
+function next(){if(f<frags(i).length)f++;else if(i<svgs.length-1){i++;f=0}sync()}
+function prev(){if(f>0)f--;else if(i>0){i--;f=frags(i).length}sync()}
+d.addEventListener("keydown",function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;switch(e.key){case"ArrowRight":case"ArrowDown":case"PageDown":case" ":e.preventDefault();next();break;case"ArrowLeft":case"ArrowUp":case"PageUp":e.preventDefault();prev();break}});
+sync()}();
+</script></body></html>
